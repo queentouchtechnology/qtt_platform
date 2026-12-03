@@ -20,3 +20,4 @@ qtt_platform.patches.v0_18.marketing_ok_policy
 qtt_platform.patches.v0_19.free_use_defaults
 qtt_platform.patches.v0_19.plan_fair_use_defaults
 qtt_platform.patches.v0_19.seo_free_plan
+qtt_platform.patches.v0_19.seo_keyword_architecture

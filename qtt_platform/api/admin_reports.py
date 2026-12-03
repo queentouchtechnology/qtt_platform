@@ -37,6 +37,18 @@ def _report(month: str | None) -> dict:
 		"lost": q("SELECT COUNT(*) FROM `tabQTT Tenant` WHERE status IN ('suspended','cancelled','archived') AND modified BETWEEN %(s)s AND %(e)s"),
 		"active": q("SELECT COUNT(DISTINCT tenant) FROM `tabQTT App Event` WHERE tenant IS NOT NULL AND occurred_at BETWEEN %(s)s AND %(e)s"),
 	}
+	# the sign-up funnel (owner, 3 Dec 2026 — counted here, not in Google Analytics): new businesses this month, how many of
+	# them used an app (any product screen, not just Home), and businesses whose first paid payment came this month
+	# (QTT's own house businesses left out)
+	growth = {
+		"signed_up": businesses["new"],
+		"first_app": q("""SELECT COUNT(DISTINCT t.name) FROM `tabQTT Tenant` t JOIN `tabQTT App Event` ev ON ev.tenant = t.name
+			WHERE t.creation BETWEEN %(s)s AND %(e)s AND ev.product IS NOT NULL AND ev.product != ''"""),
+		"started_paying": q("""SELECT COUNT(*) FROM (SELECT i.tenant, MIN(p.paid_at) first_paid FROM `tabQTT Payment` p
+			JOIN `tabQTT Invoice` i ON i.name = p.invoice JOIN `tabQTT Tenant` t ON t.name = i.tenant
+			WHERE p.status = 'succeeded' AND IFNULL(t.is_house, 0) = 0 GROUP BY i.tenant) f
+			WHERE f.first_paid BETWEEN %(s)s AND %(e)s"""),
+	}
 	people = {
 		"members": q("SELECT COUNT(*) FROM `tabQTT Tenant Membership` WHERE status='active' AND creation <= %(e)s"),
 		"joined": q("SELECT COUNT(*) FROM `tabQTT Tenant Membership` WHERE creation BETWEEN %(s)s AND %(e)s"),
@@ -72,13 +84,14 @@ def _report(month: str | None) -> dict:
 		hists[r.source].append(r.hist)
 	speed = {k: perf_rules.summary(perf_rules.merge(v)) for k, v in hists.items()}
 
-	return {"month": str(start)[:7], "from": str(start), "to": str(end), "businesses": businesses, "people": people, "apps": apps, "money": money,
+	return {"month": str(start)[:7], "from": str(start), "to": str(end), "businesses": businesses, "growth": growth, "people": people, "apps": apps, "money": money,
 			"speed": speed, "previous": str(add_months(start, -1))[:7], "next": str(add_months(start, 1))[:7] if add_months(start, 1) <= getdate(today()) else None}
 
 
 @frappe.whitelist(methods=["GET"])
 def monthly(month: str | None = None) -> dict:
-	"""QTT Admin › Reports: one month (YYYY-MM, default this one) — businesses (total, new, lost, active), people (members,
+	"""QTT Admin › Reports: one month (YYYY-MM, default this one) — businesses (total, new, lost, active), growth (signed up,
+	used a first app, started paying), people (members,
 	joined, active, actions), each app's people / businesses / actions, money (collected, invoiced, open) and speed
 	(app calls and screens, p50 / p95)."""
 	require_platform_owner()
@@ -86,7 +99,8 @@ def monthly(month: str | None = None) -> dict:
 
 
 def _rows(r: dict) -> list[tuple[str, str, object]]:
-	out = [("Businesses", k, v) for k, v in r["businesses"].items()] + [("People", k, v) for k, v in r["people"].items()]
+	out = [("Businesses", k, v) for k, v in r["businesses"].items()] + [("Growth", k, v) for k, v in r.get("growth", {}).items()]
+	out += [("People", k, v) for k, v in r["people"].items()]
 	for a in r["apps"]:
 		out += [(f"App: {a['label']}", k, a[k]) for k in ("people", "businesses", "actions")]
 	out += [("Money (INR)", k, v) for k, v in r["money"].items() if k != "currency"]

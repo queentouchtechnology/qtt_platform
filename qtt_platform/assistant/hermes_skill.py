@@ -28,7 +28,7 @@ PRODUCTS = {
 
 SKILL = """---
 name: qtt-os-assistant
-description: Answer questions about QTT OS customer software and services (the QTT OS app, Office Pulse, Orbitra, Onbox, QTT Business Suite, QTT Studio) — features, which screen to open, steps, roles. Never about Queen Touch Technology's marketing system or internal tools.
+description: Answer questions about QTT OS customer software and services (the QTT OS app and its apps: HR & staff, ERP, Studio, Inbox and Services — Website, Store, WhatsApp, Social media; once called Office Pulse, Orbitra, QTT Studio, Onbox and QTT Business Suite) — features, which screen to open, steps, roles. Never about Queen Touch Technology's marketing system or internal tools.
 version: 1.0.0
 author: Queen Touch Technology
 license: Proprietary

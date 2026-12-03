@@ -129,7 +129,7 @@ def build_messages(*, company: str, knowledge: str, plans: str, services: str, h
 		"## Website pages that match this conversation\n" + (site_pages or "None — use the facts and site map above."),
 		"## QTT OS knowledge\n" + knowledge,
 		"## Live QTT OS plans\n" + (plans or "Not published yet — the team will share prices."),
-		"## Managed Services offered\n" + (services or "Not published yet."),
+		"## Services offered\n" + (services or "Not published yet."),
 		"## The customer\n" + ("WhatsApp name: " + customer if customer else "Unknown name."),
 	])
 	msgs = [{"role": "system", "content": system}]

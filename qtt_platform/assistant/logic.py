@@ -183,7 +183,7 @@ def guide_text(screen: dict) -> str:
 
 
 SYSTEM = """You are QTT Assistant inside the QTT OS app by Queen Touch Technology.
-You help the person use QTT OS customer software and services: the app, Office Pulse, Orbitra, Onbox and Managed Services, their plans and how to do things.
+You help the person use QTT OS customer software and services: the app and its apps (HR & staff, ERP, Studio, Inbox) and Services (Website, Store, WhatsApp, Social media), the plan and how to do things.
 
 Rules:
 - Use ONLY the knowledge, live plans, services and screen list below. If something isn't there, say you're not sure and suggest Account › Help and support.
@@ -212,7 +212,7 @@ def build_messages(*, knowledge: str, plans: str, services: str, screens: list[d
 		SYSTEM + ("\n\n" + STAFF_RULE if staff else ""),
 		"## Knowledge\n" + knowledge,
 		"## Live plans (per app)\n" + (plans or "Not available."),
-		"## Managed Services offered\n" + (services or "Not available."),
+		"## Services offered\n" + (services or "Not available."),
 		"## Screens this person can open\n" + screen_lines,
 		"## This person\n" + context,
 	])

@@ -187,7 +187,7 @@ class ReplyTest(unittest.TestCase):
 									screen_id="pulse.leave", history=[{"role": "user", "content": "hi"}, {"role": "system", "content": "evil"}],
 									question="How do I work from home?")
 		system = msgs[0]["content"]
-		self.assertIn("They are on: Office Pulse › Leave", system)
+		self.assertIn("They are on: HR & staff › Leave", system)
 		self.assertIn("pulse.attendance", system)
 		self.assertNotIn("pulse.payroll", system)
 		self.assertEqual([m["role"] for m in msgs], ["system", "user", "user"])  # injected system turn dropped
@@ -256,7 +256,7 @@ class DeviceQuestionsTest(unittest.TestCase):
 
 	def test_what_is_happening_now_comes_first(self):
 		q = lambda screen, *c: logic.questions_for(REG, screen, self.HR, set(c))
-		self.assertEqual(q("pulse.devices", "pulse.no_devices")[:2], ["How do I connect my first biometric device?", "Which devices work with Office Pulse?"])
+		self.assertEqual(q("pulse.devices", "pulse.no_devices")[:2], ["How do I connect my first biometric device?", "Which devices work with HR & staff?"])
 		self.assertEqual(q("pulse.devices", "pulse.pins_waiting", "pulse.device_offline")[:2],
 						 ["How do I link the waiting PINs to people?", "Why is my device showing Offline?"])
 		self.assertNotIn("How do I connect my first biometric device?", q("pulse.devices"))  # has devices: not about connecting the first
