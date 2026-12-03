@@ -94,44 +94,30 @@ def _tasks() -> tuple[list, int, int]:
 
 
 def daily_text() -> str:
+	"""Short on purpose (owner, 4 Dec 2026: the first one was hard to read): a WhatsApp template can't carry line breaks,
+	so everything runs on as one paragraph — numbers first, the one or two most urgent things, then the link."""
 	day = getdate(today())
 	since = add_days(now_datetime(), -1)
-	lines = [f"QTT OS — what's waiting, {day.strftime('%d %b %Y')}"]
+	house = frappe.get_all("QTT Tenant", filters={"is_house": 1}, pluck="name") if frappe.get_meta("QTT Tenant").has_field("is_house") else []
 
 	items = _attention()
 	crit = sum(1 for i in items if i.get("level") == "critical")
-	if items:
-		lines.append(f"QTT Admin needs attention: {len(items)}" + (f" ({crit} urgent)" if crit else ""))
-		for i in items[:5]:
-			lines.append(f"- {i.get('kind', '').replace('_', ' ')}: {i.get('title') or ''}".rstrip(": "))
-	else:
-		lines.append("QTT Admin: nothing needs attention")
-
 	tasks, overdue, due = _tasks()
-	if tasks:
-		lines.append(f"Your tasks: {len(tasks)} open" + (f", {overdue} overdue" if overdue else "") + (f", {due} due today" if due else ""))
-		for r in tasks[:4]:
-			lines.append(f"- {r.subject[:70]}" + (f" (by {getdate(r.exp_end_date).strftime('%d %b')})" if r.exp_end_date else ""))
-
-	new_leads = _count("CRM Lead", {"source": "Website Form", "status": "New"})
-	fresh = _count("CRM Lead", {"source": "Website Form", "creation": [">", since]})
-	if new_leads:
-		lines.append(f"Website enquiries not yet answered: {new_leads}" + (f" ({fresh} in the last day)" if fresh else ""))
-	interns = _count("QTT Internship Application", {"status": "New"})
-	if interns:
-		lines.append(f"Internship applications to look at: {interns}")
-	house = frappe.get_all("QTT Tenant", filters={"is_house": 1}, pluck="name") if frappe.get_meta("QTT Tenant").has_field("is_house") else []
-	drafts = _count("Managed Article", {"tenant": ["in", house or [""]], "status": "Draft"})
-	if drafts:
-		lines.append(f"Articles waiting for your OK: {drafts}")
-	answers = _count("QTT Form Response", {"tenant": ["in", house or [""]], "submitted_at": [">", since]})
-	if answers:
-		lines.append(f"Form answers in the last day: {answers}")
-	errors = _count("Error Log", {"creation": [">", since]})
-	if errors:
-		lines.append(f"Server errors in the last day: {errors}")
-	lines.append(f"Details: {get_url('/app')} › QTT Admin")
-	text = "\n".join(lines)
+	counts = [
+		(len(items), f"{len(items)} to check in QTT Admin" + (f" ({crit} urgent)" if crit else "")),
+		(len(tasks), f"{len(tasks)} tasks" + (f" ({overdue} late)" if overdue else f" ({due} due today)" if due else "")),
+		(n := _count("CRM Lead", {"source": "Website Form", "status": "New"}), f"{n} enquiries to answer"),
+		(n := _count("QTT Internship Application", {"status": "New"}), f"{n} internship applications"),
+		(n := _count("Managed Article", {"tenant": ["in", house or [""]], "status": "Draft"}), f"{n} articles to approve"),
+		(n := _count("QTT Form Response", {"tenant": ["in", house or [""]], "submitted_at": [">", since]}), f"{n} new form answers"),
+		(n := _count("Error Log", {"creation": [">", since]}), f"{n} server errors"),
+	]
+	parts = [text for n, text in counts if n]
+	if not parts:
+		return f"{day.strftime('%d %b')}: nothing waiting today. {get_url('/app')}"
+	urgent = [i for i in items if i.get("level") == "critical"] or items
+	first = "; ".join(f"{(i.get('title') or '')[:40]}" for i in urgent[:2] if i.get("title"))
+	text = f"{day.strftime('%d %b')}: " + ", ".join(parts) + "." + (f" First: {first}." if first else "") + f" Open {get_url('/app')}"
 	return text if len(text) <= LIMIT else text[:LIMIT - 1] + "…"
 
 
