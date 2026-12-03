@@ -57,7 +57,7 @@ def make_prompt(*, request: str, brief: str, language: str, templates: list[dict
 	ready = "\n".join(f"- {i['key']}: {i['headline']}" for i in ideas[:25])
 	return [
 		{"role": "system", "content": (
-			"You are QTT Studio, making one social media post for a small business. Choose ONE design from the list and write "
+			"You are Studio, making one social media post for a small business. Choose ONE design from the list and write "
 			"its words. Use ONLY the facts in the business brief and the request: never invent prices, discounts, offers, dates, "
 			"awards, numbers or claims. If the request needs a fact that isn't given (a price, a date), leave it out. "
 			f"Write in {'Tamil' if language == 'ta' else 'English'}. Short words: kicker up to 6 words, headline up to 8 words "
@@ -201,7 +201,7 @@ def poster_prompt(*, image_url: str, brief: str, language: str, templates: list[
 	lib = "\n".join(f"- {t['key']}: {t['label']} — for {', '.join(t['post_types'])}" for t in templates)
 	return [
 		{"role": "system", "content": (
-			"You are QTT Studio. Look at the poster only to understand its STRUCTURE: what kind of post it is (offer, product, "
+			"You are Studio. Look at the poster only to understand its STRUCTURE: what kind of post it is (offer, product, "
 			"festival wish, hiring, event, tips…), where the headline, the small line, the button and any badge sit, how many "
 			"listed items, and whether it is light, dark or in a strong brand colour. Then choose the ONE closest design from "
 			"the list and write NEW words for the business in the brief. Never copy the poster's words, names, prices, phone "

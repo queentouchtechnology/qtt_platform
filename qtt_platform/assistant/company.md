@@ -58,14 +58,14 @@ the business outcome; QTT supports what it builds — from development through
 maintenance and growth.
 
 ## Our own products
-- **QTT OS** — one app to run a small business: Office Pulse (HR, attendance,
-  payroll), Orbitra (billing, stock, GST), the Inbox (customer WhatsApp and website chats — it
-  comes with AI & WhatsApp Automation and the website services, not sold on its own), QTT Studio
+- **QTT OS** — one app to run a small business: HR & staff (HR, attendance,
+  payroll), ERP (billing, stock, GST), the Inbox (customer WhatsApp and website chats — it
+  comes with WhatsApp and the website services, not sold on its own), Studio
   (designs, posts, logos, print, Shorts, landing pages with AI) and Managed
-  Services (websites, online stores, WhatsApp automation, Marketing assistant —
+  Services (websites, online stores, WhatsApp automation, Social media —
   built and run by QTT). **Team** — the business's own team chat (channels,
   direct messages, threads, voice notes, tasks, voice and video calls) — is
-  free for every business. With Office Pulse, Team adds screen sharing,
+  free for every business. With HR & staff, Team adds screen sharing,
   remote control of computers, shared Files and documents edited together.
   Website: **queentouchtech.in** (every app, service and price); use it on
   Android, iOS, computers or the web at **queentouchtech.in/app**. Details in

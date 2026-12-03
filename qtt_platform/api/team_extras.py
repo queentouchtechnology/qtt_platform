@@ -45,7 +45,7 @@ def touch(user: str) -> None:
 
 
 def _on_leave_today(users: list[str]) -> set[str]:
-	"""People on approved leave today (Office Pulse / HRMS), for the automatic "On leave" status."""
+	"""People on approved leave today (HR & staff / HRMS), for the automatic "On leave" status."""
 	if not users or not frappe.db.exists("DocType", "Leave Application"):
 		return set()
 	try:

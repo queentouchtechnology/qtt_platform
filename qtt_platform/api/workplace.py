@@ -56,12 +56,12 @@ TEMPLATES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "workplace_
 
 # ---- who and where ------------------------------------------------------------------------------------------------------
 def _ctx() -> frappe._dict:
-	"""Team's checks + Office Pulse (the Workplace comes with it) + the person's Pulse role."""
+	"""Team's checks + HR & staff (the Workplace comes with it) + the person's Pulse role."""
 	from qtt_platform.api.team_calls import can_screen_share
 
 	ctx = team._ctx()  # (also asks Frappe to save this request's writes, GET included)
 	if not can_screen_share(ctx.tenant, ctx.user):
-		frappe.throw(_("Files, documents and remote control come with Office Pulse — ask your business owner."), frappe.PermissionError)
+		frappe.throw(_("Files, documents and remote control come with HR & staff — ask your business owner."), frappe.PermissionError)
 	m = frappe.db.get_value("QTT Tenant Membership", {"user": ctx.user, "tenant": ctx.tenant}, "name")
 	ctx.pulse_role = frappe.db.get_value("QTT Product Access", {"membership": m, "product": rules.PULSE}, "product_role")
 	ctx.hr = ctx.admin or ctx.pulse_role in HR_ROLES

@@ -44,7 +44,7 @@ def _tenant() -> str:
 	tenant = knowledge._tenant()
 	m = require_tenant_membership(tenant)
 	if m.tenant_role not in knowledge.GOVERNANCE and not has_product_access(tenant, rules.PRODUCT):
-		frappe.throw(_("Ask your business owner to give you QTT Studio."), frappe.PermissionError)
+		frappe.throw(_("Ask your business owner to give you Studio."), frappe.PermissionError)
 	return tenant
 
 
@@ -57,7 +57,7 @@ def _entitlements(tenant: str) -> dict:
 def _need_studio(tenant: str) -> dict:
 	ent = _entitlements(tenant)
 	if not ent:
-		frappe.throw(_("Making something new needs QTT Studio — start its free trial in Explore QTT OS."), frappe.PermissionError)
+		frappe.throw(_("Making something new needs Studio — start its free trial in Explore QTT OS."), frappe.PermissionError)
 	return ent
 
 
@@ -536,7 +536,7 @@ def to_post(name: str, format: str | None = None) -> dict:
 	_need_studio(tenant)
 	doc = _mine(tenant, name)
 	if "qtt_services" not in frappe.get_installed_apps():
-		frappe.throw(_("Posting needs the Marketing assistant — order it in QTT Business Suite › Explore."))
+		frappe.throw(_("Posting needs Social media — order it in Services › Explore."))
 	if format in _formats(doc) and format != doc.format:
 		doc.format = format
 	_draw(tenant, doc)

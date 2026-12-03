@@ -3,7 +3,7 @@ QTT Studio › Business documents (PROJ-0012 S3). The letterhead every PDF uses,
 
   docs_home       the styles (each drawn as a page with the business's own logo, colour and details), the one in use,
                   the letters made (newest first)
-  set_style       the letterhead for every PDF — Orbitra's invoices, quotations, challans and receipts, Office Pulse's
+  set_style       the letterhead for every PDF — Orbitra's invoices, quotations, challans and receipts, HR & staff's
                   payslips, letters and ID cards (QTT's own "band" is free; the others need Studio)
   write_letter    AI drafts a letter from a few words and the Business knowledge — never inventing facts (1 AI credit)
   make_letter     the letter as a PDF on the letterhead, kept in the Business Library

@@ -54,7 +54,7 @@ def _secret(s) -> str:
 
 
 def can_screen_share(tenant: str, user: str) -> bool:
-	"""Screen sharing (and remote control) come with Office Pulse."""
+	"""Screen sharing (and remote control) come with HR & staff."""
 	from qtt_platform.product.guards import has_product_access
 
 	return has_product_access(tenant, rules.PULSE, user)

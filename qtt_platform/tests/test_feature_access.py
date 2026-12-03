@@ -6,7 +6,7 @@ from qtt_platform import feature_access as fa
 class FeatureAccess(unittest.TestCase):
 	def test_words(self):
 		self.assertEqual(fa.who_can(["*"], None), "Everyone in the business")
-		self.assertEqual(fa.who_can(["@owner", "HR Admin"], "QTT_OFFICE_PULSE"), "Owner and admins; Office Pulse: HR Admin")
+		self.assertEqual(fa.who_can(["@owner", "HR Admin"], "QTT_OFFICE_PULSE"), "Owner and admins; HR & staff: HR Admin")
 		self.assertEqual(fa.who_can([], None), "Nobody (hidden)")
 
 	def test_every_screen_becomes_a_row(self):

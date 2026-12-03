@@ -33,7 +33,7 @@ def _color(value: str | None) -> str:
 
 
 def _has_studio(tenant: str | None) -> bool:
-	"""A chosen document style is QTT Studio's (QTT's own business always has it)."""
+	"""A chosen document style is Studio's (QTT's own business always has it)."""
 	if not tenant:
 		return False
 	try:
@@ -97,7 +97,7 @@ def brand(company: str | None = None, tenant: str | None = None) -> dict:
 
 
 def hsn(item_code: str | None) -> str:
-	"""HSN/SAC code of an item (Orbitra keeps it in Item.qtt_hsn); blank when unknown."""
+	"""HSN/SAC code of an item (ERP keeps it in Item.qtt_hsn); blank when unknown."""
 	if not item_code or not frappe.db.has_column("Item", "qtt_hsn"):
 		return ""
 	return frappe.db.get_value("Item", item_code, "qtt_hsn") or ""

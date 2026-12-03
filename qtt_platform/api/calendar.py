@@ -98,7 +98,7 @@ def assigned(who, frm, to):
 
 
 def team_events(who, frm, to):
-	"""The team calendar (comes with Office Pulse): meetings, with this person's answer."""
+	"""The team calendar (comes with HR & staff): meetings, with this person's answer."""
 	if not who.has(PULSE):
 		return None
 	from qtt_platform.api import team_calendar

@@ -216,4 +216,4 @@ def html(page: dict, *, name: str, pal: dict, fonts: dict, contacts: dict, knowl
 	return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
 			f'<title>{_e(title)}</title><meta name="description" content="{_e(desc)}">{og}{robots}<meta name="theme-color" content="{pal["primary"]}">'
 			f'{links}<style>{css}</style></head><body>{"".join(parts)}'
-			f'<footer>© {_e(name)} · Made with QTT Studio</footer></body></html>')
+			f'<footer>© {_e(name)} · Made with Studio</footer></body></html>')

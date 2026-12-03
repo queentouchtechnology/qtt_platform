@@ -77,7 +77,7 @@ def _actions(user: str, tenant: str) -> list[dict]:
 
 
 def _studio_tiles(user: str, tenant: str) -> list[dict]:
-	"""QTT Studio lives in the platform: its tile when the business has it."""
+	"""Studio lives in the platform: its tile when the business has it."""
 	from qtt_platform.product.guards import require_product_access
 
 	try:

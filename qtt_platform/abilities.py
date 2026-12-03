@@ -25,7 +25,7 @@ def for_member(membership) -> dict:
 
 
 def _orbitra_customers(access) -> bool:
-	"""Can this Orbitra role use Customers (the owner can switch it off for a role)?"""
+	"""Can this ERP role use Customers (the owner can switch it off for a role)?"""
 	try:
 		from qtt_platform import role_access
 

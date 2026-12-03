@@ -70,7 +70,7 @@ def _context(user: str, tenant: str) -> tuple[dict, set[str], str]:
 	business = frappe.db.get_value("QTT Tenant", tenant, "tenant_name")
 	who = (f"Name: {frappe.utils.get_fullname(user)}. Business: {business} — their role: {m.tenant_role}. "
 		   f"Apps and roles: {', '.join(f'{names.get(k, k)} ({v})' for k, v in products.items()) or 'none yet'}. "
-		   f"Manages people: {'yes' if manager else 'no'}." + (f" Business type (Office Pulse): {industry}." if industry else ""))
+		   f"Manages people: {'yes' if manager else 'no'}." + (f" Business type (HR & staff): {industry}." if industry else ""))
 	# Every app's roles in this business and what each can do — read live, so an owner's change
 	# (Business › Roles and access) is in the very next answer.
 	try:

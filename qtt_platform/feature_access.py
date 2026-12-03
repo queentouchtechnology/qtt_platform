@@ -3,7 +3,7 @@ Who can open what (QTT Feature Access) — every screen and feature of QTT OS wi
 and what it does, from the assistant's screen registry (assistant/screens.json, the same rules the app and the assistant
 use). Synced after every migrate; rows for screens that are gone are removed.
 
-  who_can     role words → plain words ("Owner and admins", "Office Pulse: HR Admin")
+  who_can     role words → plain words ("Owner and admins", "HR & staff: HR Admin")
   rows        the registry → the rows to keep (pure; tests/test_feature_access.py)
   sync        writes them into QTT Feature Access
 """
@@ -12,8 +12,8 @@ import json
 from pathlib import Path
 
 DT = "QTT Feature Access"
-PRODUCTS = {"QTT_OFFICE_PULSE": "Office Pulse", "QTT_ORBITRA": "Orbitra", "QTT_ONBOX": "Onbox", "QTT_SERVICES": "QTT Business Suite",
-			"QTT_STUDIO": "QTT Studio", None: "QTT OS"}
+PRODUCTS = {"QTT_OFFICE_PULSE": "HR & staff", "QTT_ORBITRA": "ERP", "QTT_ONBOX": "Inbox", "QTT_SERVICES": "Services",
+			"QTT_STUDIO": "Studio", None: "QTT OS"}
 WORDS = {"*": "Everyone in the business", "@owner": "Owner and admins", "@manager": "Managers (people with a team)",
 		 "@customers": "People with customer access (and owners)"}
 

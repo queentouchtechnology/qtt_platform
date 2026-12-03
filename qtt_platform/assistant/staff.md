@@ -6,7 +6,7 @@ month, servers OK) and one **Needs attention** list, most urgent first; tapping 
 
 ## Needs attention (what can appear)
 Servers in warning / critical / offline; client websites that are down; domains near or past expiry; servers whose
-last Contabo snapshot is missing or old; failed payments; trials ending; set-up errors (Inbox, Office Pulse); client
+last Contabo snapshot is missing or old; failed payments; trials ending; set-up errors (Inbox, HR & staff); client
 requests nobody answered; marketing items waiting for approval; DeepSeek balance low or n8n failures; and QTT's
 WhatsApp number — quality dropped, a template rejected / paused / disabled by Meta, a template approved (shown for a
 day), or Meta changed a template's category. The WhatsApp items come from an hourly check (minute 40).
@@ -33,14 +33,14 @@ certificate close to expiring without renewing, or unreadable twice in a row; an
   Google Business profile, Care plan, 3 more pages, Move my existing website — priced and switched on/off here too.
 - **Automation library** — the automations businesses choose from (name, what it does, when it runs, group, default
   time, order, shown or hidden) and how many businesses use each.
-- **Studio** — QTT Studio's post template library and its use. **Templates**: every design's picture, how many
+- **Studio** — Studio's post template library and its use. **Templates**: every design's picture, how many
   times businesses used it, the nightly check (each enabled template drawn in square, portrait and story on the
   renderer; a problem — didn't draw, blank, wrong size — shows with what was wrong, and on QTT Admin's home as
   "Studio templates didn't draw right"), on / off (an off template isn't offered; designs made from it stay), **Check
   now**, "Only the ones with a problem". **Use and cost**: a month at a time — by business: designs by kind, AI
   credits used, what QTT paid the AI providers; by AI job (make, ask, letter, short script, AI background, AI logo,
   reading a poster); failed AI jobs.
-- **Marketing assistant** — the clients' Marketing assistant (not QTT's own marketing, which is **Marketing**).
+- **Social media** — the clients' Social media (not QTT's own marketing, which is **Marketing**).
   **Library**: post designs on / with a problem (managed in Studio), ready ideas by kind of business, and festivals —
   tap a festival that moves each year to set this year's date, switch one off to stop its wishes; ones that need a date
   come first (and show on QTT Admin's home as "N festivals need this year's date"). **Queue**: the design renderer and
@@ -93,7 +93,7 @@ certificate close to expiring without renewing, or unreadable twice in a row; an
   - **Blocked numbers**: block or unblock; Meta only blocks someone who wrote in the last 24 hours.
   - **Cost by client**: each business's template messages from QTT's number this month (or another month) × Meta's
     rates (Desk › Managed Services Settings › WhatsApp costs — check Meta's rate card for India and update them),
-    next to what it pays for AI & WhatsApp Automation, and the margin; smallest margin first. "QTT" = messages QTT
+    next to what it pays for WhatsApp, and the margin; smallest margin first. "QTT" = messages QTT
     sent for itself.
 - **Internship applications** (queentouchtech.in/internship/ → Desk › QTT Internship Application): the same details as
   the team's WhatsApp internship message — about them, the internship they need (duration, dates, online / offline,
@@ -111,7 +111,7 @@ certificate close to expiring without renewing, or unreadable twice in a row; an
 - **QTT Admin layout** (a QTT staff account with no business of its own): five tabs — **Home** (key numbers, needs
   attention), **Businesses** (Workspaces, Clients, People, Internship applications, Invoices,
   Receptionists), **Apps & services** (Apps, App
-  control, Plans, AI; Services and pricing, Automation library, Website designs, Marketing assistant, Studio; WhatsApp
+  control, Plans, AI; Services and pricing, Automation library, Website designs, Social media, Studio; WhatsApp
   templates and number), **Growth** (Revenue, Reports, Usage, QTT's own Marketing), **System** (Servers, Builds,
   Settings, App Map, All of QTT Admin). Your account: your photo at the top. A staff member who also has a business
   keeps the business tabs and opens QTT Admin from its tab.
@@ -163,7 +163,7 @@ may not own the domain.
 QTT Admin › App Map (or /app_map): the whole system as one tree — every product, its screens, endpoints (what each does,
 who calls it, where it is in the code, which nothing uses or isn't described), data tables, background jobs and folders
 (what each is for; private, generated, reserved, unused). It's rebuilt on every commit (qtt-os/tool/app_map.py) and put
-into QTT's Files › Developers › QTT App Map on every deploy. To show a new developer: Office Pulse › Files › Developers ›
+into QTT's Files › Developers › QTT App Map on every deploy. To show a new developer: HR & staff › Files › Developers ›
 QTT App Map › Share — a link with an expiry (and a password, preview only if you like); the link always shows the latest
 map. A new folder needs one line in qtt-os/tool/app_map_folders.json or it shows under Needs a look.
 
@@ -228,7 +228,7 @@ the site answering from the cache and closes the task by itself. The theme clear
 site from the app.
 
 ## Businesses' own WhatsApp (Managed Services › Your WhatsApp)
-A business with AI & WhatsApp Automation whose own number is connected in its Inbox (WhatsApp Cloud API) gets the same
+A business with WhatsApp whose own number is connected in its Inbox (WhatsApp Cloud API) gets the same
 tools for its number (owner only): number health, profile and photo, QR codes, templates, broadcasts, forms, blocked
 numbers. Its own messages are billed to its own Meta account, not QTT's. If the number isn't connected it says so.
 
@@ -249,7 +249,7 @@ numbers. Its own messages are billed to its own Meta account, not QTT's. If the 
 
 ## Festival dates for the content library (PROJ-0011 C2)
 
-- QTT Admin › Marketing assistant › Library (or Desk › **QTT Occasion**): the days businesses get wishes for. Fixed days
+- QTT Admin › Social media › Library (or Desk › **QTT Occasion**): the days businesses get wishes for. Fixed days
   (New Year, Republic Day, Women's Day, Tamil New Year, May Day, Independence Day, Teachers' Day, Children's Day,
   Christmas) roll to next year by themselves (checked daily). Festivals
   that move (Pongal, Ramzan, Bakrid, Onam, Vinayagar Chathurthi, Ayudha Puja, Deepavali, Karthigai Deepam) need **this
@@ -269,11 +269,11 @@ numbers. Its own messages are billed to its own Meta account, not QTT's. If the 
 - Reminders on saved messages run every 5 minutes (QTT Team Saved). Tasks are Frappe ToDos linked to the message.
 - Catch me up / Fill with AI take 1 credit each from the business's fullest AI wallet; QTT's own business doesn't pay.
 
-## Calls and the Office Pulse Workplace (PROJ-0015)
+## Calls and the HR & staff Workplace (PROJ-0015)
 - Servers: LiveKit (calls, meet.queentouchtech.in), OnlyOffice (office.queentouchtech.in) and RustDesk
   (remote.queentouchtech.in) run in /opt/qtt-workplace on the QTT-AI-OS server (31.220.83.224), behind its Caddy,
   with Garage (S3 file storage for Files). Keys: Desk › QTT Workplace Settings (secrets never shown).
-- Calls: free for every business; screen sharing / remote control / Files need the person's Office Pulse access.
+- Calls: free for every business; screen sharing / remote control / Files need the person's HR & staff access.
   A call's room is the chat id; LiveKit's webhook (team_calls.webhook) tracks who's in and writes the summary line.
 - Files (since 2026-10-20, no Nextcloud): one private bucket qtt-files in Garage (/opt/qtt-workplace/garage, 4 MB of
   memory), reached only by Frappe through Caddy office.queentouchtech.in:9443 (Frappe's IP only — Docker ports skip

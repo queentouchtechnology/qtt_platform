@@ -188,7 +188,7 @@ def save_logo(spec=None) -> dict:
 	with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
 		for n, data in files.items():
 			z.writestr(n, data)
-		z.writestr("README.txt", "Your logo from QTT Studio.\n\n- logo.svg: for any size (print shops, signs)\n- logo.png: clear background, "
+		z.writestr("README.txt", "Your logo from Studio.\n\n- logo.svg: for any size (print shops, signs)\n- logo.png: clear background, "
 								 "for documents and social media\n- logo.pdf: for printers\n- icon-512 / icon-192: square, for profile pictures and apps\n"
 								 "- favicon-32: for your website's tab\n")
 	png_url = _file(f"{slug}-logo-{doc.name}.png", png, doc.name)

@@ -6,7 +6,7 @@
  },
  "apps": {
   "QTT_OFFICE_PULSE": {
-   "title": "Office Pulse — your workday",
+   "title": "HR & staff — your workday",
    "lines": [
     {"text": "Check in with one tap — at the office, or with a reason when you're away"},
     {"text": "Apply for leave and see how many days you have left"},
@@ -19,7 +19,7 @@
    ]
   },
   "QTT_ORBITRA": {
-   "title": "Orbitra — billing and stock",
+   "title": "ERP — billing and stock",
    "lines": [
     {"text": "Bill at the counter — cash, UPI or card, even split two ways"},
     {"text": "GST worked out on every bill"},

@@ -42,7 +42,7 @@ GOALS = {
 					 ()),
 	"content": ("Create marketing content", "Posts, logos, flyers and documents", "icon_star",
 				{"QTT_STUDIO": "Posts, logos, flyers, menus, letterheads and Shorts in your brand",
-				 SUITE: "The Marketing assistant writes and posts for you every week"},
+				 SUITE: "Social media writes and posts for you every week"},
 				("MARKETING_ASSISTANT",)),
 	"everything": ("Build a complete business system", "I want it all working together", "icon_rocket",
 				   {"QTT_OFFICE_PULSE": "Your team", "QTT_ORBITRA": "Your sales and stock", "QTT_STUDIO": "Your designs",

@@ -74,7 +74,7 @@ def _whatsapp_attention() -> list[dict]:
 
 
 def _studio_attention() -> list[dict]:
-	"""QTT Studio post templates whose nightly check found a problem."""
+	"""Studio post templates whose nightly check found a problem."""
 	try:
 		from qtt_platform.api.studio_admin import attention
 
@@ -84,7 +84,7 @@ def _studio_attention() -> list[dict]:
 
 
 def _marketing_attention() -> list[dict]:
-	"""Marketing assistant (qtt_services, when installed): renderer down, festivals needing this year's date, series failing."""
+	"""Social media (qtt_services, when installed): renderer down, festivals needing this year's date, series failing."""
 	try:
 		from qtt_services.api.marketing_admin import attention
 

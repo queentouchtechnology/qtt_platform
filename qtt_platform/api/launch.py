@@ -28,11 +28,11 @@ def _catalog() -> dict:
 
 
 def _products(cat: dict) -> list[dict]:
-	"""The apps as Explore gives them, and QTT Business Suite as one product whose parts are its services."""
+	"""The apps as Explore gives them, and Services as one product whose parts are its services."""
 	items = cat.get("items") or []
 	apps = [i for i in items if i.get("kind") == "app" and i["key"] in rules.APPS]
 	services = [i for i in items if i.get("kind") == "service"]
-	suite_name = frappe.db.get_value("QTT Product", rules.SUITE, "display_name") or "QTT Business Suite"
+	suite_name = frappe.db.get_value("QTT Product", rules.SUITE, "display_name") or "Services"
 	have_any = [s for s in services if s.get("status") and s["status"] != "cancelled"]
 	suite = {"key": rules.SUITE, "kind": "suite", "name": suite_name, "about": SUITE_TAGLINE, "icon": None,
 			 "status": "active" if any(s["status"] in ("active", "setup") for s in have_any) else (have_any[0]["status"] if have_any else None),
@@ -74,7 +74,7 @@ def _plan_key(tenant: str) -> str:
 
 @frappe.whitelist(methods=["POST"])
 def save_plan(services: str | dict | None = None) -> dict:
-	"""Help Me Choose › Launch: {service code: chosen package or ""} for QTT Business Suite, kept 30 days. Owner only."""
+	"""Help Me Choose › Launch: {service code: chosen package or ""} for Services, kept 30 days. Owner only."""
 	from qtt_platform.tenant.guards import require_tenant_role
 
 	tenant = explore._tenant()

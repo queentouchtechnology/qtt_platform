@@ -166,7 +166,7 @@ def on_membership(doc, method=None):
 
 
 def on_pulse_access(doc, method=None):
-	"""Office Pulse access changed: someone who's no longer an HR Admin (or lost Office Pulse) can't keep using company
+	"""Office Pulse access changed: someone who's no longer an HR Admin (or lost HR & staff) can't keep using company
 	computers' saved passwords — they change (api/workplace_agent)."""
 	try:
 		if doc.product != "QTT_OFFICE_PULSE":
@@ -178,6 +178,6 @@ def on_pulse_access(doc, method=None):
 		if m and m.tenant_role not in ("Tenant Owner", "Tenant Admin"):
 			from qtt_platform.api.workplace_agent import on_access_lost
 
-			on_access_lost(m.tenant, m.user, "someone who used it lost Office Pulse HR Admin rights")
+			on_access_lost(m.tenant, m.user, "someone who used it lost HR & staff HR Admin rights")
 	except Exception:
 		frappe.log_error(title="Remote control: rotation after a Pulse role change failed")

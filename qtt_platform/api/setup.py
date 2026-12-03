@@ -81,7 +81,7 @@ def build(user: str, tenant: str, with_roles: bool = True) -> list[dict]:
 
 @frappe.whitelist(methods=["GET"])
 def guides() -> list[dict]:
-	"""Every set-up guide this person can act on (HR's Office Pulse guide, the owner's Services guide, …)."""
+	"""Every set-up guide this person can act on (HR's HR & staff guide, the owner's Services guide, …)."""
 	user, tenant, _ctx = _who()
 	return build(user, tenant)
 

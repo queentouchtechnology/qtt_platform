@@ -1,4 +1,4 @@
-"""/app_map — the App Map for QTT staff (qtt_platform/app_map.py). Others get it through an Office Pulse share link."""
+"""/app_map — the App Map for QTT staff (qtt_platform/app_map.py). Others get it through an HR & staff share link."""
 
 import json
 

@@ -41,7 +41,7 @@ def _push(users: list[str], title: str, body: str, data: dict) -> None:
 
 
 def _pulse_people(ctx) -> dict[str, dict]:
-	"""People in the business who have Files (Office Pulse)."""
+	"""People in the business who have Files (HR & staff)."""
 	from qtt_platform.api.team_calls import can_screen_share
 
 	return {u: p for u, p in team._people(ctx.tenant).items() if can_screen_share(ctx.tenant, u)}
@@ -98,7 +98,7 @@ def share(space: str, path: str, users, permission: str = "view") -> dict:
 		done.append(u)
 		core.log(ctx.tenant, at.key, _space_of(at), at.path, "share", ctx.user, detail=f"{u}: {permission}")
 	if not done:
-		frappe.throw(_("Choose people in your business who have Office Pulse."))
+		frappe.throw(_("Choose people in your business who have HR & staff."))
 	me = team._names(ctx).get(ctx.user, ctx.user)
 	_push(done, _("{0} shared {1}").format(me, _title(at.key)), _("Open it in Files › Shared with me."), {"space": "shared"})
 	return shares(space, path)

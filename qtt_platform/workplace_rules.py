@@ -36,7 +36,7 @@ IMAGE = ("png", "jpg", "jpeg", "gif", "webp", "heic")
 
 # ---- calls -----------------------------------------------------------------------------------------------------------
 def call_sources(screen_share: bool) -> list[str]:
-	"""What a person may send in a call: microphone and camera; screen (and its sound) with Office Pulse."""
+	"""What a person may send in a call: microphone and camera; screen (and its sound) with HR & staff."""
 	return ["microphone", "camera"] + (["screen_share", "screen_share_audio"] if screen_share else [])
 
 

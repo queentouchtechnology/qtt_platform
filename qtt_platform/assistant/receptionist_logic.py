@@ -177,7 +177,7 @@ def last_handover_at(messages: list[dict]) -> float | None:
 
 
 def staff_note(*, reason: str, lead: dict, question: str) -> str:
-	"""The private note the team sees in Onbox when the receptionist hands over."""
+	"""The private note the team sees in Inbox when the receptionist hands over."""
 	lines = [HANDOVER_MARK + (f" — {reason}" if reason else "") + "."]
 	labels = {"name": "Name", "business": "Business", "need": "Needs"}
 	lines += [f"{labels[k]}: {v}" for k, v in lead.items() if k in labels]

@@ -18,7 +18,7 @@ AREAS: list[tuple[str, str, str | None, tuple[str, ...]]] = [
 	("social", "Social media", "QTT_SERVICES", ("services.marketing", "social.")),
 	("studio", "Studio", "QTT_STUDIO", ("studio.", "p:QTT_STUDIO")),
 	("inbox", "Inbox", "QTT_ONBOX", ("onbox.", "inbox.", "p:QTT_ONBOX")),
-	("suite", "Business Suite", "QTT_SERVICES", ("services.", "p:QTT_SERVICES")),
+	("suite", "Services", "QTT_SERVICES", ("services.", "p:QTT_SERVICES")),
 	("team", "Team & workplace", None, ("team.", "workplace.", "calendar.")),
 	("admin", "QTT Admin", None, ("admin.",)),
 	("os", "QTT OS (home, account, sign-in)", None, ()),

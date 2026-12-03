@@ -69,7 +69,7 @@ def upload_photo(kind: str = "Product") -> list[dict]:
 
 
 def _upload(tenant: str, kind: str) -> str:
-	"""The request's photo checked and kept (also QTT Studio › Photo Lab's upload); its name."""
+	"""The request's photo checked and kept (also Studio › Photo Lab's upload); its name."""
 	upload = frappe.request.files.get("file") if frappe.request else None
 	if not upload:
 		frappe.throw(_("Choose a photo."))

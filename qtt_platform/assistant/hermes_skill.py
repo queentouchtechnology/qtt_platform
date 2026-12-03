@@ -19,11 +19,11 @@ from qtt_platform.assistant.receptionist_logic import load_company
 
 PRODUCTS = {
 	None: "QTT OS app",
-	"QTT_OFFICE_PULSE": "Office Pulse",
-	"QTT_ORBITRA": "Orbitra",
-	"QTT_ONBOX": "Onbox",
-	"QTT_SERVICES": "QTT Business Suite",
-	"QTT_STUDIO": "QTT Studio",
+	"QTT_OFFICE_PULSE": "HR & staff",
+	"QTT_ORBITRA": "ERP",
+	"QTT_ONBOX": "Inbox",
+	"QTT_SERVICES": "Services",
+	"QTT_STUDIO": "Studio",
 }
 
 SKILL = """---

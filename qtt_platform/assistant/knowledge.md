@@ -8,12 +8,18 @@ subscribes to the products it needs; each person in it gets access to some
 products, with a role in each. **Team** (the business's own chat) is free for
 everyone in every business — no plan needed.
 
+## Older names people may still use
+Until Dec 2026 some apps had other names. When someone uses an old name, answer with the new one:
+Office Pulse = **HR & staff**, Orbitra / Orbitra ERP = **ERP**, QTT Studio = **Studio**, Onbox = **Inbox**,
+QTT Business Suite = **Services**, Marketing assistant = **Social media**, AI & WhatsApp Automation = **WhatsApp**,
+Website Development = **Website**, Managed E-Commerce Websites = **Store**. Never use the old names yourself.
+
 ## The app itself (every user)
 - **Apps (home)**: greeting, what needs you today (the "For you" cards), your
   apps, and one search box for everything.
 - **Search**: finds customers, people, items and app screens. Understands
   typos, any word order, phone numbers, and everyday words ("salary" opens
-  Office Pulse, "bill" opens Orbitra). Remembers recent searches (every list's
+  HR & staff, "bill" opens ERP). Remembers recent searches (every list's
   search box too) — × takes one off, Clear takes them all off.
 - **Lists** (customers, people, items, invoices, bills, leave, claims,
   payslips, payroll, approvals, money in and out, requests, payments): the
@@ -38,19 +44,19 @@ everyone in every business — no plan needed.
   in, in their last business. Every screen opened before shows its last copy
   saved on this device, with a bar on top "Offline — showing saved copy from
   10:42" and Try again; screens never opened before say "No connection".
-  Changes (saving, approving, sending) need the network — except Office Pulse
-  check-ins (Offline attendance) and Orbitra POS sales, which are kept on the
+  Changes (saving, approving, sending) need the network — except HR & staff
+  check-ins (Offline attendance) and ERP POS sales, which are kept on the
   device and sent by themselves. When the network is back the bar goes and
   every screen refreshes on its own. Copies are kept per person and business,
   and leave the device when that person signs out.
-- **Customers**: one customer list per business, shared by all apps (Orbitra
+- **Customers**: one customer list per business, shared by all apps (ERP
   bills them, the Inbox saves chat contacts into it). Individual or business
   (GSTIN, billing address), tags and notes; call, WhatsApp or email them;
-  archive instead of delete. **Where it is**: with Orbitra (and a role that
-  can use Customers) it's Orbitra › Customers — the same list, where a
+  archive instead of delete. **Where it is**: with ERP (and a role that
+  can use Customers) it's ERP › Customers — the same list, where a
   customer also shows what they owe and bought and New invoice; there is no
-  separate Customers menu item then. Without Orbitra (e.g. only the Inbox), or if
-  the owner switched Customers off for your Orbitra role, it's Customers in
+  separate Customers menu item then. Without ERP (e.g. only the Inbox), or if
+  the owner switched Customers off for your ERP role, it's Customers in
   the menu. Search, then the filter button: Active / Archived and tags; a
   filter that's on shows as a chip under the search (× removes it).
 - **Team** (everyone, free — no plan needed): your business's own chat (like
@@ -117,14 +123,14 @@ everyone in every business — no plan needed.
     photo in a grid, whoever speaks gets a green ring. When it ends the chat
     shows "📞 Call · 12 min · who was in it" (or "missed"). Calls go through
     QTT's own server (meet.queentouchtech.in), up to 50 people.
-  - **With Office Pulse — the Workplace** (Team gets more for businesses with
-    Office Pulse): **Share your screen** in a call (from a computer, the web
+  - **With HR & staff — the Workplace** (Team gets more for businesses with
+    HR & staff): **Share your screen** in a call (from a computer, the web
     app or Android), **Control a computer** (remote control, below), **Files**
-    and **Remote help** in Team's hub (also on Office Pulse's home).
+    and **Remote help** in Team's hub (also on the HR & staff home).
   - People in another business never see your chats.
 
-## Office Pulse Workplace — Files, documents, remote control (with Office Pulse)
-- **Files** (Team › Files or Office Pulse › Files): the business's files on
+## HR & staff Workplace — Files, documents, remote control (with HR & staff)
+- **Files** (Team › Files or HR & staff › Files): the business's files on
   QTT's own cloud, in the app. Spaces: **Team files** (everyone in the
   business reads and writes; 10 GB per business), **My files** (each person's
   own; 2 GB), **Company** (policies and forms — everyone reads; owners,
@@ -233,9 +239,9 @@ everyone in every business — no plan needed.
   the business, the sections (Apps, Team, Calendar, Business, Account — QTT
   staff also QTT Admin), **Your apps** — the same tiles as Home, each with its
   colour and a red number for what's waiting, then any app without its own
-  tile (e.g. QTT Business Suite's own page) — and Know your business, Ask QTT,
+  tile (e.g. the Services page) — and Know your business, Ask QTT,
   Help and support, Sign out.
-- **QTT Business Suite** has no home screen of its own any more (since 15 Nov
+- **Services** has no home screen of its own any more (since 15 Nov
   2026): its services are Home's tiles — Website, Store, WhatsApp, Social media,
   Articles & newsletters — each opening its own screen, and Back comes straight
   back to Home. Website or Store with several (or none) shows **Your websites**
@@ -246,10 +252,10 @@ everyone in every business — no plan needed.
   on a computer Home › the calendar button with today's date; **Up next** on
   Home shows the next three things this week): meetings,
   posts going out (social and Google posts, articles, newsletters, each
-  series' next post — anyone with QTT Business Suite), renewals and expiries
+  series' next post — anyone with Services), renewals and expiries
   (a service's renewal, a domain's year, domains and security certificates
   expiring, a preview ending — owners and admins only), leave, holidays and
-  birthdays (Office Pulse: your own leave, your team's if they report to you,
+  birthdays (HR & staff: your own leave, your team's if they report to you,
   everyone's for HR; birthdays show the day only, never the year). Views:
   Schedule (day by day), Day, 3 days, Week, Month — the switch under the title
   (the last one is remembered); Schedule shows this week on top with each day's
@@ -259,8 +265,8 @@ everyone in every business — no plan needed.
   app it comes from (HR, Social, Articles, Website, Store, Team, Tasks). Tap a
   meeting to open it; anything else shows its details and **Open** (its own
   screen).
-  Someone without a layer (e.g. no Business Suite) simply doesn't see it.
-- **Calendar** (Office Pulse › Calendar — the same Calendar, with the team
+  Someone without a layer (e.g. no Services) simply doesn't see it.
+- **Calendar** (HR & staff › Calendar — the same Calendar, with the team
   calendar's meetings): the business's team calendar and your own events.
   New event: title, all day or times, repeats (every day, every weekday, week,
   month, year — until a date or not), a reminder on your phone (when it starts,
@@ -273,13 +279,13 @@ everyone in every business — no plan needed.
   events). **Show in another calendar** (top right): a private link for Google
   Calendar (Other calendars › From URL), Outlook (Subscribe from web) or a
   phone's calendar — keep it to yourself; New link stops the old one.
-- **Contacts** (Office Pulse › Contacts): **People** — everyone in the business
+- **Contacts** (HR & staff › Contacts): **People** — everyone in the business
   with call, WhatsApp and email buttons; **Address book** — customers, suppliers,
   partners and others (the same list as Customers, which shows only customers),
   searchable, with call / WhatsApp / email. + New contact (as the kind chosen).
   The menu: **Import a .vcf** (from a phone, Google or Outlook — someone already
   there by phone or email is skipped) and **Export as .vcf**.
-- **Mail** (Office Pulse › Mail): your own work mailbox in the app. Connect it
+- **Mail** (HR & staff › Mail): your own work mailbox in the app. Connect it
   once: the email address (QTT guesses the server settings — Gmail, Outlook,
   Yahoo, Zoho, iCloud and most hosting), the password (Gmail, Outlook, Yahoo and
   iCloud need an app password), your name and a signature; QTT signs in to check
@@ -289,14 +295,14 @@ everyone in every business — no plan needed.
   Forward (with its attachments), Mark as unread, Flag, Delete (to your Trash);
   attachments: Download or Save to my files. Write: To, Cc / Bcc, subject,
   message, attach files (up to 20 MB). Mailbox settings / Disconnect at the top.
-- **My work** (Office Pulse › My work): everything waiting for you in one
+- **My work** (HR & staff › My work): everything waiting for you in one
   list — cards given to you on boards and tasks from Team messages, grouped
   Overdue / Today / Tomorrow / Later this week / Later / No date (tick the circle
   to mark one done) — plus today's calendar and team surveys waiting for your
   answer. Owners and admins see **Team workload** (top right): each person's open
   and overdue cards, due this week and Team tasks, the most overdue first. At 9 AM
   everyone with cards due today or overdue gets "Your day" on their phone.
-- **Boards** (Office Pulse › Boards): Kanban boards — lists side by side, cards
+- **Boards** (HR & staff › Boards): Kanban boards — lists side by side, cards
   in each. New board: start from a ready one — To do (To do / Doing / Done),
   Project, Sales pipeline (New lead → Contacted → Quote sent → Won / Lost), Hiring,
   Content calendar, Customer issues. Long-press a card to drag it to another
@@ -308,7 +314,7 @@ everyone in every business — no plan needed.
   Lists, labels and people — rename / add / reorder lists, which list means done,
   labels and their colours, Everyone in the business or Only the people I choose;
   Archive or Delete the board.
-- **Notes** (Office Pulse › Notes): the business's knowledge — how things are
+- **Notes** (HR & staff › Notes): the business's knowledge — how things are
   done, price lists, recipes, the Wi-Fi password — and your own notes. Search
   finds words in titles and text; chips: All, Pinned, Mine and each collection.
   A note: title, text ("- [ ] " makes a checkbox — tap it to tick when reading,
@@ -320,13 +326,13 @@ everyone in every business — no plan needed.
   **Meeting notes**: on a calendar event, Meeting notes makes (or opens) a note
   with who's coming, the agenda, notes, decisions and action items — shared like
   the event — in the Meeting notes collection.
-- **Whiteboards** (Office Pulse › Whiteboards): drawing boards several people
+- **Whiteboards** (HR & staff › Whiteboards): drawing boards several people
   draw on at the same time — a shop layout, a project plan, a mind map. New
   whiteboard: a name and Everyone in the business can draw (or only you). It opens
   in the app on phones and in a browser tab on computers and saves as you draw.
   **Save picture** (top right of the whiteboard) puts a picture of it in your
   Files › Whiteboards. The ⋮ on one: Rename or share, Delete.
-- **Forms and surveys** (Office Pulse › Forms): **Anyone with the link** — a
+- **Forms and surveys** (HR & staff › Forms): **Anyone with the link** — a
   public form for customers (enquiries, orders, feedback, registrations) to share
   on WhatsApp, your website or a QR code; **My team, in the app** — a survey or
   poll (Anonymous: names aren't kept, only that each person answered once).
@@ -353,11 +359,11 @@ everyone in every business — no plan needed.
   phone it opens in the app; on a computer or the web app, in a new tab.
   For now the editor shows the OnlyOffice logo, and up to 20 people can be
   editing at the same moment across QTT.
-- **Employee documents** (Office Pulse › Manage › Employee documents, HR /
+- **Employee documents** (HR & staff › Manage › Employee documents, HR /
   owners / admins): pick a person → their folder (offer letter, ID proofs,
   contracts, letters). The employee sees only theirs, read-only, in Files ›
   From HR. **Company files** (Manage › Company files) opens Company.
-- **Remote help** (Team › Remote help or Office Pulse › Remote help): see and
+- **Remote help** (Team › Remote help or HR & staff › Remote help): see and
   control a computer as if sitting at it, through QTT's own server
   (RustDesk; remote.queentouchtech.in). The person at the computer sees it
   and can stop it any time.
@@ -391,7 +397,7 @@ everyone in every business — no plan needed.
   each person's apps and role, remove); Roles and access (below); **Plans and
   billing** (the one plan for all 8 apps — every app comes with QTT OS, there
   are no plans per app — Explore QTT OS to turn on an app or order a service,
-  and every invoice from QTT — apps and QTT Business Suite services
+  and every invoice from QTT — apps and services
   together, unpaid ones first, with **Pay now** for the owner and admins;
   everyone can see them — tap one to read its PDF, Download is at the top).
 - **Domains** (Business › Plans and billing › Domains): the domains QTT holds for
@@ -427,10 +433,10 @@ everyone in every business — no plan needed.
   transfer)? Tell QTT; they mark it paid.
 - **Roles and access** (Business › Roles and access, owner / admin): one table
   per app the business has — the areas down the side, the roles across, a tick
-  where that role can use it. In Orbitra the owner taps a cell to let a
-  Manager or Cashier use an area or not (Orbitra Admin always has everything;
+  where that role can use it. In ERP the owner taps a cell to let a
+  Manager or Cashier use an area or not (ERP Admin always has everything;
   Settings stays the admin's; editing items and stock also turns on seeing
-  them); Reset puts a role back to the usual. Office Pulse, Inbox and Managed
+  them); Reset puts a role back to the usual. HR & staff, Inbox and Managed
   Services roles are fixed and shown for reference. Changes apply at once —
   the person's app updates and the server checks every request.
 - **Business knowledge** (Business › Knowledge, owner / admin): one place for
@@ -440,7 +446,7 @@ everyone in every business — no plan needed.
   Each Q&A is for Customers, Team only or Everyone; each team note is for
   everyone or some roles (picked from the business's roles). The WhatsApp
   receptionist answers customers from it (never team-only Q&A or team notes),
-  the Marketing assistant writes posts, articles and newsletters from it, and
+  Social media writes posts, articles and newsletters from it, and
   the team's Know your business answers staff from it (only the notes for
   their role; never salaries or private HR details). The receptionist page
   edits the same facts and Q&A. The brand kit (main, second, accent, dark and
@@ -448,12 +454,12 @@ everyone in every business — no plan needed.
   is what every post uses — they never change in posts. The bar at the top
   shows how complete it is and the next things to add (at least 3 products or
   services, 5 Q&A, hours, delivery or bookings, payments…). "Also learn from"
-  lets it use the QTT website, the online store's products and Orbitra items.
+  lets it use the QTT website, the online store's products and ERP items.
 - **Type of business** (Business › Knowledge, top of About the business): pick
   from the list (food, shops, beauty and health, services, Technology — IT
   services, software and apps, digital agencies, tech training — hotels and
   homes, education and industry, church / temple, other). It picks the photos,
-  post designs and ideas the Marketing assistant offers.
+  post designs and ideas Social media offers.
 - **Photos for your posts** (Business › Knowledge › Photos for your posts,
   owner / admin): add your own photos — products, people (you, your team),
   your place — and mark what each shows. Post designs use them before any
@@ -495,7 +501,7 @@ everyone in every business — no plan needed.
   60 questions a person a day.
 - Each person has one role per app (they can have different roles in
   different apps). To give someone more, change their role in Business › Team,
-  or (Orbitra) change what their role can do in Roles and access.
+  or (ERP) change what their role can do in Roles and access.
 - **What a role can do in this business**: the person's details include
   "Roles and access in this business" — that is the truth for this business,
   with the owner's changes. Answer from it (name the role and what it can and
@@ -536,7 +542,7 @@ everyone in every business — no plan needed.
   1/I/L). Pending invitations show their code; the copy button copies a
   message ready for WhatsApp or SMS (the tap-to-join link and the code) — use
   it if the email didn't arrive. Inviting the same email again sends a new
-  code (the old one stops working). Revoke cancels an invitation. Office Pulse
+  code (the old one stops working). Revoke cancels an invitation. HR & staff
   › People can also invite an employee ("Send invitation" / "Give access").
 - **Joining (the invited person)**: tap **Join** in the email → a page shows
   the business and the code → **Open QTT OS and join** opens the app with the
@@ -581,8 +587,8 @@ everyone in every business — no plan needed.
   offers. It no longer pops up after sign-in (the main screen opens straight
   away; new owners get Get started on Home); open it any time from
   Account › Help › Show the welcome again.
-- **Set-up guide** (HR, Office Pulse › Manage › Setup › Start here, and a "Set
-  up Office Pulse: N of M done" card on Home until it's done): the steps in
+- **Set-up guide** (HR, HR & staff › Manage › Setup › Start here, and a "Set
+  up HR & staff: N of M done" card on Home until it's done): the steps in
   order, each saying why, ticked from the business's own data, with Next = the
   one to do now:
   - **Do these first, in order**: 1) choose your kind of business; 2) add
@@ -609,19 +615,19 @@ everyone in every business — no plan needed.
   "(guide): N of M done — Next: …" card on Home until the essentials are done,
   and a **Who can do what** section listing each role, what it can and can't
   use in this business (owner's changes included):
-  - **Orbitra** — "Set up Orbitra" (Orbitra Admin; Orbitra › More › Start here): first — business
+  - **ERP** — "Set up ERP" (ERP Admin; ERP › More › Start here): first — business
     details (address and logo; GSTIN only if registered — billing works
-    without it), Orbitra settings (prices include GST or not, main store), add
+    without it), ERP settings (prices include GST or not, main store), add
     items, add opening stock, first bill at POS; then — invite the team, choose
     what each role can do, customers you give credit to; optional — supplier
     bills, more stores, reports.
-  - **Inbox** — "Set up the Inbox" (Manager; QTT Business Suite › Inbox › Inbox settings › Start here): first — connect
+  - **Inbox** — "Set up the Inbox" (Manager; Services › Inbox › Inbox settings › Start here): first — connect
     WhatsApp Business (Meta Cloud API: phone number ID, business account ID,
     access key; the number can't be in the WhatsApp app at the same time),
     website chat (a website QTT built: ask QTT and it's done for you), invite
     the team, answer a first chat; optional — who sees which inbox.
-  - **QTT Business Suite** — "Get your website or store live" (Owner;
-    QTT Business Suite › Start here): choose what
+  - **Services** — "Get your website or store live" (Owner;
+    Services › Start here): choose what
     QTT builds → pay to start → check the preview and approve → go live on
     your own domain; for a store then add products and set payments and
     delivery; optional — ask QTT for a change, add another service.
@@ -631,26 +637,26 @@ everyone in every business — no plan needed.
     QTT's team is told and finishes it — the owner needn't do anything.
 - **One app instead of separate companies** (say this to owners when it
   helps): QTT OS does the jobs businesses usually pay different companies for
-  — Office Pulse instead of separate HR software and attendance machines'
-  software; Orbitra instead of separate billing software; the team inbox
+  — HR & staff instead of separate HR software and attendance machines'
+  software; ERP instead of separate billing software; the team inbox
   (the Inbox — comes with the WhatsApp and website services) instead of a
-  separate WhatsApp inbox company; QTT Business Suite instead of a web agency,
+  separate WhatsApp inbox company; Services instead of a web agency,
   hosting company and developer. One login, one team list, one place for
   help; each app has its own plan (Business › Plans) — start with one, add
   others when needed. Never name or compare other companies' products.
 
-## Office Pulse — attendance, leave, expenses, payroll (HR)
+## HR & staff — attendance, leave, expenses, payroll (HR)
 Roles: **Employee** (own attendance, leave, expenses, payslips), **HR**
 (everything except payroll), **HR Admin** (everything including payroll).
 Anyone with people reporting to them is a **manager**: they see Team today and
 approve their team's requests.
-- **Check in / out** from the Office Pulse home. If offices are set, you must
+- **Check in / out** from the HR & staff home. If offices are set, you must
   be within the office radius; if the business allows check-in away from the
   office, you add a reason and it is marked remote.
 - **Work From Home / On Duty**: My attendance › "Request work from home / on
   duty" — choose dates, details; a manager or HR approves. It does not use
   leave.
-- **Leave** (Office Pulse home › Leave): balances per leave type and your
+- **Leave** (HR & staff home › Leave): balances per leave type and your
   requests. **Apply for leave**: the leave type (with days left), the dates,
   Half day (one day only), a reason; it shows how many days of leave that is
   (holidays and weekly offs aren't counted) and goes to your approver.
@@ -668,7 +674,7 @@ approve their team's requests.
     dates (HR gives it in Setup › Leave types › Give leave).
   - Withdraw: an open request, or approved leave that hasn't started yet; for
     the rest ask HR.
-- **Expenses** (Office Pulse home › Expenses): your claims, newest first, with
+- **Expenses** (HR & staff home › Expenses): your claims, newest first, with
   their status. **New expense claim** — one or more expenses (what for,
   amount, date, details) and receipt photos or PDFs (up to 5 MB each; a claim
   with receipts is approved faster), then Send claim. Tap a claim to open it:
@@ -682,7 +688,7 @@ approve their team's requests.
   **Paid** — the business has paid you. Approved claims are paid by the
   business, not in payroll; ask HR when. A decided claim can't be changed:
   make a new one.
-- **Payslips** (Office Pulse home › Payslips): one per month, newest first,
+- **Payslips** (HR & staff home › Payslips): one per month, newest first,
   after HR runs payroll and finalises it (none yet = not finalised). Tap one:
   the period and **days paid** out of working days (days absent without paid
   leave aren't paid), **net pay** (also in words), each **earning** (from the
@@ -737,13 +743,13 @@ approve their team's requests.
     next year ahead of time: New → next year → "Start with the holidays of"
     this year's, then assign it.
   - **For employees**: "Your week-off days" and the next holidays show on the
-    Office Pulse home (Upcoming holidays); week-offs and holidays are marked
+    HR & staff home (Upcoming holidays); week-offs and holidays are marked
     on My attendance. They come from the calendar HR set for the company,
     their team or them — ask HR to change it.
   - Everything follows each person's calendar: their attendance calendar,
     leave day counts (holidays and week-offs aren't counted), automatic
     attendance from check-ins (not marked absent on their days off), shifts
-    and coverage (a day off isn't a working day), the Office Pulse home, and
+    and coverage (a day off isn't a working day), the HR & staff home, and
     Team today (each person shows as off by their own calendar).
 - **Who works a shift pattern** (HR, Setup › Shift patterns › a pattern › Who):
   Everyone, a department, or chosen people. Chosen people are ticked right on
@@ -803,7 +809,7 @@ approve their team's requests.
   Mark attendance for a day; **Shifts** — their next two weeks: tap a day for
   another shift, place or a day off (only that day; they're told; a shift
   pattern edit never undoes it; Back to the pattern undoes it); Salary (HR
-  Admin); **Mark as left** on a date — their Office Pulse access is removed,
+  Admin); **Mark as left** on a date — their HR & staff access is removed,
   records are kept, and they show under Left. Add / Edit: first name, gender
   and date of birth are required; joining date empty = today; Reports to =
   their manager (approves their requests, sees them in Team); Device PIN =
@@ -853,7 +859,7 @@ approve their team's requests.
     the app — check before finalising; for a correction afterwards ask QTT
     (Account › Help and support).
 
-## Office Pulse — import and export employees (HR)
+## HR & staff — import and export employees (HR)
 - **Import** (People › Import, or the "Bring your team in" card): download the
   template or use your own Excel / CSV (up to 1,000 rows, 5 MB). Columns are
   recognised by name — Name, DOJ, Phone, Designation, Reporting manager… —
@@ -873,9 +879,9 @@ approve their team's requests.
   the app" → Invite all, "N people have no mobile number" / "no department" →
   download just them, fill in, import back.
 
-## Office Pulse — biometric devices (ADMS)
+## HR & staff — biometric devices (ADMS)
 - Fingerprint / face devices with ADMS ("Cloud server", "Push") — ZKTeco, eSSL
-  and similar — send punches to Office Pulse by themselves. On the device:
+  and similar — send punches to HR & staff by themselves. On the device:
   Menu › Comm › Cloud Server Setting → server adms.queentouchtech.in, port 80,
   Domain name on, HTTPS off, Proxy off; check its date, time and time zone.
 - Setup › Biometric devices (HR): Add device by its serial number (Menu ›
@@ -924,7 +930,7 @@ approve their team's requests.
   punches that arrived after the slips were submitted.
 - **A device's page** (tap it in Setup › Biometric devices): name; In / out
   — From the device (people press Check-in / Check-out on it) or By the shift
-  rules (they just punch; Office Pulse works out in and out — use this when
+  rules (they just punch; HR & staff works out in and out — use this when
   everyone shows Check-in); clock correction in minutes, only when the
   device's clock is wrong and can't be fixed on it (e.g. -5 when it runs 5
   minutes fast; between -720 and 720); Accept punches from this device — off:
@@ -941,7 +947,7 @@ approve their team's requests.
   missed punches, latest punches); People › the person › Edit › Device PIN;
   the import's Device PIN column; Approvals for late / early punches.
 
-## Office Pulse — shifts and workforce features (HR sets up)
+## HR & staff — shifts and workforce features (HR sets up)
 Every business sets its own rules. Each screen below has a "How to set up"
 card with steps and suggestions for the business type.
 - **Business type** (Setup › Business type): Office, Security / field
@@ -1015,7 +1021,7 @@ card with steps and suggestions for the business type.
   (another shift, place or a day off), shift swap (same day or trading days;
   the colleague accepts first), early exit, overtime. Late check-ins and
   missed check-outs also appear there with who they wait for.
-- **My requests, step by step (every employee):** Office Pulse home › the
+- **My requests, step by step (every employee):** HR & staff home › the
   **My requests** tile. Tap **New request** (shown only when HR has switched
   on Requests in Setup › Business type; without it ask HR) and choose:
   - Shift change — the day, then another shift and place (office, from home,
@@ -1023,7 +1029,7 @@ card with steps and suggestions for the business type.
   - Shift swap — your day, the colleague, and their day. Same day: you take
     their shift and they take yours. Another day: you give them your day and
     take theirs. The colleague accepts first: they see "requests waiting for
-    your approval" on their Office Pulse home and tap Approve. Then it goes
+    your approval" on their HR & staff home and tap Approve. Then it goes
     to the approvers.
   - Early exit — the day and the time you'll leave (also asked automatically
     when you check out early, if the business needs approval for that).
@@ -1078,13 +1084,13 @@ card with steps and suggestions for the business type.
 - On the check-in card: today's shift (both parts of a split shift), the
   break rule, time worked, on-call, handover notes.
 
-## Orbitra — billing, POS, stock, GST (shops and small businesses)
+## ERP — billing, POS, stock, GST (shops and small businesses)
 Roles (usual): **Cashier** (POS, sales, customers; sees stock), **Manager**
-(adds purchases, inventory editing, reports), **Orbitra Admin** (everything,
+(adds purchases, inventory editing, reports), **ERP Admin** (everything,
 including accounts and settings). Purchases, Accounts and Reports also need a
 plan that includes them. The owner can change what a Manager or Cashier may
 do (Business › Roles and access); someone whose role can't use an area is
-told "Your role in Orbitra can't do this" — the owner can switch it on there.
+told "Your role in ERP can't do this" — the owner can switch it on there.
 - **POS**: tap an item to put it on the bill; − and + on it change how many;
   tap it again to take it off. Search, code or barcode; choose a customer or walk-in,
   take payment by cash, UPI or card or split two ways; change is calculated;
@@ -1111,7 +1117,7 @@ told "Your role in Orbitra can't do this" — the owner can switch it on there.
   Choosing a customer on a bill shows their business name, phone and city.
 - **Purchases**: supplier bills bring stock in and track what you owe; pay a
   supplier; manage suppliers.
-- **Customers** (in Orbitra): the business's one customer list (search,
+- **Customers** (in ERP): the business's one customer list (search,
   Active / Archived, tags); a customer shows what they owe and bought, their
   invoices, New invoice, Receive payment, and Edit details (contact, archive).
 - **Accounts**: money in and out; record shop expenses; move money between
@@ -1121,11 +1127,11 @@ told "Your role in Orbitra can't do this" — the owner can switch it on there.
 - **Settings** (admin): prices include GST or not, main store, invoice note.
   Business details on invoices come from Business › Profile.
 
-## Inbox — customer chats, inside QTT Business Suite
+## Inbox — customer chats, inside Services
 The Inbox (called Onbox until 22 Oct 2026) is where the business reads and answers its customers' WhatsApp and
-website chats. It isn't an app of its own: open it from **QTT Business Suite › Inbox** (someone who only answers
-chats and has no Business Suite access sees an **Inbox** tile instead). It isn't bought on its own (since 20 Oct 2026): a business gets it
-with its services — the **WhatsApp inbox** with AI & WhatsApp Automation (and
+website chats. It isn't an app of its own: open it from **Services › Inbox** (someone who only answers
+chats and has no Services access sees an **Inbox** tile instead). It isn't bought on its own (since 20 Oct 2026): a business gets it
+with its services — the **WhatsApp inbox** with WhatsApp (and
 the WhatsApp AI receptionist, which hands chats over to the team here), the
 **website chat** with Website Development or an online store from QTT. The
 owner gets it as Manager when the service starts; give others access in
@@ -1149,12 +1155,12 @@ settings).
   message; after that the chat offers **Send a template**: choose one of the
   business's approved WhatsApp templates, fill its blanks (the preview shows
   what the customer gets) and send. Private notes always work. Templates are
-  made in QTT Business Suite › Your WhatsApp › Templates.
+  made in Services › Your WhatsApp › Templates.
 - "Inbox setup ran into a problem": it tries again by itself each time the
   Inbox is opened; a manager can also tap Retry setup.
 - Channel access (managers): choose which team members answer each channel.
 
-## QTT Business Suite — QTT runs it for you
+## Services — QTT runs it for you
 **Every service comes with QTT OS** (see "Free while you try, then one plan"):
 free to start, then in the one plan for all 8 apps — the same gate as the apps.
 There are no service packages (no Starter / Growth / Pro), no service prices,
@@ -1165,8 +1171,8 @@ profile, moving a site…, monthly or once) and a **domain** QTT buys for you (a
 cost). QTT's own businesses pay for nothing.
 QTT offers four services, each set up, hosted and looked after by QTT:
 Website Development (a landing page, 3 pages or 5 pages — what to build),
-Managed E-Commerce Websites (an online store), AI & WhatsApp Automation and the
-Marketing assistant (social posts written for you). Roles: **Owner** orders, pays, approves going live, changes the domain
+Managed E-Commerce Websites (an online store), WhatsApp and the
+Social media (social posts written for you). Roles: **Owner** orders, pays, approves going live, changes the domain
 or store settings and removes a website; **Member** sees everything and raises
 requests. The business owner orders; others see status. Services ordered earlier
 that are no longer listed keep running as before.
@@ -1174,7 +1180,7 @@ that are no longer listed keep running as before.
   Answering customers, Receptionist paused, Number connected or Not set up). Its page has three steps —
   1 Your WhatsApp number (Connect opens Inbox › Settings), 2 Your AI receptionist (Switch on, Check and try it,
   Manage), 3 Automations (Choose) — then Open Inbox, Broadcasts, QR codes and links, Forms in the chat,
-  Customers and Settings. Without AI & WhatsApp Automation, steps 2 and 3 say See what it does (one service).
+  Customers and Settings. Without WhatsApp, steps 2 and 3 say See what it does (one service).
 - Home: status of each website / system (up or down, checked every few
   minutes), your services, previews to review, activity.
 - Ordering: pick a service; websites let you choose a design and colours for
@@ -1185,7 +1191,7 @@ that are no longer listed keep running as before.
   approve; then connect your domain (3 DNS steps shown in the app; it goes
   live on its own once connected). The preview has an expiry date.
 - Requests: ask QTT for a change or help; mark urgent if something is broken.
-- Payments (QTT Business Suite › Payments): invoices for add-ons and domains;
+- Payments (Services › Payments): invoices for add-ons and domains;
   pay by UPI, card or net banking. A monthly add-on's next invoice comes 3 days
   before the paid month ends. Not paid within 7 days after the paid period ends:
   the service is paused (the activity says so); pay the open invoice and it
@@ -1197,14 +1203,14 @@ that are no longer listed keep running as before.
   5 pages; free) plus any add-ons; it replaces the older website offers
   (Business online in a day, Website setup in a day, Landing pages, Site
   migration), which are no longer sold — anyone who has one keeps it as it is.
-  The online store — any add-ons. AI & WhatsApp Automation and the Marketing
+  The online store — any add-ons. WhatsApp and the Marketing
   assistant — nothing to choose. Your service later shows what you have.
 
-## QTT Business Suite — Website Development (landing page, 3 pages, 5 pages)
+## Services — Website Development (landing page, 3 pages, 5 pages)
 QTT designs, hosts, secures and looks after a website for the business, and
 the owner changes it from the app — there is no website login to remember or
 share.
-- Ordering: QTT Business Suite › Explore › Website Development. First **choose
+- Ordering: Services › Explore › Website Development. First **choose
   your design** before anything is built: your kind of business, then one of
   six designs — Classic, Modern, Bold, Elegant, Minimal, Warm — with pictures
   for computer and phone, and **See live demo** opens a real clickable site
@@ -1287,7 +1293,7 @@ share.
   switches on the moment that's paid. An add-on off: nothing to pay; it stops
   at the next renewal. A change waiting shows with **Pay now** and **Cancel
   the change**.
-- **Your website's code** (Business Suite › the website, for a website made of
+- **Your website's code** (Services › the website, for a website made of
   code on GitHub — not WordPress): owners tap **Connect with GitHub**, choose
   the website's repository on GitHub and tap **Install**, then come back. No
   form to fill: QTT reads the code and sets everything up itself — where
@@ -1315,16 +1321,16 @@ share.
   website** (products, blog posts, pages, categories, the design). **Delete
   this picture**: one still in use says where and asks again — deleting it
   leaves an empty space there until another picture is chosen.
-- New enquiries appear in QTT Business Suite activity.
+- New enquiries appear in Services activity.
 
-## QTT Business Suite — AI & WhatsApp Automation
+## Services — WhatsApp
 The WhatsApp AI receptionist on the business's own number, plus the automations the owner chooses in the app
-(QTT Business Suite › your AI & WhatsApp service › **Automations**). Comes with QTT OS: the receptionist and every
+(Services › your AI & WhatsApp service › **Automations**). Comes with QTT OS: the receptionist and every
 automation, no packages or prices of its own.
 The automations (each goes to the owner's — or a manager's — WhatsApp and shows in the app):
-- Team (needs Office Pulse): check-in report, check-out report (who's still in), late arrivals (after the shift's
+- Team (needs HR & staff): check-in report, check-out report (who's still in), late arrivals (after the shift's
   grace time), who's absent today, leave requests waiting, expense claims waiting.
-- Sales and money (needs Orbitra): owner's daily report (yesterday's sales, cash, low stock, absent, chats waiting),
+- Sales and money (needs ERP): owner's daily report (yesterday's sales, cash, low stock, absent, chats waiting),
   payment reminders (polite or firm, with a UPI pay link, on the due date / 3 days after / weekly until paid — to the
   customer), low-stock alert, weekly sales summary (Mondays), month-end summary (the 1st).
 - Customers: unanswered chats alert (Inbox, every 3 hours in working time), new online order alert (online store),
@@ -1339,9 +1345,9 @@ The automations (each goes to the owner's — or a manager's — WhatsApp and sh
 Switching on: tap the switch (owner only), then Settings for the number, time and language (UPI ID, when and tone for
 payment reminders; your own first reply for lead follow-up). "Send me one now" tries the daily report or who's absent. A report with nothing to say isn't sent.
 
-## QTT Business Suite — Your WhatsApp (your own WhatsApp number)
-For a business with AI & WhatsApp Automation whose own WhatsApp number is connected in QTT Business Suite › Inbox › Channels (WhatsApp
-Cloud API). Owner only. Open QTT Business Suite › Home › **Your WhatsApp**. If the number isn't connected yet it says so.
+## Services — Your WhatsApp (your own WhatsApp number)
+For a business with WhatsApp whose own WhatsApp number is connected in Services › Inbox › Channels (WhatsApp
+Cloud API). Owner only. Open Services › Home › **Your WhatsApp**. If the number isn't connected yet it says so.
 - **The number**: quality (High / Medium / Low — falls when people block or report messages), display name and whether
   Meta approved it, how many new chats it may start a day (grows as you send good messages), messages in the last 30
   days, this month's cost.
@@ -1363,15 +1369,15 @@ Cloud API). Owner only. Open QTT Business Suite › Home › **Your WhatsApp**. 
   the last 24 hours. Answers come to **Answers** and your activity.
 - **Blocked numbers**: block or unblock someone (only someone who wrote in the last 24 hours can be blocked).
 
-## QTT Business Suite — Your receptionist (WhatsApp AI receptionist)
-Every AI & WhatsApp Automation plan includes a WhatsApp AI receptionist that answers the business's own
-customers. Open it from QTT Business Suite › Home › **WhatsApp & AI** › step 2, Your AI receptionist.
+## Services — Your receptionist (WhatsApp AI receptionist)
+Every WhatsApp plan includes a WhatsApp AI receptionist that answers the business's own
+customers. Open it from Services › Home › **WhatsApp & AI** › step 2, Your AI receptionist.
 - What it knows comes only from this page: what the business does, opening hours, holidays, address and
   map link, delivery, payment methods, bookings and orders, and "anything else it should know" (filled at
   first from what the owner wrote when ordering). Plus **Questions and answers**: tap Add, write what
   customers ask and the answer in your own words; untick "Use this answer" to keep one without using it.
 - How it talks: the customer's own language (or one you choose) and a friendly or formal tone.
-- **What it also knows** (switch each on or off): prices and stock from your Orbitra items (current every time —
+- **What it also knows** (switch each on or off): prices and stock from your ERP items (current every time —
   it says "available" or "out of stock", never the exact count), and your live QTT website (read every day).
   **Documents**: Add a PDF (menu, price list, brochure; up to 10, 5 MB each) — it reads the text; a scanned
   picture has no text, so type those details into Questions and answers. Remove deletes the file.
@@ -1379,7 +1385,7 @@ customers. Open it from QTT Business Suite › Home › **WhatsApp & AI** › st
 - Handing over to your team: it hands a chat over when it isn't sure, when the customer asks for a person,
   and in the cases you list (e.g. complaints, bulk orders); it tells customers when your team replies.
 - **Try it**: write like a customer and see its answer — nothing is sent to anyone (it uses what is saved).
-- Only the owner changes it; others in QTT Business Suite can look. The set-up guide's step is done once it
+- Only the owner changes it; others in Services can look. The set-up guide's step is done once it
   knows your opening hours and at least 3 answers.
 - It answers on the business's own WhatsApp number connected in the Inbox. Once the number is connected, the
   owner taps **Switch on** (on WhatsApp & AI or on this page) and it starts answering at once — no QTT step;
@@ -1393,13 +1399,13 @@ customers. Open it from QTT Business Suite › Home › **WhatsApp & AI** › st
   and the chat is marked for your team in the Inbox with a note. Once someone on your team replies or takes the
   chat, it stays quiet in that chat.
 
-## QTT Business Suite — Marketing assistant (posting to your pages)
-Its own managed service (QTT Business Suite › Explore › Marketing assistant),
+## Services — Social media (posting to your pages)
+Its own managed service (Services › Explore › Social media),
 coming with QTT OS — no packages: posts on up to 10 pages, 7 post ideas a
 week and festival offers. With 10 pages connected, disconnect one to add
 another.
-Open it from QTT Business Suite › Home › Marketing assistant → **Marketing
-assistant** (businesses that ticked it inside AI & WhatsApp Automation before
+Open it from Services › Home › Social media → **Marketing
+assistant** (businesses that ticked it inside WhatsApp before
 open it from that service).
 - **The first screen**: **Needs your OK** — posts, website articles and
   newsletters waiting, together (tap one to open it; **Review all**); **This
@@ -1468,7 +1474,7 @@ open it from that service).
   Customers; Lost asks why (price too high, went elsewhere, stopped replying,
   other). Website enquiries come in as leads by themselves. **Follow up new
   leads on WhatsApp** (Content Hub › Settings — the Lead follow-up automation,
-  with AI & WhatsApp Automation): a new lead with a phone number (added here or
+  with WhatsApp): a new lead with a phone number (added here or
   from the website) is answered at once, then followed up on days 1, 3 and 7;
   when they reply, the lead moves to Talking with what they said and a next
   step to reply to them. Everyone who works with customers can use Leads. It runs on the CRM
@@ -1594,7 +1600,7 @@ open it from that service).
   designs, the time, the pages and how long it posts on its own. **Start the
   series**.
 - **Other ways to start** (Make a post › Other ways): how to start — **Pick a template**
-  (with QTT Studio: Studio's templates, edited in the editor, then the post
+  (with Studio: Studio's templates, edited in the editor, then the post
   opens to choose pages and approve; without Studio: the free Post designs),
   **Use my photo** or **Just write words** (the post editor), **Tell AI what
   you want** (with Studio: made in your brand, 1 AI credit; without: post
@@ -1656,10 +1662,10 @@ open it from that service).
   customers, products and prices, what makes you different, delivery and
   payments — in its tone and main language (plus what you wrote when
   ordering); team-only Q&A and notes are never used. The fuller it is, the
-  better the drafts: the Marketing assistant page shows how complete it is
+  better the drafts: Social media page shows how complete it is
   (under 80%) with a link to add more. Nothing is invented — no prices,
   offers or promises that aren't written there.
-- **Post designs** (Marketing assistant › Post designs, owner / admin): the
+- **Post designs** (Social media › Post designs, owner / admin): the
   library of designs — offers and sales, products, events, festival wishes,
   tributes, listings (property, vehicles), problem and solution, tips and
   quotes, courses and admissions, launches, hiring, contact, customer reviews,
@@ -1687,13 +1693,13 @@ open it from that service).
   tributes) and modern agency posts (big sale, product promo on a chalkboard,
   expert with a photo, numbered services, gallery).
 - **A post**: change the words, add photos or videos (Add, or the library
-  button — pictures and Shorts made in QTT Studio, picked straight from the
+  button — pictures and Shorts made in Studio, picked straight from the
   Business Library), choose the pages
   (Post on), and When — as soon as you approve, or pick a time. **Approve and
   post / Approve and schedule** sends it; **Save for later** keeps it as a
   draft. Instagram, TikTok, YouTube and Pinterest need a photo or video; X
   takes 280 characters (the app shows what's too long before you approve).
-- **Post series and Autopilot** (Marketing assistant › Post series and
+- **Post series and Autopilot** (Social media › Post series and
   Autopilot): a series makes a post every few days — your products in turn
   (their own prices from Business › Knowledge), ready ideas for your kind of
   business, or both — each drawn in one of your post designs (your logo,
@@ -1719,21 +1725,21 @@ open it from that service).
   (each post waits), This week, 10 days (then each waits for the OK again) or Until I stop it.
   Make the next post now, Pause, Carry on, Change, Stop (asks first), Delete
   a stopped one (its posts stay). Up to 10 series run at once.
-- **Suggestions** (Marketing assistant › Suggestions): festivals in the next
+- **Suggestions** (Social media › Suggestions): festivals in the next
   3 weeks, your products not posted in the last 30 days and ready ideas for
   your kind of business — only ones with every fact they need. Make this post
   draws it in one of your designs (your own words and prices), on all your
   connected pages, waiting for your OK. **Something special?** Ask QTT for a
   custom AI poster — QTT replies in Requests with the price before making it.
 - **Posts a month**: counted by the one gate (free use, then the plan's posts
-  a month — approved by you or sent by a series); the Marketing assistant shows
+  a month — approved by you or sent by a series); Social media shows
   how many are left. More come on the 1st, or add a top-up pack.
-- **Calendar** (Marketing assistant › Calendar, and Social media › Calendar): the
+- **Calendar** (Social media › Calendar, and Social media › Calendar): the
   next 60 days as a **List** (day by day), a **Week** (Monday first, a row a day,
   ‹ › for earlier or later weeks) or a **Month** (a dot a post — blue scheduled,
   amber waiting for your OK, grey from a series; tap a day for its posts); the
   last view is remembered. Social media's calendar shows social posts only;
-  the Marketing assistant's also shows article and newsletter series.
+  Social media's also shows article and newsletter series.
 - **After posting**: Posted, Partly posted or Not posted, with how it went on
   each page and a link to the post. A post not posted can be changed and
   approved again. A scheduled post can be called off; a draft can be deleted.
@@ -1758,7 +1764,7 @@ open it from that service).
   it counts toward the month ("1 of 4 articles published this month").
   "Take it off my website" removes a published one. Only for businesses
   with a website QTT built.
-- **Email newsletters** (counted by the one gate): Marketing assistant › **Email
+- **Email newsletters** (counted by the one gate): Social media › **Email
   newsletters**. **Your list**: Add my customers (your customers that have an
   email), Upload a list (a CSV file with an email column; a name column is
   used if there), Get website sign-ups (the newsletter form on your QTT
@@ -1794,7 +1800,7 @@ open it from that service).
   published article, the link to read it all. Copy it or Open WhatsApp to
   share it on your Status, in groups or on your Channel. Made from its own
   words, no AI, free.
-- **Article and newsletter series** (Marketing assistant › Article and
+- **Article and newsletter series** (Social media › Article and
   newsletter series): a theme ("Healthy eating tips") written about every
   week, 2 weeks or month — 4, 6, 12 or until you stop it — at a time you pick.
   Add your own topics (one a line, used in turn) or leave them empty and a new
@@ -1808,14 +1814,14 @@ open it from that service).
   since the last one go out by email with their pictures and links; no new
   articles means nothing is sent that time.
 
-## QTT Business Suite — online store (Managed E-Commerce Websites)
+## Services — online store (Managed E-Commerce Websites)
 QTT creates, hosts, secures and manages a full online store (WooCommerce) for
 the business, and the owner runs it from the app — there is no website login
 to remember or share.
 - Comes with QTT OS — no store plans: unlimited products, online payments,
   shipping, hosting, SSL and backups. Payment gateway fees and paid add-ons are
   not included.
-- Starting one (no charge — see "Free while you try"): its Start free tile on Home, or Explore QTT OS (or QTT Business Suite › Explore) ›
+- Starting one (no charge — see "Free while you try"): its Start free tile on Home, or Explore QTT OS (or Services › Explore) ›
   E-Commerce Websites. First **choose your store's design** before anything
   is built: what you'll sell (fashion, grocery, electronics, jewellery,
   beauty, furniture and home, sweets and bakery, or a general store), then one
@@ -1855,7 +1861,7 @@ to remember or share.
 - Going live: approve the preview, then connect your website address (the app
   shows the DNS steps). Once the address points here the store moves onto it
   by itself (usually within 10 minutes), with https, and opens to Google.
-- Running it — on the website's page in QTT Business Suite tap "Run your store":
+- Running it — on the website's page in Services tap "Run your store":
   - Store home: today's orders, orders to pack and send, new enquiries,
     products running low or sold out, plugin updates waiting.
   - Orders: search; tabs To send / Unpaid / Delivered; the order with items,
@@ -1889,12 +1895,12 @@ to remember or share.
   newsletter pop-up, a bottom bar on phones, catalogue-only mode (customers
   enquire instead of buying).
 - New orders, cancelled or failed payments, products running low or sold out,
-  and new enquiries appear in QTT Business Suite activity.
+  and new enquiries appear in Services activity.
 - A store on another theme that QTT took over (e.g. Porto): orders, products,
   enquiries, coupons, marketing and plugins work the same; the design page
   changes the logo, colours, fonts, top-of-page announcement, social links and
   share buttons; page layouts, sliders and banners are changed by QTT.
-- Problems or bigger changes: QTT Business Suite › Requests.
+- Problems or bigger changes: Services › Requests.
 
 - Payments and delivery (store › Payments and delivery): switch cash on
   delivery on or off; online payments through your own Razorpay account —
@@ -1907,11 +1913,11 @@ to remember or share.
   nothing promised that you didn't say (no delivery times, no return window
   you didn't choose); ask through Requests to change them.
 ## Launch — "What do you want to launch today?" and Help me choose
-QTT OS has four products: **Office Pulse** (your team: attendance, leave,
-payroll, tasks and files), **Orbitra** (sales, stock, bills and accounts),
-**QTT Studio** (designs and content in your brand) and **QTT Business Suite**
+QTT OS has four products: **HR & staff** (your team: attendance, leave,
+payroll, tasks and files), **ERP** (sales, stock, bills and accounts),
+**Studio** (designs and content in your brand) and **Services**
 (the services QTT sets up and looks after: Website Development, Managed
-E-Commerce Websites, AI & WhatsApp Automation, Marketing assistant — "live in
+E-Commerce Websites, WhatsApp, Social media — "live in
 minutes"; it was called Managed Services before).
 - **Home** (owner, nothing started yet): "What do you want to launch today?"
   — a card for each of the four products, and **Help me choose**. Once
@@ -1920,13 +1926,13 @@ minutes"; it was called Managed Services before).
   ("Finish setting up …") and **Launch something new**.
 - **A product's page** (tap its card): what it does, its real screen, what
   you get; apps: Open (or Turn on — every app comes with QTT OS, no plan to
-  choose); QTT Business Suite: each
+  choose); Services: each
   service with its price — tap one to order it on its own page.
 - **Help me choose** (owner): 1) choose your goals (get more customers, sell
   online, answer on WhatsApp, automate, manage the team, billing and stock,
   marketing content, a complete system) › 2) the products recommended for
   them, with why (View details opens the product) › 3) customize: apps
-  include everything (every app comes with QTT OS); for QTT Business Suite tick
+  include everything (every app comes with QTT OS); for Services tick
   the services and pick the package › Solution summary › **Launch my
   solution**: apps turn on at once; each Suite service is then
   finished on its own order page (your website address, design and
@@ -1991,15 +1997,15 @@ automations, servers, staff, other businesses or their data, pricing not in
 the live plan list, or anything outside QTT OS. Never asks for or reveals
 passwords, codes or keys.
 
-## QTT Studio
+## Studio
 
-- **What it is**: an app of its own (Explore QTT OS › QTT Studio) that makes
+- **What it is**: an app of its own (Explore QTT OS › Studio) that makes
   what the business needs with AI — in its logo, colours and fonts, written
   from Business › Knowledge, saved to one **Business Library** every app
   uses. Now: social posts, Photo Lab, logos, print (cards, flyers, menus) and business documents (letterhead
   styles, letters), Shorts, landing pages and Poster variations (posters from your app's screenshots). Coming phase by phase: brochures,
   voice and music for Shorts, own domains for pages.
-- **Free without Studio**: everything QTT already made — Marketing assistant
+- **Free without Studio**: everything QTT already made — Social media
   › Post designs (114 designs + ready words), the brand kit and See your
   brand, Photos for your posts and Remove background, website and store
   kits, the default documents. **Making something new needs Studio.**
@@ -2087,8 +2093,8 @@ passwords, codes or keys.
   posts), portrait (Instagram) and story (Stories and WhatsApp Status) at
   once, each with its own moves, each kept in the Business Library; Open
   full size to save or share one.
-- **Post it** (a design › Post it; owner, with the Marketing assistant): the
-  design becomes a Marketing assistant post waiting for your OK — its
+- **Post it** (a design › Post it; owner, with Social media): the
+  design becomes a Social media post waiting for your OK — its
   picture attached and its own words as the caption. Change the caption,
   choose the pages and the time there, then approve. Nothing is posted
   without your OK.
@@ -2138,7 +2144,7 @@ passwords, codes or keys.
   in the background in about a minute (you can leave the page) — each photo
   slowly zooms under its caption, then an end card in the brand's colour
   with the logo, the line, phone and website. Then Play the video, Post it
-  (a Marketing assistant post waiting for the owner's OK, video attached)
+  (a Social media post waiting for the owner's OK, video attached)
   or Delete (asks first). Up to 30 Shorts a month (a failed one isn't
   counted). No voice or music yet — add music in the app
   you post to.
@@ -2176,8 +2182,8 @@ passwords, codes or keys.
   stays). Without Studio, the owner can still upload their own logo in
   Business › Business profile.
 - **Business documents** (Studio home › Documents): how every PDF the
-  business prints looks — Orbitra's invoices, quotations, delivery challans,
-  receipts and purchase orders; Office Pulse's payslips, offer / appointment
+  business prints looks — ERP's invoices, quotations, delivery challans,
+  receipts and purchase orders; HR & staff's payslips, offer / appointment
   / experience letters, salary certificates and ID cards. Seven letterhead
   styles, each shown with the business's own logo, colour and details: QTT
   dark band (free, the default), Clean, Your colour, Classic letterhead,
@@ -2209,5 +2215,5 @@ passwords, codes or keys.
   picture in the Business Library: Add to my post photos, Open full size (to
   save or share it from the phone) or Delete (asks first).
   Up to 600 photos a month. Making photos bigger (upscale) and tap-to-select come later.
-- **Who**: the owner and admins, and team members given QTT Studio
+- **Who**: the owner and admins, and team members given Studio
   (Business › Team) as Studio Admin or Designer.
