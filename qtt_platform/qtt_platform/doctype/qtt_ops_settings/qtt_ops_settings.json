@@ -38,6 +38,11 @@
   "telegram_bot_token",
   "telegram_chat",
   "owner_telegram_chat",
+  "owner_whatsapp",
+  "whatsapp_alerts",
+  "daily_whatsapp",
+  "daily_whatsapp_hour",
+  "last_daily_whatsapp",
   "column_break_alerts_keys",
   "openai_admin_key",
   "section_errors",
@@ -209,6 +214,37 @@
    "description": "The chat ID of the owner's own Telegram (not the public channel): website enquiries, internship applications and the WhatsApp number's daily check go here, through the same bot."
   },
   {
+   "fieldname": "owner_whatsapp",
+   "fieldtype": "Data",
+   "label": "Owner's WhatsApp",
+   "options": "Phone",
+   "description": "Alerts and the daily pending report go here, from QTT's WhatsApp with approved templates."
+  },
+  {
+   "fieldname": "whatsapp_alerts",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "WhatsApp me each enquiry, internship application and form answer"
+  },
+  {
+   "fieldname": "daily_whatsapp",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Send the daily pending report on WhatsApp"
+  },
+  {
+   "fieldname": "daily_whatsapp_hour",
+   "fieldtype": "Int",
+   "default": "9",
+   "label": "Daily report at (hour, India time)"
+  },
+  {
+   "fieldname": "last_daily_whatsapp",
+   "fieldtype": "Datetime",
+   "label": "Last daily report",
+   "read_only": 1
+  },
+  {
    "fieldname": "column_break_alerts_keys",
    "fieldtype": "Column Break"
   },
@@ -334,5 +370,5 @@
   }
  ],
  "links": [],
- "modified": "2026-11-13 10:00:00.000000"
+ "modified": "2026-12-03 22:00:00.000000"
 }

@@ -149,16 +149,19 @@ def owner_telegram_chat() -> str | None:
 def _telegram(lead: str, **e) -> None:
 	"""The owner's private Telegram (owner_telegram_chat, the ops bot) — never the public channel: an enquiry waited a week
 	in Slack once (24 Oct 2026)."""
-	chat = owner_telegram_chat()
-	token = frappe.get_cached_doc("QTT Ops Settings").get_password("telegram_bot_token", raise_exception=False)
-	if not chat or not token:
-		return
 	text = "\n".join(x for x in (
 		f"New enquiry — {e.get('site')}" + (f" {e.get('page')}" if e.get("page") and e.get("page") not in e.get("site", "") else ""),
 		f"{e.get('name')}" + (f" · {e.get('company')}" if e.get("company") else ""),
 		f"About: {e.get('interest')}" if e.get("interest") else "", e.get("extra") or "",
 		" · ".join(x for x in (e.get("phone"), e.get("email")) if x),
 		f"CRM: {frappe.utils.get_url(f'/crm/leads/{lead}')}") if x)
+	from qtt_platform import owner_alerts
+
+	owner_alerts.alert(text)  # the owner's WhatsApp too (Desk › QTT Ops Settings)
+	chat = owner_telegram_chat()
+	token = frappe.get_cached_doc("QTT Ops Settings").get_password("telegram_bot_token", raise_exception=False)
+	if not chat or not token:
+		return
 	try:
 		import requests
 

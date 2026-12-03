@@ -144,13 +144,6 @@ def _team_email(doc, again: bool, files: dict) -> None:
 
 
 def _telegram(doc, again: bool) -> None:
-	chat = enquiry.owner_telegram_chat()
-	try:
-		token = frappe.get_cached_doc("QTT Ops Settings").get_password("telegram_bot_token", raise_exception=False)
-	except Exception:
-		token = None
-	if not chat or not token:
-		return
 	text = "\n".join(x for x in (
 		("Internship application updated" if again else "New internship application") + f" — {doc.site}",
 		f"{doc.applicant_name} · {doc.area}" + (f" · {doc.mode}" if doc.mode else ""),
@@ -160,6 +153,16 @@ def _telegram(doc, again: bool) -> None:
 							   "mandatory" if doc.mandatory == "Yes" else "", "certificate" if doc.needs_certificate == "Yes" else "") if x),
 		" · ".join(label for key, label, _n in rules.DOCUMENTS if doc.get(key)),
 		frappe.utils.get_url(f"/app/qtt-internship-application/{doc.name}")) if x)
+	from qtt_platform import owner_alerts
+
+	owner_alerts.alert(text)  # the owner's WhatsApp too (Desk › QTT Ops Settings)
+	chat = enquiry.owner_telegram_chat()
+	try:
+		token = frappe.get_cached_doc("QTT Ops Settings").get_password("telegram_bot_token", raise_exception=False)
+	except Exception:
+		token = None
+	if not chat or not token:
+		return
 	try:
 		import requests
 

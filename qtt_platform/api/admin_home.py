@@ -142,6 +142,11 @@ def _provider_attention() -> tuple[list, list]:
 @frappe.whitelist(methods=["GET"])
 def home() -> dict:
 	require_platform_owner()
+	return home_data()
+
+
+def home_data() -> dict:
+	"""home() without the check — also read by the owner's daily WhatsApp report (owner_alerts.daily_text)."""
 	overview = platform_admin.overview()
 	rev = saas_admin.revenue()
 

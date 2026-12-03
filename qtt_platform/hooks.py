@@ -342,6 +342,7 @@ after_request = ["qtt_platform.api.perf.record", "qtt_platform.home_cache.bump_a
 scheduler_events = {
 	"cron": {
 		"7 * * * *": ["qtt_platform.api.perf.roll_up"],  # Speed: each finished hour → QTT Perf Hour rows
+		"5 * * * *": ["qtt_platform.owner_alerts.daily"],  # the owner's daily pending report on WhatsApp, at their hour
 		# QTT Admin → Servers: servers that stop reporting become offline.
 		# Marketing approvals: reminders before the deadline, QTT's decision at it.
 		# Team: reminders on saved messages.

@@ -241,6 +241,15 @@ def _record(f, answers: dict, *, user=None, ip=None) -> dict:
 						data={"kind": "form_response", "tenant": f.tenant, "form": f.name}, collapse_key=f"form-{f.name}")
 		except Exception:
 			frappe.log_error(title="Forms: push failed")
+	if frappe.db.get_value("QTT Tenant", f.tenant, "is_house"):  # QTT's own businesses: the owner's WhatsApp too
+		try:
+			from qtt_platform import owner_alerts
+
+			who = "" if f.anonymous else ((contact or {}).get("name") or "")
+			owner_alerts.alert("\n".join(x for x in (f"New form answer — {f.title}", who, (contact or {}).get("phone") or "",
+													  (contact or {}).get("email") or "", get_url(f"/app/qtt-form-response/{r.name}")) if x))
+		except Exception:
+			frappe.log_error(title="Forms: owner WhatsApp failed")
 	return {"ok": True, "thanks": f.thanks or _("Thank you — your answer was sent.")}
 
 
