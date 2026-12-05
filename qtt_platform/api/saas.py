@@ -57,7 +57,21 @@ _INITIAL_PRODUCT_ROLE = {
 }
 
 
+#: Sign-ups an hour from one IP address (a school's network can be one address) and for one email.
+SIGNUP_PER_IP, SIGNUP_PER_EMAIL = 300, 10
+
+
+def _signup_limit(fn):
+	"""frappe's per-IP rate_limit, imported on use (the bench-independent tests' fake frappe has no rate_limiter)."""
+	try:
+		from frappe.rate_limiter import rate_limit
+	except ImportError:
+		return fn
+	return rate_limit(limit=SIGNUP_PER_IP, seconds=3600)(fn)
+
+
 @frappe.whitelist(allow_guest=True, methods=["POST"])
+@_signup_limit
 def signup(
 	full_name: str,
 	email: str,
@@ -84,7 +98,14 @@ def signup(
 	INTERNAL_ERROR — no stack trace ever crosses this boundary.
 	"""
 	try:
+		try:
+			from qtt_platform.api.quick_login import hit
+
+			hit("signup", (email or "").strip().lower(), SIGNUP_PER_EMAIL)
+		except ImportError:
+			pass
 		google = _verify().token_via("signup", "email", email_token) == "google"
+		password_unknown = google and not password
 		password = _password_for(password, google)
 		_validate_signup_input(full_name, email, password, organization_name)
 		phone = _check_verification(email, email_token, phone, phone_token)
@@ -95,6 +116,10 @@ def signup(
 		_validate_locale_refs(country, language)
 
 		user = _provision_user(full_name.strip(), email.strip().lower(), password)
+		if password_unknown:
+			from qtt_platform.api.quick_login import mark_password_unknown
+
+			mark_password_unknown(user.name)
 		if phone:
 			frappe.db.set_value("User", user.name, "mobile_no", phone, update_modified=False)
 		tenant = _create_tenant(user.name, organization_name.strip(), country, language)

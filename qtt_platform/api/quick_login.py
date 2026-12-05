@@ -13,8 +13,17 @@ One-touch sign-in for the QTT app (rules in qtt_platform.quick_login_logic):
 Switches: QTT App Settings → One-touch sign-in. Google uses the client ID of
 Frappe's Social Login Key "google" (plus any extra IDs listed in settings).
 Both sign-ins create an ordinary Frappe session (cookie), like a password login.
+
+Limits (5 Dec 2026): a whole school often shares one public IP address, so the
+per-IP limit is high (IP_LIMIT an hour) and the real limit is per Google account
+(GOOGLE_PER_EMAIL) or per trusted phone (DEVICE_PER_DEVICE) → TOO_MANY_ATTEMPTS.
+The Google ID token is checked here against Google's public keys (google-auth,
+keys cached an hour); Google's tokeninfo is used only if google-auth is missing.
+Accounts made through Google have a password nobody knows: has_password(user)
+says so (the app offers "Set a password" through Forgot password instead).
 """
 
+import hashlib
 import time
 
 import frappe
@@ -27,6 +36,78 @@ from qtt_platform.errors import fail, ok
 DEVICE = "QTT Trusted Device"
 SETTINGS = "QTT App Settings"
 TOKENINFO = "https://oauth2.googleapis.com/tokeninfo"
+CERTS = "https://www.googleapis.com/oauth2/v1/certs"
+IP_LIMIT = 600  # an hour, per IP address: a school's whole network
+GOOGLE_PER_EMAIL = 20  # an hour, per Google account
+DEVICE_PER_DEVICE = 30  # an hour, per trusted phone
+
+
+def hit(scope: str, ident: str | None, limit: int, seconds: int = 3600, force: bool = False) -> None:
+	"""Counts one try for (scope, ident); over `limit` in the window → TOO_MANY_ATTEMPTS. Only for real requests
+	(like frappe's rate_limit), unless force (tests)."""
+	if not ident or not (force or getattr(frappe, "request", None)):
+		return
+	key = frappe.cache.make_key(f"qtt_rl:{scope}:{hashlib.sha256(ident.strip().lower().encode()).hexdigest()[:24]}")
+	n = frappe.cache.incrby(key, 1)
+	if n == 1:
+		frappe.cache.expire(key, seconds)
+	if n > limit:
+		raise logic.QuickLoginError("TOO_MANY_ATTEMPTS", "Too many sign-in attempts. Wait a few minutes and try again.")
+
+
+def _google_certs(fresh: bool = False) -> dict:
+	key = "qtt_google_oauth_certs"
+	certs = None if fresh else frappe.cache.get_value(key)
+	if not certs:
+		r = requests.get(CERTS, timeout=10)
+		r.raise_for_status()
+		certs = r.json()
+		frappe.cache.set_value(key, certs, expires_in_sec=3600)
+	return certs
+
+
+def verified_claims(id_token: str) -> dict:
+	"""The token's claims once its signature, issue and expiry times are checked against Google's public keys. The
+	audience / issuer / email checks stay in logic.check_google_claims. A bad token → {"error": ...}; an expired one
+	→ GOOGLE_EXPIRED; Google not reachable → requests.RequestException."""
+	try:
+		from google.auth import jwt as google_jwt
+	except ImportError:  # google-auth comes with Frappe; this is only a fallback
+		r = requests.get(TOKENINFO, params={"id_token": id_token or ""}, timeout=10)
+		claims = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+		return claims if r.status_code == 200 else {"error": claims.get("error") or r.status_code}
+	for fresh in (False, True):  # Google rotates its keys: one retry with fresh keys
+		try:
+			return google_jwt.decode(id_token or "", certs=_google_certs(fresh), verify=True, audience=None,
+									 clock_skew_in_seconds=10)
+		except ValueError as e:
+			msg = str(e).lower()
+			if "expired" in msg:
+				raise logic.QuickLoginError("GOOGLE_EXPIRED", "Google sign-in timed out. Please try again.") from None
+			if "certificate for key id" in msg and not fresh:
+				continue
+			return {"error": "invalid_token"}
+	return {"error": "invalid_token"}
+
+
+_PASSWORD_PARENT = "__qtt_password_unknown"
+
+
+def _auth_digest(user: str) -> str:
+	row = frappe.db.sql("select `password` from `__Auth` where doctype='User' and name=%s and fieldname='password'", user)
+	return hashlib.sha256(f"qtt:{row[0][0] if row else ''}".encode()).hexdigest()
+
+
+def mark_password_unknown(user: str) -> None:
+	"""The account got a random password nobody knows (made through Google). Remembered as a digest of the stored
+	password hash, so the first real password set (Forgot password, Account) is noticed without any hook."""
+	frappe.db.set_default(user, _auth_digest(user), parent=_PASSWORD_PARENT)
+
+
+def has_password(user: str) -> bool:
+	"""False only for an account made through Google whose password has never been set by the person."""
+	marked = frappe.db.get_default(user, parent=_PASSWORD_PARENT)
+	return not marked or marked != _auth_digest(user)
 
 
 def _on(field: str) -> bool:
@@ -58,17 +139,15 @@ def _sign_in(user: str) -> None:
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
-@rate_limit(limit=20, seconds=3600)
+@rate_limit(limit=IP_LIMIT, seconds=3600)
 def google(id_token: str) -> dict:
 	try:
 		if not login_rules()["google"]:
 			raise logic.QuickLoginError("GOOGLE_OFF", "Google sign-in is switched off.")
-		r = requests.get(TOKENINFO, params={"id_token": id_token or ""}, timeout=10)
-		claims = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
-		if r.status_code != 200:
-			claims = {"error": claims.get("error") or r.status_code}
+		claims = verified_claims(id_token)
 		allowed = logic.audiences(google_client_id(), frappe.get_cached_doc(SETTINGS).get("google_client_ids"))
 		email, name = logic.check_google_claims(claims, allowed, time.time())
+		hit("google", email, GOOGLE_PER_EMAIL)
 		if frappe.db.exists("User", email):
 			_sign_in(email)
 			return ok({"status": "signed_in", "user": email})
@@ -104,11 +183,12 @@ def enable_device(device_name: str | None = None, platform: str | None = None) -
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
-@rate_limit(limit=30, seconds=3600)
+@rate_limit(limit=IP_LIMIT, seconds=3600)
 def device_login(device: str, secret: str) -> dict:
 	try:
 		if not _on("biometric_sign_in"):
 			raise logic.QuickLoginError("BIOMETRIC_OFF", "Fingerprint and Face ID sign-in is switched off.")
+		hit("device", device, DEVICE_PER_DEVICE)
 		row = frappe.db.get_value(DEVICE, device or "", ["name", "user", "secret_hash", "last_used_at"], as_dict=True) if device else None
 		if not row or not logic.secret_matches(row.secret_hash, secret):
 			raise logic.QuickLoginError("DEVICE_UNKNOWN", "Fingerprint sign-in has been turned off for this phone. Sign in with your password.")

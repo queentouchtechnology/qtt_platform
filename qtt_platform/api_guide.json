@@ -6696,8 +6696,8 @@
    "http_methods": "POST",
    "guest": 1,
    "purpose": "Guest-accessible — the invitee may not have a session yet. Two cases: the email already has a Frappe User (the caller must already be logged in AS that user — this endpoint never accepts a password for an EXISTING account, which would be an account-takeover-shaped surface); or it doesn't, in which case `full_name`/`password` create one via the same qtt_platform.user_provisioning.create_user() Phase A signup uses. Creates the QTT Tenant Membership (and QTT Product Access, if the invitation includ",
-   "details": "Guest-accessible — the invitee may not have a session yet. Two\ncases: the email already has a Frappe User (the caller must already\nbe logged in AS that user — this endpoint never accepts a password\nfor an EXISTING account, which would be an account-takeover-shaped\nsurface); or it doesn't, in which case `full_name`/`password` create\none via the same qtt_platform.user_provisioning.create_user() Phase A\nsignup uses. Creates the QTT Tenant Membership (and QTT Product\nAccess, if the invitation included one) only now, on acceptance —\nnever at invite time, since `user` is a required field on QTT Tenant\nMembership and often doesn't exist until this call creates it.",
-   "arguments": "token, full_name, password",
+   "details": "Guest-accessible — the invitee may not have a session yet. Two\ncases: the email already has a Frappe User (the caller must already\nbe logged in AS that user — this endpoint never accepts a password\nfor an EXISTING account, which would be an account-takeover-shaped\nsurface); or it doesn't, in which case `full_name`/`password` create\none via the same qtt_platform.user_provisioning.create_user() Phase A\nsignup uses. Creates the QTT Tenant Membership (and QTT Product\nAccess, if the invitation included one) only now, on acceptance —\nnever at invite time, since `user` is a required field on QTT Tenant\nMembership and often doesn't exist until this call creates it.\n\nemail_token (5 Dec 2026): the proof quick_login.google gives a new Google\nuser. Accepted only when it came from Google and is for the invitation's\nown email; then no password is needed (the account gets one nobody knows),\nthe token is used up and the person is signed in (signed_in: true).",
+   "arguments": "token, full_name, password, email_token",
    "used_by": "App",
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.acceptInvitation",
    "screens": "platform/onboarding/join_screen.dart › _JoinScreenState",
@@ -8126,7 +8126,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/auth/quick_login.dart › QuickLogin.signInWithBiometric",
    "screens": "platform/auth/quick_login.dart › QuickLogin",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/quick_login.py:108",
+   "source": "qtt_platform/qtt_platform/api/quick_login.py:187",
    "status": "Not described"
   },
   {
@@ -8142,7 +8142,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/auth/quick_login.dart › QuickLogin.disable",
    "screens": "platform/auth/quick_login.dart › QuickLogin",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/quick_login.py:129",
+   "source": "qtt_platform/qtt_platform/api/quick_login.py:209",
    "status": "Not described"
   },
   {
@@ -8158,7 +8158,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/auth/quick_login.dart › QuickLogin.enable",
    "screens": "platform/auth/quick_login.dart › QuickLogin",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/quick_login.py:87",
+   "source": "qtt_platform/qtt_platform/api/quick_login.py:166",
    "status": "Not described"
   },
   {
@@ -8174,7 +8174,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/auth/quick_login.dart › QuickLogin._withIdToken",
    "screens": "platform/auth/quick_login.dart › QuickLogin",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/quick_login.py:62",
+   "source": "qtt_platform/qtt_platform/api/quick_login.py:143",
    "status": "Not described"
   },
   {
@@ -8254,7 +8254,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/saas.py:215",
+   "source": "qtt_platform/qtt_platform/api/saas.py:240",
    "status": "Not used by the app"
   },
   {
@@ -8270,7 +8270,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.signup",
    "screens": "core/analytics/analytics.dart › AppEvents\ncore/config/remote_config.dart › RemoteConfig\nplatform/onboarding/signup_screen.dart › _SignupScreenState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/saas.py:61",
+   "source": "qtt_platform/qtt_platform/api/saas.py:75",
    "status": "OK"
   },
   {

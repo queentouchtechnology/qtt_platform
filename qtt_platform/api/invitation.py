@@ -213,7 +213,8 @@ def find_pending(code_or_token: str | None) -> str | None:
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=20, seconds=15 * 60)  # codes are short: no guessing
-def accept_invitation(token: str, full_name: str | None = None, password: str | None = None) -> dict:
+def accept_invitation(token: str, full_name: str | None = None, password: str | None = None,
+					  email_token: str | None = None) -> dict:
 	"""Guest-accessible — the invitee may not have a session yet. Two
 	cases: the email already has a Frappe User (the caller must already
 	be logged in AS that user — this endpoint never accepts a password
@@ -223,7 +224,12 @@ def accept_invitation(token: str, full_name: str | None = None, password: str | 
 	signup uses. Creates the QTT Tenant Membership (and QTT Product
 	Access, if the invitation included one) only now, on acceptance —
 	never at invite time, since `user` is a required field on QTT Tenant
-	Membership and often doesn't exist until this call creates it."""
+	Membership and often doesn't exist until this call creates it.
+
+	email_token (5 Dec 2026): the proof quick_login.google gives a new Google
+	user. Accepted only when it came from Google and is for the invitation's
+	own email; then no password is needed (the account gets one nobody knows),
+	the token is used up and the person is signed in (signed_in: true)."""
 	try:
 		invitation_name = find_pending(token)  # `token`: the short code or an older long token
 		if not invitation_name:
@@ -235,6 +241,16 @@ def accept_invitation(token: str, full_name: str | None = None, password: str | 
 			invitation.save(ignore_permissions=True)
 			raise QttApiError("INVITATION_EXPIRED", "This invitation has expired. Ask for a new one.")
 
+		google = False
+		if email_token:
+			from qtt_platform.api import verify
+
+			google = verify.token_via("signup", "email", email_token) == "google" and verify.check_token(
+				"signup", "email", email_token, invitation.email)
+			if not google:
+				raise QttApiError("EMAIL_NOT_VERIFIED",
+								  f"This invitation is for {invitation.email}. Continue with that Google account.")
+
 		existing_user = frappe.db.exists("User", invitation.email)
 		if existing_user:
 			if frappe.session.user != invitation.email:
@@ -244,12 +260,21 @@ def accept_invitation(token: str, full_name: str | None = None, password: str | 
 				)
 			user_name = existing_user
 		else:
+			unknown = google and not password
+			if unknown:
+				import secrets
+
+				password = secrets.token_urlsafe(24)
 			if not full_name or not password:
 				raise QttApiError(
 					"ACCOUNT_DETAILS_REQUIRED", "full_name and password are required to create your account."
 				)
 			user = create_user(full_name.strip(), invitation.email, password)
 			user_name = user.name
+			if unknown:
+				from qtt_platform.api.quick_login import mark_password_unknown
+
+				mark_password_unknown(user_name)
 
 		membership = _ensure_membership(invitation.tenant, user_name, invitation.tenant_role)
 
@@ -272,9 +297,19 @@ def accept_invitation(token: str, full_name: str | None = None, password: str | 
 			metadata={"tenant_role": invitation.tenant_role, "product_role": invitation.product_role},
 		)
 
+		signed_in = False
+		if google:
+			from qtt_platform.api import verify
+
+			verify.consume_token("signup", "email", email_token)
+			if frappe.session.user != user_name:
+				frappe.local.login_manager.login_as(user_name)
+			signed_in = True
+
 		return ok(
 			{
 				"user": user_name,
+				"signed_in": signed_in,
 				"tenant": invitation.tenant,
 				"tenant_role": membership.tenant_role,
 				"product": invitation.product,
