@@ -82,6 +82,11 @@ def lookup(gstin: str = "", ticket: str = "", website: str = "") -> dict:
 		r = verification.check("gstin", g, source=SOURCE, subject="queentouchtech.in/gstin-checker")
 	except verification.VerificationUnavailable:
 		return paused
+	except Exception:
+		# Never let an error (or its technical detail) reach the visitor: it would show how the search works behind
+		frappe.db.rollback()
+		frappe.log_error(title="Website GST search failed")
+		return paused
 	finally:
 		frappe.set_user("Guest")
 	if not r.get("cached"):
