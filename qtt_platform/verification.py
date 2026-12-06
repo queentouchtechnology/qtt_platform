@@ -96,8 +96,12 @@ def check(kind: str, number: str, *, ifsc: str | None = None, name: str | list |
 def _call(key: str, path: str, body: dict) -> tuple[int | None, dict | None, str | None]:
 	import requests
 
+	headers = {"X-API-Key": key, "Content-Type": "application/json", "Accept": "application/json"}
 	try:
-		r = requests.post(BASE + path, json=body, timeout=60, headers={"X-API-Key": key, "Content-Type": "application/json", "Accept": "application/json"})
+		# The service's paths end in "/" (its docs); the other form is tried once if one answers "not found".
+		r = requests.post(BASE + path.rstrip("/") + "/", json=body, timeout=60, headers=headers)
+		if r.status_code == 404:
+			r = requests.post(BASE + path.rstrip("/"), json=body, timeout=60, headers=headers)
 	except Exception:
 		frappe.log_error(title="Verification service not reached")
 		return None, None, None

@@ -6,7 +6,7 @@
  "engine": "InnoDB",
  "sort_field": "creation",
  "sort_order": "DESC",
- "modified": "2026-11-26 15:00:00.000000",
+ "modified": "2026-12-06 23:00:00.000000",
  "field_order": [
   "enabled",
   "use_test_key",
@@ -16,6 +16,11 @@
   "monthly_limit",
   "free_per_month",
   "match_threshold",
+  "section_website",
+  "website_gst_search",
+  "website_per_visitor",
+  "column_break_website",
+  "website_daily_limit",
   "section_partners",
   "edenza_token"
  ],
@@ -68,6 +73,37 @@
    "label": "Names match at (0–100)",
    "default": "80",
    "description": "How close the name on the record must be to the business or seller name."
+  },
+  {
+   "fieldname": "section_website",
+   "fieldtype": "Section Break",
+   "label": "Website GST search",
+   "description": "The free GST number search on queentouchtech.in/gstin-checker/. Repeat searches of the same number within 30 days are free (kept)."
+  },
+  {
+   "fieldname": "website_gst_search",
+   "fieldtype": "Check",
+   "label": "Live GST search on the website",
+   "default": "1"
+  },
+  {
+   "fieldname": "website_per_visitor",
+   "fieldtype": "Int",
+   "label": "Searches a day for each visitor",
+   "default": "5",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_website",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "website_daily_limit",
+   "fieldtype": "Currency",
+   "label": "Most to spend on website searches a day (₹)",
+   "default": "100",
+   "non_negative": 1,
+   "description": "When it's reached, the page still checks the format and links to the GST portal; you get a Telegram note."
   },
   {
    "fieldname": "section_partners",

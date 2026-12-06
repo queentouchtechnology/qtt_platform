@@ -8098,6 +8098,38 @@
    "status": "OK"
   },
   {
+   "endpoint": "qtt_platform.api.public_gst.lookup",
+   "product": "Platform",
+   "area": "api.public_gst",
+   "http_methods": "POST",
+   "guest": 1,
+   "purpose": "The government record of one GSTIN for the website's free GST search: legal and trade name, status, constitution, registration date, and how many searches the visitor has left today. Guarded by a ticket from ticket(), a trap field, limits per visitor and a daily spending limit (Desk › QTT Verification Settings › Website GST search).",
+   "details": "The government record of one GSTIN for the website's free GST search: legal and trade name, status, constitution,\nregistration date, and how many searches the visitor has left today. Guarded by a ticket from ticket(), a trap field,\nlimits per visitor and a daily spending limit (Desk › QTT Verification Settings › Website GST search).",
+   "arguments": "gstin, ticket, website",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt_platform/qtt_platform/api/public_gst.py:55",
+   "status": "Not used by the app"
+  },
+  {
+   "endpoint": "qtt_platform.api.public_gst.ticket",
+   "product": "Platform",
+   "area": "api.public_gst",
+   "http_methods": "GET",
+   "guest": 1,
+   "purpose": "A signed ticket for the GST search on the website (valid 3 seconds to 2 hours after it's given).",
+   "details": "A signed ticket for the GST search on the website (valid 3 seconds to 2 hours after it's given).",
+   "arguments": "",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt_platform/qtt_platform/api/public_gst.py:48",
+   "status": "Not used by the app"
+  },
+  {
    "endpoint": "qtt_platform.api.public_pricing.get",
    "product": "Platform",
    "area": "api.public_pricing",
