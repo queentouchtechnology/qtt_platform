@@ -14898,6 +14898,38 @@
    "status": "OK"
   },
   {
+   "endpoint": "qtt_services.api.public_domain.search",
+   "product": "Managed Services",
+   "area": "api.public_domain",
+   "http_methods": "POST",
+   "guest": 1,
+   "purpose": "Which endings of a name are free and QTT's price for each, for the website's free domain name checker — with a few name ideas when .in and .com are taken. Guarded by a ticket from ticket(), a trap field and the limits in Desk › Managed Services Settings › Website domain search.",
+   "details": "Which endings of a name are free and QTT's price for each, for the website's free domain name checker — with a few\nname ideas when .in and .com are taken. Guarded by a ticket from ticket(), a trap field and the limits in Desk ›\nManaged Services Settings › Website domain search.",
+   "arguments": "query, ticket, website",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/public_domain.py:58",
+   "status": "Not used by the app"
+  },
+  {
+   "endpoint": "qtt_services.api.public_domain.ticket",
+   "product": "Managed Services",
+   "area": "api.public_domain",
+   "http_methods": "GET",
+   "guest": 1,
+   "purpose": "A signed ticket for the domain name checker on the website (valid 3 seconds to 2 hours after it's given).",
+   "details": "A signed ticket for the domain name checker on the website (valid 3 seconds to 2 hours after it's given).",
+   "arguments": "",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/public_domain.py:51",
+   "status": "Not used by the app"
+  },
+  {
    "endpoint": "qtt_services.api.receptionist.webhook",
    "product": "Managed Services",
    "area": "api.receptionist",
