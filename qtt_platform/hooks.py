@@ -367,6 +367,8 @@ scheduler_events = {
 		# Apps assigned by QTT Admin to paying businesses: next invoice 3 days before the paid time ends; suspended 7 days after if unpaid.
 		"qtt_platform.invoice_billing.renew_daily",
 		"qtt_platform.api.analytics.purge_old_events",
+		# Website visits (QTT's own anonymous count) older than QTT Ops Settings › Keep visits for (days).
+		"qtt_platform.api.site_stats.purge",
 		# Content library occasions: fixed days roll to next year once they pass (moving festivals are set in Desk).
 		"qtt_platform.design.library.sync_occasions",
 		# QTT Studio S9: every enabled post template drawn in every size; problems in QTT Admin › Studio and its home.

@@ -61,7 +61,11 @@
   "section_ops_report",
   "weekly_report",
   "last_report_at",
-  "last_report_text"
+  "last_report_text",
+  "section_site_visits",
+  "count_site_visits",
+  "column_break_site_visits",
+  "site_visits_keep_days"
  ],
  "fields": [
   {
@@ -356,6 +360,28 @@
    "fieldtype": "Long Text",
    "label": "Last report text",
    "read_only": 1
+  },
+  {
+   "fieldname": "section_site_visits",
+   "fieldtype": "Section Break",
+   "label": "Website visits (QTT's own count)"
+  },
+  {
+   "fieldname": "count_site_visits",
+   "fieldtype": "Check",
+   "label": "Count website visits",
+   "default": "1",
+   "description": "queentouchtech.in sends each page view and tool use here — anonymous, no cookies. QTT Admin › Reports › Website visits."
+  },
+  {
+   "fieldname": "column_break_site_visits",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "site_visits_keep_days",
+   "fieldtype": "Int",
+   "label": "Keep visits for (days)",
+   "default": "400"
   }
  ],
  "permissions": [
@@ -370,5 +396,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-03 22:00:00.000000"
+ "modified": "2026-12-08 12:00:00.000000"
 }

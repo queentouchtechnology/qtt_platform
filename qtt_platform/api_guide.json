@@ -4334,7 +4334,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/admin_reports.py:128",
+   "source": "qtt_platform/qtt_platform/api/admin_reports.py:133",
    "status": "Not used by the app"
   },
   {
@@ -4343,14 +4343,14 @@
    "area": "api.admin_reports",
    "http_methods": "GET",
    "guest": 0,
-   "purpose": "QTT Admin › Reports: one month (YYYY-MM, default this one) — businesses (total, new, lost, active), growth (signed up, used a first app, started paying), people (members, joined, active, actions), each app's people / businesses / actions, money (collected, invoiced, open) and speed (app calls and screens, p50 / p95).",
-   "details": "QTT Admin › Reports: one month (YYYY-MM, default this one) — businesses (total, new, lost, active), growth (signed up,\nused a first app, started paying), people (members,\njoined, active, actions), each app's people / businesses / actions, money (collected, invoiced, open) and speed\n(app calls and screens, p50 / p95).",
+   "purpose": "QTT Admin › Reports: one month (YYYY-MM, default this one) — businesses (total, new, lost, active), growth (signed up, used a first app, started paying), people (members, joined, active, actions), website (visitors, views, tool uses), each app's people / businesses / actions, money (collected, invoiced, open) and speed (app calls and screens, p50 / p95).",
+   "details": "QTT Admin › Reports: one month (YYYY-MM, default this one) — businesses (total, new, lost, active), growth (signed up,\nused a first app, started paying), people (members,\njoined, active, actions), website (visitors, views, tool uses), each app's people / businesses / actions, money (collected, invoiced, open) and speed\n(app calls and screens, p50 / p95).",
    "arguments": "month",
    "used_by": "App",
    "app_calls": "qtt-os/qtt_app/lib/admin/admin_repository.dart › AdminRepository.report",
    "screens": "admin/marketing_reports_view.dart › DayReportBody\nadmin/reports_view.dart › _ReportsViewState\nshared/erp/erp_screens.dart › ErpApi\nshared/erp/erp_screens.dart › ErpHub\nshared/erp/erp_screens.dart › _ErpReportPageState\nshared/widgets/states.dart › _AsyncViewState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/admin_reports.py:92",
+   "source": "qtt_platform/qtt_platform/api/admin_reports.py:96",
    "status": "OK"
   },
   {
@@ -8751,6 +8751,38 @@
    "screens": "shared/setup/welcome_screen.dart › (top level)\nshared/setup/welcome_screen.dart › WelcomeScreen\nshared/setup/welcome_screen.dart › _WelcomeScreenState",
    "other_callers": "",
    "source": "qtt_platform/qtt_platform/api/setup.py:103",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_platform.api.site_stats.hit",
+   "product": "Platform",
+   "area": "api.site_stats",
+   "http_methods": "POST",
+   "guest": 1,
+   "purpose": "One page view (no e) or tool use (e) from queentouchtech.in — anonymous; see the top of this file.",
+   "details": "One page view (no e) or tool use (e) from queentouchtech.in — anonymous; see the top of this file.",
+   "arguments": "p, r, u, w, e, d",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt_platform/qtt_platform/api/site_stats.py:74",
+   "status": "Not used by the app"
+  },
+  {
+   "endpoint": "qtt_platform.api.site_stats.visits",
+   "product": "Platform",
+   "area": "api.site_stats",
+   "http_methods": "GET",
+   "guest": 0,
+   "purpose": "QTT Admin › Reports › Website visits: the last `days` days (today included) and the same length before.",
+   "details": "QTT Admin › Reports › Website visits: the last `days` days (today included) and the same length before.",
+   "arguments": "days",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/admin/admin_repository.dart › AdminRepository.websiteVisits",
+   "screens": "admin/website_visits_view.dart › _WebsiteVisitsViewState",
+   "other_callers": "",
+   "source": "qtt_platform/qtt_platform/api/site_stats.py:100",
    "status": "OK"
   },
   {

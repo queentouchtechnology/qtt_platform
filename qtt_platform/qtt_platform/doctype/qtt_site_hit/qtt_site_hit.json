@@ -1,0 +1,123 @@
+{
+ "doctype": "DocType",
+ "name": "QTT Site Hit",
+ "module": "QTT Platform",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "at",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "in_create": 1,
+ "read_only": 1,
+ "description": "Anonymous page views and tool uses on queentouchtech.in, counted on QTT's own server (qtt_platform.api.site_stats) — no cookies, no IP address kept; visitor is a code that changes every day. Purged after QTT Ops Settings › Website visits › Keep for (days).",
+ "field_order": [
+  "at",
+  "day",
+  "kind",
+  "path",
+  "event",
+  "detail",
+  "column_break_who",
+  "source",
+  "device",
+  "visitor",
+  "first_view"
+ ],
+ "fields": [
+  {
+   "fieldname": "at",
+   "fieldtype": "Datetime",
+   "label": "At",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "day",
+   "fieldtype": "Date",
+   "label": "Day",
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "view\nevent",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "path",
+   "fieldtype": "Data",
+   "label": "Page",
+   "length": 140,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Data",
+   "label": "Tool use",
+   "length": 40,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "detail",
+   "fieldtype": "Data",
+   "label": "Detail",
+   "length": 60
+  },
+  {
+   "fieldname": "column_break_who",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Came from",
+   "length": 80,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "device",
+   "fieldtype": "Select",
+   "label": "Device",
+   "options": "phone\ntablet\ncomputer"
+  },
+  {
+   "fieldname": "visitor",
+   "fieldtype": "Data",
+   "label": "Visitor (daily code)",
+   "length": 16,
+   "search_index": 1
+  },
+  {
+   "fieldname": "first_view",
+   "fieldtype": "Check",
+   "label": "First page of the day",
+   "default": "0"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "owner": "Administrator",
+ "creation": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "index_web_pages_for_search": 0
+}

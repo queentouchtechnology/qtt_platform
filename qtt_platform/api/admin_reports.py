@@ -84,15 +84,19 @@ def _report(month: str | None) -> dict:
 		hists[r.source].append(r.hist)
 	speed = {k: perf_rules.summary(perf_rules.merge(v)) for k, v in hists.items()}
 
+	from qtt_platform.api import site_stats
+
+	website = site_stats.month_totals(start, end)  # queentouchtech.in, QTT's own anonymous count
+
 	return {"month": str(start)[:7], "from": str(start), "to": str(end), "businesses": businesses, "growth": growth, "people": people, "apps": apps, "money": money,
-			"speed": speed, "previous": str(add_months(start, -1))[:7], "next": str(add_months(start, 1))[:7] if add_months(start, 1) <= getdate(today()) else None}
+			"speed": speed, "website": website, "previous": str(add_months(start, -1))[:7], "next": str(add_months(start, 1))[:7] if add_months(start, 1) <= getdate(today()) else None}
 
 
 @frappe.whitelist(methods=["GET"])
 def monthly(month: str | None = None) -> dict:
 	"""QTT Admin › Reports: one month (YYYY-MM, default this one) — businesses (total, new, lost, active), growth (signed up,
 	used a first app, started paying), people (members,
-	joined, active, actions), each app's people / businesses / actions, money (collected, invoiced, open) and speed
+	joined, active, actions), website (visitors, views, tool uses), each app's people / businesses / actions, money (collected, invoiced, open) and speed
 	(app calls and screens, p50 / p95)."""
 	require_platform_owner()
 	return _report(month)
@@ -101,6 +105,7 @@ def monthly(month: str | None = None) -> dict:
 def _rows(r: dict) -> list[tuple[str, str, object]]:
 	out = [("Businesses", k, v) for k, v in r["businesses"].items()] + [("Growth", k, v) for k, v in r.get("growth", {}).items()]
 	out += [("People", k, v) for k, v in r["people"].items()]
+	out += [("Website", k, v) for k, v in r.get("website", {}).items()]
 	for a in r["apps"]:
 		out += [(f"App: {a['label']}", k, a[k]) for k in ("people", "businesses", "actions")]
 	out += [("Money (INR)", k, v) for k, v in r["money"].items() if k != "currency"]
