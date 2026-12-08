@@ -127,6 +127,10 @@ def visits(days: int = 7) -> dict:
 			WHERE day BETWEEN %s AND %s AND first_view = 1 GROUP BY device ORDER BY visitors DESC""")],
 		"tools": [dict(x) for x in q(f"""SELECT event, path, COUNT(*) uses, COUNT(DISTINCT CONCAT(day, visitor)) visitors FROM `tab{DOCTYPE}`
 			WHERE day BETWEEN %s AND %s AND kind = 'event' GROUP BY event, path ORDER BY uses DESC LIMIT 25""")],
+		# new businesses by the website page that sent them (?from= on the site's app links → saas.signup)
+		"signups": [dict(x) for x in frappe.db.sql("""SELECT signup_from path, COUNT(*) businesses FROM `tabQTT Tenant`
+			WHERE IFNULL(signup_from, '') != '' AND DATE(creation) BETWEEN %s AND %s GROUP BY signup_from ORDER BY businesses DESC LIMIT 25""",
+			(start, end), as_dict=True)],
 	}
 
 

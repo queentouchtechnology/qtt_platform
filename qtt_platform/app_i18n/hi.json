@@ -9558,5 +9558,8 @@
  "Changed the theme": "थीम बदली",
  "Changed the language": "भाषा बदली",
  "Changed the text size": "टेक्स्ट का आकार बदला",
- "Changed the spacing": "स्पेसिंग बदली"
+ "Changed the spacing": "स्पेसिंग बदली",
+ "New businesses by page": "पेज के हिसाब से नए व्यवसाय",
+ "The website page each new business came from before signing up.": "हर नया व्यवसाय साइन अप करने से पहले वेबसाइट के जिस पेज से आया।",
+ "No sign-ups from the website yet.": "वेबसाइट से अभी तक कोई साइन-अप नहीं।"
 }

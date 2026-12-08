@@ -8366,7 +8366,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/saas.py:240",
+   "source": "qtt_platform/qtt_platform/api/saas.py:246",
    "status": "Not used by the app"
   },
   {
@@ -8376,8 +8376,8 @@
    "http_methods": "POST",
    "guest": 1,
    "purpose": "Customer -> Frappe User -> QTT Tenant -> Tenant Owner Membership -> QTT Product Subscription (trial) -> QMP_LMS Product Access(Manager), all in one request-transaction. product_key \"\" (the QTT OS app): the business alone — Team is its free core and apps are started later in Explore QTT OS — so no subscription, product access or plan. See the module docstring for the atomicity guarantee. Returns {\"success\": True, \"data\": {...}} on success — never a password, hash, or any secret — or {\"success\": F",
-   "details": "Customer -> Frappe User -> QTT Tenant -> Tenant Owner Membership ->\nQTT Product Subscription (trial) -> QMP_LMS Product Access(Manager),\nall in one request-transaction. product_key \"\" (the QTT OS app): the\nbusiness alone — Team is its free core and apps are started later in\nExplore QTT OS — so no subscription, product access or plan. See the module docstring for the\natomicity guarantee. Returns {\"success\": True, \"data\": {...}} on\nsuccess — never a password, hash, or any secret — or\n{\"success\": False, \"error\": {\"code\": ..., \"message\": ...}} for every\nexpected failure mode. An unexpected exception is logged server-side\n(frappe.log_error) and reported to the caller only as a generic\nINTERNAL_ERROR — no stack trace ever crosses this boundary.",
-   "arguments": "full_name, email, password, organization_name, country, language, product_key, plan_key, email_token, phone, phone_token",
+   "details": "Customer -> Frappe User -> QTT Tenant -> Tenant Owner Membership ->\nQTT Product Subscription (trial) -> QMP_LMS Product Access(Manager),\nall in one request-transaction. product_key \"\" (the QTT OS app): the\nbusiness alone — Team is its free core and apps are started later in\nExplore QTT OS — so no subscription, product access or plan. See the module docstring for the\natomicity guarantee. Returns {\"success\": True, \"data\": {...}} on\nsuccess — never a password, hash, or any secret — or\n{\"success\": False, \"error\": {\"code\": ..., \"message\": ...}} for every\nexpected failure mode. An unexpected exception is logged server-side\n(frappe.log_error) and reported to the caller only as a generic\nINTERNAL_ERROR — no stack trace ever crosses this boundary.\n\ncame_from: the queentouchtech.in page that sent the visitor (the website adds ?from=/page/ to its app links);\nkept on QTT Tenant.signup_from and counted in QTT Admin › Website visits. Anything not shaped like a path is ignored.",
+   "arguments": "full_name, email, password, organization_name, country, language, product_key, plan_key, email_token, phone, phone_token, came_from",
    "used_by": "App",
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.signup",
    "screens": "admin/activity_view.dart › ActivityView\ncore/analytics/analytics.dart › AppEvents\ncore/config/remote_config.dart › RemoteConfig\nplatform/onboarding/signup_screen.dart › _SignupScreenState",

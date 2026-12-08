@@ -84,6 +84,7 @@ def signup(
 	email_token: str | None = None,
 	phone: str | None = None,
 	phone_token: str | None = None,
+	came_from: str | None = None,
 ) -> dict:
 	"""Customer -> Frappe User -> QTT Tenant -> Tenant Owner Membership ->
 	QTT Product Subscription (trial) -> QMP_LMS Product Access(Manager),
@@ -96,6 +97,9 @@ def signup(
 	expected failure mode. An unexpected exception is logged server-side
 	(frappe.log_error) and reported to the caller only as a generic
 	INTERNAL_ERROR — no stack trace ever crosses this boundary.
+
+	came_from: the queentouchtech.in page that sent the visitor (the website adds ?from=/page/ to its app links);
+	kept on QTT Tenant.signup_from and counted in QTT Admin › Website visits. Anything not shaped like a path is ignored.
 	"""
 	try:
 		try:
@@ -123,6 +127,8 @@ def signup(
 		if phone:
 			frappe.db.set_value("User", user.name, "mobile_no", phone, update_modified=False)
 		tenant = _create_tenant(user.name, organization_name.strip(), country, language)
+		if came_from and re.fullmatch(r"/[a-z0-9/\-]{0,80}", came_from.strip().lower()):  # website page that sent them
+			frappe.db.set_value("QTT Tenant", tenant.name, "signup_from", came_from.strip().lower(), update_modified=False)
 
 		membership = frappe.get_doc(
 			{

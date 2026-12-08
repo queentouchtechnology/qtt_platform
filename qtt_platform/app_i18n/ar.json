@@ -9558,5 +9558,8 @@
  "Changed the theme": "غيّر المظهر",
  "Changed the language": "غيّر اللغة",
  "Changed the text size": "غيّر حجم النص",
- "Changed the spacing": "غيّر التباعد"
+ "Changed the spacing": "غيّر التباعد",
+ "New businesses by page": "الأعمال الجديدة حسب الصفحة",
+ "The website page each new business came from before signing up.": "صفحة الموقع التي جاء منها كل عمل جديد قبل التسجيل.",
+ "No sign-ups from the website yet.": "لا توجد تسجيلات من الموقع بعد."
 }
