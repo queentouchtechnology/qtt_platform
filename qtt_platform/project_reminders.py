@@ -72,7 +72,7 @@ def message(project: str) -> tuple[str, int]:
 		flag = "🔴 " if r.priority == "Urgent" else "🟠 " if r.priority == "High" else ""
 		lines.append(f"{i}. {flag}{r.subject}{due}")
 	hour = cint(p.get("telegram_hour")) if p.get("telegram_hour") is not None else 9
-	tail = "\n".join(["", f"Details: {link}", "", FOOTER.format(hour=hour)])
+	tail = "\n".join(["", "", f"Details: {link}", "", FOOTER.format(hour=hour)])
 	body = "\n".join(lines)
 	if len(body) + len(tail) > LIMIT:  # a long list is cut, the footer always stays
 		body = body[:LIMIT - len(tail) - 1] + "…"
