@@ -18,6 +18,13 @@ from frappe.utils import cint, get_url, getdate, now_datetime, today
 OPEN = ("Open", "Working", "Pending Review", "Overdue")
 PRIORITY = {"Urgent": 0, "High": 1, "Medium": 2, "Low": 3}
 LIMIT = 4000  # Telegram allows 4,096 characters
+# On every reminder (owner, 12 Dec 2026): how to use it, so nobody has to remember.
+FOOTER = """ℹ️ How this works (Desk › Project):
+• Sent daily at {hour}:00 India time. Change: “Reminder hour” (0–23).
+• Done a task? Set it to Completed or Cancelled; it leaves the next message.
+• Stop: untick “Daily Telegram reminder”, or set the project to Completed / Cancelled.
+• All tasks closed: one last “all done” message, then it stops by itself.
+• Any other project: tick the same box to get its daily list too."""
 
 
 def ensure_fields() -> None:
@@ -64,9 +71,12 @@ def message(project: str) -> tuple[str, int]:
 			due = " · ⚠️ late since " + d.strftime("%d %b") if d < t else " · due today" if d == t else " · due " + d.strftime("%d %b")
 		flag = "🔴 " if r.priority == "Urgent" else "🟠 " if r.priority == "High" else ""
 		lines.append(f"{i}. {flag}{r.subject}{due}")
-	lines += ["", f"Details: {link}", "Stop: untick “Daily Telegram reminder” on the project."]
-	text = "\n".join(lines)
-	return (text if len(text) <= LIMIT else text[:LIMIT - 1] + "…"), len(rows)
+	hour = cint(p.get("telegram_hour")) if p.get("telegram_hour") is not None else 9
+	tail = "\n".join(["", f"Details: {link}", "", FOOTER.format(hour=hour)])
+	body = "\n".join(lines)
+	if len(body) + len(tail) > LIMIT:  # a long list is cut, the footer always stays
+		body = body[:LIMIT - len(tail) - 1] + "…"
+	return body + tail, len(rows)
 
 
 def _send(text: str) -> bool:
