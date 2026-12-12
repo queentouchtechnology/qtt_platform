@@ -11458,6 +11458,22 @@
    "status": "Not used by the app"
   },
   {
+   "endpoint": "qtt_platform.project_reminders.send_now",
+   "product": "Platform",
+   "area": "project_reminders",
+   "http_methods": "GET, POST",
+   "guest": 0,
+   "purpose": "Send a project's open-task reminder to the owner's Telegram now (System Manager).",
+   "details": "Send a project's open-task reminder to the owner's Telegram now (System Manager).",
+   "arguments": "project",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt_platform/qtt_platform/project_reminders.py:112",
+   "status": "Not used by the app"
+  },
+  {
    "endpoint": "qtt_services.api.admin.answer_request",
    "product": "Managed Services",
    "area": "api.admin",
