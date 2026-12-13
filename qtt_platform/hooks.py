@@ -355,6 +355,7 @@ scheduler_events = {
 		# Office Pulse My work: "your day" at 9 AM for people with cards due today or overdue.
 		"0 9 * * *": ["qtt_platform.api.planning.morning"],
 		"15 9 * * *": ["qtt_platform.api.servers.check_expiries"],  # expiry register reminders
+		"10 9 * * *": ["qtt_platform.ai_report.daily"],  # daily AI usage: balance, cost, where and why → the owner's Telegram
 		"0 9 * * 1": ["qtt_platform.api.servers.weekly_report"],  # Monday ops report
 	},
 	"hourly": [

@@ -65,7 +65,12 @@
   "section_site_visits",
   "count_site_visits",
   "column_break_site_visits",
-  "site_visits_keep_days"
+  "site_visits_keep_days",
+  "section_ai_report",
+  "ai_daily_report",
+  "deepseek_prices",
+  "ai_report_at",
+  "ai_report_text"
  ],
  "fields": [
   {
@@ -382,6 +387,36 @@
    "fieldtype": "Int",
    "label": "Keep visits for (days)",
    "default": "400"
+  },
+  {
+   "fieldname": "section_ai_report",
+   "fieldtype": "Section Break",
+   "label": "Daily AI report"
+  },
+  {
+   "fieldname": "ai_daily_report",
+   "fieldtype": "Check",
+   "label": "Send the daily AI usage report",
+   "default": "1",
+   "description": "09:10 every morning to the owner's private Telegram: DeepSeek balance, yesterday's cost, where it went and why, failed AI calls."
+  },
+  {
+   "fieldname": "deepseek_prices",
+   "fieldtype": "Small Text",
+   "label": "DeepSeek prices",
+   "description": "One per line: model | input | output, in USD per 1M tokens at the off-peak price (peak hours count double). Empty = the prices of 13 Dec 2026. From api-docs.deepseek.com › Pricing."
+  },
+  {
+   "fieldname": "ai_report_at",
+   "fieldtype": "Datetime",
+   "label": "Last AI report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_report_text",
+   "fieldtype": "Long Text",
+   "label": "Last AI report text",
+   "read_only": 1
   }
  ],
  "permissions": [
@@ -396,5 +431,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-08 12:00:00.000000"
+ "modified": "2026-12-13 12:00:00.000000"
 }
