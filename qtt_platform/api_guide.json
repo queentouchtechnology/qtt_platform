@@ -16720,6 +16720,54 @@
    "other_callers": "n8n: 11-qttWf11BuildSite.json\nn8n: 12-qttWf12GoLive000.json\nn8n: 13-qttWf13BuyDomain.json",
    "source": "qtt-os/qtt_services/qtt_services/deployments.py:154",
    "status": "Not described"
+  },
+  {
+   "endpoint": "qtt_services.qtt_services.doctype.managed_marketing_topic.managed_marketing_topic.approve",
+   "product": "Managed Services",
+   "area": "qtt_services.doctype.managed_marketing_topic.managed_marketing_topic",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Approve many Topic Library topics at once (Desk list or form) → {approved, skipped: [{title, why}]}.",
+   "details": "Approve many Topic Library topics at once (Desk list or form) → {approved, skipped: [{title, why}]}.",
+   "arguments": "names",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/qtt_services/doctype/managed_marketing_topic/managed_marketing_topic.py:40",
+   "status": "Not used by the app"
+  },
+  {
+   "endpoint": "qtt_services.qtt_services.doctype.managed_marketing_topic.managed_marketing_topic.retire",
+   "product": "Managed Services",
+   "area": "qtt_services.doctype.managed_marketing_topic.managed_marketing_topic",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Put Topic Library topics away: kept, but never used unless approved again → {retired}.",
+   "details": "Put Topic Library topics away: kept, but never used unless approved again → {retired}.",
+   "arguments": "names",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/qtt_services/doctype/managed_marketing_topic/managed_marketing_topic.py:57",
+   "status": "Not used by the app"
+  },
+  {
+   "endpoint": "qtt_services.qtt_services.doctype.managed_marketing_topic.managed_marketing_topic.suggest",
+   "product": "Managed Services",
+   "area": "qtt_services.doctype.managed_marketing_topic.managed_marketing_topic",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "AI suggestions for a topic's empty fields (theme, format, message, proof) from its brand's strategy; nothing is saved.",
+   "details": "AI suggestions for a topic's empty fields (theme, format, message, proof) from its brand's strategy; nothing is saved.",
+   "arguments": "doc",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/qtt_services/doctype/managed_marketing_topic/managed_marketing_topic.py:69",
+   "status": "Not used by the app"
   }
  ]
 }
