@@ -7388,7 +7388,7 @@
    "arguments": "refresh",
    "used_by": "App",
    "app_calls": "qtt-os/qtt_app/lib/admin/admin_repository.dart › AdminRepository.marketingOverview",
-   "screens": "admin/marketing_view.dart › _MarketingViewState\nproducts/services/screens/design_library.dart › _DesignPreviewPageState\nproducts/services/screens/marketing_hub.dart › _MarketingHubPageState\nproducts/services/screens/marketing_pages.dart › (top level)\nproducts/services/screens/marketing_pages.dart › _MarketingPageState\nproducts/services/screens/social_calendar.dart › _PostCalendarState\nproducts/services/screens/social_home.dart › _SocialAlertsBellState\nproducts/services/screens/social_home.dart › _SocialHomeState\nproducts/services/screens/social_pages.dart › _YourPagesPageState\nproducts/services/screens/social_setup.dart › _SocialSetupPageState\nproducts/services/services_root.dart › _ServicesRootState",
+   "screens": "admin/marketing_view.dart › _MarketingViewState\nproducts/services/screens/design_library.dart › _DesignPreviewPageState\nproducts/services/screens/marketing_hub.dart › _MarketingHubPageState\nproducts/services/screens/marketing_pages.dart › (top level)\nproducts/services/screens/marketing_pages.dart › _MarketingPageState\nproducts/services/screens/social_calendar.dart › _PostCalendarState\nproducts/services/screens/social_home.dart › _SocialAlertsBellState\nproducts/services/screens/social_home.dart › _SocialHomeState\nproducts/services/screens/social_pages.dart › _YourPagesPageState\nproducts/services/screens/social_setup.dart › _SocialSetupPageState\nproducts/services/screens/week_calendar.dart › _BrandsCalendarPageState\nproducts/services/services_root.dart › _ServicesRootState",
    "other_callers": "",
    "source": "qtt_platform/qtt_platform/api/marketing.py:65",
    "status": "OK"
@@ -12686,7 +12686,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingApprove",
    "screens": "products/services/screens/marketing_pages.dart › _PostEditorPageState\nproducts/services/screens/needs_ok.dart › (top level)\nproducts/services/screens/quick_post.dart › _CheckPostPageState\nproducts/services/screens/quick_post.dart › _ScheduledPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:280",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:282",
    "status": "OK"
   },
   {
@@ -12702,7 +12702,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.approveArticle",
    "screens": "products/services/screens/article_pages.dart › _ArticleEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:622",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:624",
    "status": "OK"
   },
   {
@@ -12718,7 +12718,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.articleIdeas",
    "screens": "products/services/screens/article_pages.dart › _ArticlesPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:709",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:711",
    "status": "OK"
   },
   {
@@ -12734,7 +12734,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.articleImage",
    "screens": "products/services/screens/article_pages.dart › _ArticleEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:598",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:600",
    "status": "OK"
   },
   {
@@ -12750,7 +12750,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.articleTopics",
    "screens": "products/services/screens/content_hub.dart › _NewArticlePageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:745",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:747",
    "status": "OK"
   },
   {
@@ -12766,7 +12766,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.articlesPage",
    "screens": "products/services/screens/article_pages.dart › _ArticlesPageState\nproducts/services/screens/content_hub.dart › _ArticlesTabState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:542",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:544",
    "status": "OK"
   },
   {
@@ -12782,7 +12782,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.articlesOverview",
    "screens": "products/services/screens/article_pages.dart › _ArticlesPageState\nproducts/services/screens/content_hub.dart › _ArticlesTabState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:529",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:531",
    "status": "OK"
   },
   {
@@ -12830,7 +12830,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingDraftIdeas",
    "screens": "products/services/screens/marketing_hub.dart › _MarketingIdeasPageState\nproducts/services/screens/marketing_pages.dart › (top level)",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:367",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:369",
    "status": "OK"
   },
   {
@@ -12844,7 +12844,7 @@
    "arguments": "",
    "used_by": "App",
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingOverview",
-   "screens": "admin/marketing_view.dart › _MarketingViewState\nproducts/services/screens/design_library.dart › _DesignPreviewPageState\nproducts/services/screens/marketing_hub.dart › _MarketingHubPageState\nproducts/services/screens/marketing_pages.dart › (top level)\nproducts/services/screens/marketing_pages.dart › _MarketingPageState\nproducts/services/screens/social_calendar.dart › _PostCalendarState\nproducts/services/screens/social_home.dart › _SocialAlertsBellState\nproducts/services/screens/social_home.dart › _SocialHomeState\nproducts/services/screens/social_pages.dart › _YourPagesPageState\nproducts/services/screens/social_setup.dart › _SocialSetupPageState\nproducts/services/services_root.dart › _ServicesRootState",
+   "screens": "admin/marketing_view.dart › _MarketingViewState\nproducts/services/screens/design_library.dart › _DesignPreviewPageState\nproducts/services/screens/marketing_hub.dart › _MarketingHubPageState\nproducts/services/screens/marketing_pages.dart › (top level)\nproducts/services/screens/marketing_pages.dart › _MarketingPageState\nproducts/services/screens/social_calendar.dart › _PostCalendarState\nproducts/services/screens/social_home.dart › _SocialAlertsBellState\nproducts/services/screens/social_home.dart › _SocialHomeState\nproducts/services/screens/social_pages.dart › _YourPagesPageState\nproducts/services/screens/social_setup.dart › _SocialSetupPageState\nproducts/services/screens/week_calendar.dart › _BrandsCalendarPageState\nproducts/services/services_root.dart › _ServicesRootState",
    "other_callers": "",
    "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:146",
    "status": "Not described"
@@ -12862,7 +12862,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingPost",
    "screens": "products/services/screens/marketing_history.dart › _PostHistoryPageState\nproducts/services/screens/marketing_hub.dart › _MarketingHubPageState\nproducts/services/screens/marketing_pages.dart › (top level)\nproducts/services/screens/quick_post.dart › _CheckPostPageState\nproducts/services/screens/social_calendar.dart › _PostCalendarState\nproducts/services/screens/social_home.dart › _TodayTab",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:237",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:239",
    "status": "Not described"
   },
   {
@@ -12894,7 +12894,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.rejectArticle",
    "screens": "products/services/screens/article_pages.dart › _ArticleEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:670",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:672",
    "status": "OK"
   },
   {
@@ -12910,7 +12910,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingRemove",
    "screens": "products/services/screens/marketing_history.dart › _PostHistoryPageState\nproducts/services/screens/marketing_pages.dart › _MarketingPageState\nproducts/services/screens/marketing_pages.dart › _PostEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:353",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:355",
    "status": "OK"
   },
   {
@@ -12926,7 +12926,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.removeArticle",
    "screens": "products/services/screens/article_pages.dart › _ArticleEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:693",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:695",
    "status": "OK"
   },
   {
@@ -12942,7 +12942,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.reopenArticle",
    "screens": "products/services/screens/article_pages.dart › _ArticleEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:682",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:684",
    "status": "OK"
   },
   {
@@ -12958,7 +12958,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingSave",
    "screens": "products/services/screens/marketing_pages.dart › _PostEditorPageState\nproducts/services/screens/quick_post.dart › _CheckPostPageState\nproducts/services/screens/quick_post.dart › _ScheduledPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:242",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:244",
    "status": "OK"
   },
   {
@@ -12974,7 +12974,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.saveArticle",
    "screens": "products/services/screens/article_pages.dart › _ArticleEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:558",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:560",
    "status": "OK"
   },
   {
@@ -12990,7 +12990,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingUploadUrl",
    "screens": "products/services/screens/marketing_pages.dart › _PostEditorPageState\nproducts/services/screens/quick_post.dart › _MakePostPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:266",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:268",
    "status": "OK"
   },
   {
@@ -13006,7 +13006,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.writeArticle",
    "screens": "products/services/screens/content_hub.dart › _NewArticlePageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:724",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing.py:726",
    "status": "OK"
   },
   {
@@ -13102,7 +13102,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingAlerts",
    "screens": "products/services/screens/social_alerts.dart › _SocialAlertsPageState\nproducts/services/screens/social_home.dart › _SocialAlertsBellState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:265",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:269",
    "status": "OK"
   },
   {
@@ -13118,7 +13118,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingAlertsSeen",
    "screens": "products/services/screens/social_alerts.dart › _SocialAlertsPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:288",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:292",
    "status": "OK"
   },
   {
@@ -13150,7 +13150,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingFailed",
    "screens": "products/services/screens/social_alerts.dart › _PostFailedPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:296",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:300",
    "status": "OK"
   },
   {
@@ -13198,7 +13198,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingRetryFailed",
    "screens": "products/services/screens/social_alerts.dart › _PostFailedPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:316",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:320",
    "status": "OK"
   },
   {
@@ -13230,7 +13230,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.saveMarketingSettings",
    "screens": "admin/marketing_view.dart › _MarketingSettingsScreenState\nproducts/services/screens/social_settings.dart › _MarketingSettingsPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:372",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:376",
    "status": "OK"
   },
   {
@@ -13246,7 +13246,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingSettings",
    "screens": "admin/marketing_view.dart › _MarketingSettingsScreenState\nproducts/services/screens/social_settings.dart › _MarketingSettingsPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:365",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:369",
    "status": "OK"
   },
   {
@@ -13262,7 +13262,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.quickSkip",
    "screens": "products/services/screens/needs_ok.dart › _NeedsOkPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:226",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:232",
    "status": "OK"
   },
   {
@@ -13278,7 +13278,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingSkipFailed",
    "screens": "products/services/screens/social_alerts.dart › _PostFailedPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:335",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:339",
    "status": "OK"
   },
   {
@@ -13310,7 +13310,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.quickUndo",
    "screens": "products/services/screens/needs_ok.dart › (top level)\nproducts/services/screens/quick_post.dart › _ScheduledPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:241",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_quick.py:245",
    "status": "OK"
   },
   {
@@ -13695,6 +13695,150 @@
    "screens": "products/services/screens/marketing_hub.dart › _MarketingIdeasPageState\nproducts/services/screens/quick_post.dart › _IdeaChips\nproducts/services/screens/suggestions_page.dart › _SuggestionsPageState",
    "other_callers": "",
    "source": "qtt-os/qtt_services/qtt_services/api/marketing_suggest.py:101",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.approve",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "The owner's OK for many posts, of any business they own: each is scheduled for its time. One whose time has passed is not sent — it needs a new time first.",
+   "details": "The owner's OK for many posts, of any business they own: each is scheduled for its time. One whose time has passed is\nnot sent — it needs a new time first.",
+   "arguments": "names",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekApprove",
+   "screens": "products/services/screens/week_approval.dart › _ApproveWeekPageState",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:192",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.archive",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Put drafts away: kept, never posted or counted, and can be brought back.",
+   "details": "Put drafts away: kept, never posted or counted, and can be brought back.",
+   "arguments": "names",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekArchive",
+   "screens": "products/services/screens/week_older.dart › OlderDraftsPage",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:305",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.change",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "A waiting post's words and/or time (its picture and pages are changed in Check and approve).",
+   "details": "A waiting post's words and/or time (its picture and pages are changed in Check and approve).",
+   "arguments": "name, caption, scheduled_at",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekChange",
+   "screens": "products/services/screens/week_widgets.dart › PostPreview",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:220",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.older",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "GET",
+   "guest": 0,
+   "purpose": "Older drafts of every business this person owns, sorted into: archive (with why), use again, needs an answer.",
+   "details": "Older drafts of every business this person owns, sorted into: archive (with why), use again, needs an answer.",
+   "arguments": "",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekOlder",
+   "screens": "products/services/screens/week_older.dart › OlderDraftsPage",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:290",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.restore",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Archived drafts back to waiting.",
+   "details": "Archived drafts back to waiting.",
+   "arguments": "names",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekRestore",
+   "screens": "products/services/screens/week_older.dart › OlderDraftsPage",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:311",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.reuse",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Older drafts get their business's next free days at its usual time and wait for the OK like new posts.",
+   "details": "Older drafts get their business's next free days at its usual time and wait for the OK like new posts.",
+   "arguments": "names",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekReuse",
+   "screens": "products/services/screens/week_older.dart › OlderDraftsPage",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:323",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.skip",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Not this post: archived (it can be brought back) and never posted; the reason is kept for Autopilot.",
+   "details": "Not this post: archived (it can be brought back) and never posted; the reason is kept for Autopilot.",
+   "arguments": "name, reason",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekSkip",
+   "screens": "products/services/screens/week_approval.dart › _ApproveWeekPageState",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:246",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.undo",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Approved posts called off at the posting service, waiting for the OK again — while there's still time.",
+   "details": "Approved posts called off at the posting service, waiting for the OK again — while there's still time.",
+   "arguments": "names",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.weekUndo",
+   "screens": "products/services/screens/week_approval.dart › _ApproveWeekPageState",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:206",
+   "status": "OK"
+  },
+  {
+   "endpoint": "qtt_services.api.marketing_week.week",
+   "product": "Managed Services",
+   "area": "api.marketing_week",
+   "http_methods": "GET",
+   "guest": 0,
+   "purpose": "Approve the week and the all-brands calendar: one week (Monday first) of every business this person owns — the brands (pages connected, posts planned, goal, the day a post is missing) and their posts, soonest first.",
+   "details": "Approve the week and the all-brands calendar: one week (Monday first) of every business this person owns — the brands\n(pages connected, posts planned, goal, the day a post is missing) and their posts, soonest first.",
+   "arguments": "start",
+   "used_by": "App",
+   "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingWeek",
+   "screens": "products/services/screens/week_approval.dart › _ApproveWeekPageState\nproducts/services/screens/week_calendar.dart › _BrandsCalendarPageState",
+   "other_callers": "",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_week.py:162",
    "status": "OK"
   },
   {
