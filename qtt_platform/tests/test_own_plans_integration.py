@@ -141,6 +141,18 @@ class OwnPlansTest(FrappeTestCase):
 			self.assertEqual((sub.status, str(sub.trial_end)), ("trialing", str(add_days(today(), 10))))
 			self.assertEqual(house.start_own_plans(self.school, dry_run=0)["businesses"], [])  # again: nothing to do
 
+	def test_start_own_plans_with_a_pointer_to_nothing(self):
+		sub = self._sub()
+		frappe.db.delete(house.SUB, {"name": sub.name})
+		self.assertEqual(house.start_own_plans(self.school)["businesses"], [])
+		m = frappe.db.get_value("QTT Tenant Membership", {"tenant": self.tenant, "user": OWNER})
+		frappe.get_doc({"doctype": "QTT Product Access", "membership": m, "tenant": self.tenant, "product": self.school,
+						"product_role": "Manager", "status": "active"}).insert(ignore_permissions=True)
+		with mock.patch.object(frappe.db, "commit"):
+			out = house.start_own_plans(self.school, dry_run=0)["businesses"]
+		self.assertEqual(out[0]["change"], "new subscription on the cheapest plan")
+		self.assertEqual(subscription_service.get_current_subscription(self.tenant, self.school).status, "trialing")
+
 	# ------------------------------------------------------------ checkout
 
 	def test_confirm_checkout(self):

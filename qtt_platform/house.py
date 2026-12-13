@@ -237,7 +237,10 @@ def start_own_plans(product: str, trial_days: int | None = None, dry_run: int = 
 	users = set(frappe.get_all("QTT Product Access", filters={"product": product, "status": "active"}, pluck="tenant"))
 	pointers = dict(frappe.get_all("QTT Tenant Product Subscription Pointer", filters={"product": product},
 								   fields=["tenant", "current_subscription"], as_list=True))
-	for tenant in sorted(users | set(pointers)):
+	# Pointers left behind by deleted businesses or subscriptions (live site, 13 Dec 2026) count as none
+	pointers = {t: sub for t, sub in pointers.items() if sub and frappe.db.exists(SUB, sub)}
+	tenants = set(frappe.get_all("QTT Tenant", pluck="name"))
+	for tenant in sorted((users | set(pointers)) & tenants):
 		if is_house(tenant):
 			continue
 		name = frappe.db.get_value("QTT Tenant", tenant, "tenant_name")
