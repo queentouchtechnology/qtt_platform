@@ -13342,7 +13342,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.seriesAutopilot",
    "screens": "products/services/screens/series_pages.dart › _SeriesPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:121",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:127",
    "status": "OK"
   },
   {
@@ -13358,7 +13358,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.autopilotSettings",
    "screens": "products/services/screens/social_settings.dart › _AutopilotPageState\nproducts/services/screens/social_settings.dart › _MarketingSettingsPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:219",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:225",
    "status": "OK"
   },
   {
@@ -13374,7 +13374,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.marketingCalendar",
    "screens": "products/services/screens/social_calendar.dart › _PostCalendarState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:179",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:185",
    "status": "OK"
   },
   {
@@ -13390,7 +13390,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.seriesDelete",
    "screens": "products/services/screens/series_pages.dart › _SeriesPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:155",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:161",
    "status": "OK"
   },
   {
@@ -13406,7 +13406,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.seriesMakeNow",
    "screens": "products/services/screens/series_pages.dart › _SeriesPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:165",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:171",
    "status": "OK"
   },
   {
@@ -13438,7 +13438,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.saveAutopilot",
    "screens": "products/services/screens/social_settings.dart › _AutopilotPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:232",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:238",
    "status": "OK"
   },
   {
@@ -13454,7 +13454,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.seriesSave",
    "screens": "products/services/screens/series_pages.dart › _SeriesEditorPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:97",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:99",
    "status": "OK"
   },
   {
@@ -13486,7 +13486,7 @@
    "app_calls": "qtt-os/qtt_app/lib/products/services/repository.dart › ServicesRepository.seriesSet",
    "screens": "products/services/screens/series_pages.dart › _SeriesPageState",
    "other_callers": "",
-   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:137",
+   "source": "qtt-os/qtt_services/qtt_services/api/marketing_series.py:143",
    "status": "OK"
   },
   {
