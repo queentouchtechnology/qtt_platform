@@ -1575,6 +1575,24 @@ open it from that service).
   (connected, and any that need you to sign in again), your brand, Autopilot;
   Posts — **Language**, **Usual time** (best time 6:30 PM, or your own: Make a
   post starts on it), **Ask me before posting**; Alerts; posts left this month.
+- **Approve the week** (Social media › Approve the week, owner): every post of
+  one week in one list — of **every business you own**, each with its name and
+  colour. Posts are ticked, except ones to check first (they say you are
+  hiring, ask for volunteers, or were marked). **Approve 5 posts** sends each
+  out at its time; **Undo** for 8 seconds. Tap a post: read it, **Change
+  words**, **Change time**, **Skip** (archived, with a reason Autopilot learns
+  from) or **Approve**. ‹ › change the week; on Saturday and Sunday it opens
+  next week. A post whose time has passed can't be approved: change its time.
+- **Older drafts** (at the end of Approve the week): drafts whose day has
+  passed, sorted — **can be archived** (same words as another post, old names,
+  the day has passed), **can be used again** (Look first › tick › Use again:
+  each gets the next free day and waits for your OK), **need an answer**.
+  Archived drafts are kept, never posted and not counted. When a business
+  whose posts are written a week ahead has 8 older drafts, new ones are
+  **paused** until some are sorted.
+- **All brands** (Social media › Calendar › All brands): one week of every
+  business you own, approved and waiting, and where a brand is short of its
+  weekly goal.
 - **Calendar** (Social media › Calendar): **List** has **Coming up · Posted ·
   Couldn't post** (the last 30 days); tap a post to check, change or fix it.
   **Week**: an empty day ahead has **+ Add a post**. **Results** also shows
