@@ -24,6 +24,8 @@ class QTTInvoice(Document):
 		# subscription an invoice bills must belong to the same tenant as
 		# the invoice itself.
 		for row in self.items or []:
+			if not row.subscription:  # a one-off line (a top-up, extra student places)
+				continue
 			sub_tenant = frappe.db.get_value("QTT Product Subscription", row.subscription, "tenant")
 			if sub_tenant and sub_tenant != self.tenant:
 				frappe.throw(

@@ -86,6 +86,7 @@ class _StubFrappe(unittest.TestCase):
 		self._modules = dict(sys.modules)
 		fake = types.ModuleType("frappe")
 		fake._ = lambda s: s
+		fake.PermissionError = type("PermissionError", (Exception,), {})
 		fake.whitelist = lambda *a, **k: (lambda fn: fn)
 		utils = types.ModuleType("frappe.utils")
 		utils.get_url = lambda p: "https://app.example.com" + p

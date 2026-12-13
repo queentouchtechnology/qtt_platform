@@ -113,6 +113,7 @@ class SanitizeEventTest(unittest.TestCase):
 		self._modules = dict(sys.modules)
 		fake = types.ModuleType("frappe")
 		fake._ = lambda s: s
+		fake.PermissionError = type("PermissionError", (Exception,), {})
 		fake.whitelist = lambda *a, **k: (lambda fn: fn)
 		fake.utils = types.SimpleNamespace(get_datetime=lambda v: v)
 		sys.modules["frappe"] = fake

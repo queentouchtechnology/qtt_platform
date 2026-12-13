@@ -11,6 +11,7 @@ field is read (hardening review section 10).
 
 import frappe
 from frappe import _
+from frappe.rate_limiter import rate_limit
 
 from qtt_platform.billing import service as billing_service
 from qtt_platform.errors import QttApiError, fail, ok
@@ -19,6 +20,7 @@ from qtt_platform.tenant.context import resolve_active_tenant
 from qtt_platform.tenant.guards import require_tenant_membership, require_tenant_role
 
 _BILLING_MANAGER_ROLES = ["Tenant Owner"]
+PAYMENTS_OFF = "Payments aren't available right now. Please try again later."
 
 
 @frappe.whitelist()
@@ -103,6 +105,11 @@ def start_subscription_checkout(product: str) -> dict:
 		if subscription.status == "cancelled":
 			raise QttApiError("SUBSCRIPTION_CANCELLED", "This subscription has already been cancelled.")
 
+		if not billing_service.payments_ready():
+			frappe.log_error(title="Payment gateway not ready",
+							 message="QTT Payment Gateway Config › razorpay is off, or its key or secret is missing or can't be read.")
+			raise QttApiError("PAYMENT_NOT_AVAILABLE", PAYMENTS_OFF)
+
 		if subscription.razorpay_subscription_id:
 			key_id = billing_service.get_gateway_public_key()
 			return ok(
@@ -119,13 +126,49 @@ def start_subscription_checkout(product: str) -> dict:
 
 	except QttApiError as exc:
 		return fail(exc.code, str(exc))
-	except frappe.ValidationError as exc:
-		return fail("VALIDATION_ERROR", str(exc))
-	except Exception:
+	except frappe.PermissionError as exc:
+		return fail("TENANT_ACCESS_DENIED", str(exc))
+	except Exception:  # never the reason itself: it can name the server's own settings (BILL-01, 1.2)
+		frappe.clear_messages()
 		frappe.log_error(
 			title="qtt_platform.api.billing.start_subscription_checkout failed", message=frappe.get_traceback()
 		)
-		return fail("PAYMENT_REQUIRED", "Could not start checkout. Please try again.")
+		return fail("PAYMENT_NOT_AVAILABLE", PAYMENTS_OFF)
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=60, seconds=3600)
+def confirm_checkout(razorpay_payment_id: str, razorpay_subscription_id: str, razorpay_signature: str) -> dict:
+	"""BILL-04: right after the checkout reports a payment, with the three values it hands back. Owner only, and only for
+	the active business's own subscription. Returns {status, payment_method_saved, gateway_status}; the webhook that
+	follows changes nothing more."""
+	try:
+		tenant = resolve_active_tenant()
+		if not tenant:
+			raise QttApiError("TENANT_ACCESS_DENIED", "Choose your business first.")
+		try:
+			require_tenant_role(tenant, _BILLING_MANAGER_ROLES)
+		except frappe.PermissionError as exc:
+			raise QttApiError("BILLING_ROLE_REQUIRED", str(exc)) from exc
+		current = frappe.get_all("QTT Tenant Product Subscription Pointer", filters={"tenant": tenant}, pluck="current_subscription")
+		name = frappe.db.get_value("QTT Product Subscription", {"name": ["in", current or ["-"]],
+																"razorpay_subscription_id": str(razorpay_subscription_id or "-")}, "name")
+		if not name:
+			raise QttApiError("SUBSCRIPTION_NOT_FOUND", "That payment isn't for this account's plan.")
+		subscription = frappe.get_doc("QTT Product Subscription", name)
+		result = billing_service.confirm_checkout(subscription, str(razorpay_payment_id or ""), str(razorpay_signature or ""))
+		if not result["confirmed"]:
+			raise QttApiError("PAYMENT_NOT_CONFIRMED", "We couldn't confirm this payment. Please don't pay again — check back in a minute.")
+		return ok({"subscription": name, "status": frappe.db.get_value("QTT Product Subscription", name, "status"),
+				   **billing_service.gateway_facts(subscription)})
+	except QttApiError as exc:
+		return fail(exc.code, str(exc))
+	except frappe.PermissionError as exc:
+		return fail("TENANT_ACCESS_DENIED", str(exc))
+	except Exception:
+		frappe.clear_messages()
+		frappe.log_error(title="qtt_platform.api.billing.confirm_checkout failed", message=frappe.get_traceback())
+		return fail("PAYMENT_NOT_CONFIRMED", "We couldn't confirm this payment. Please don't pay again — check back in a minute.")
 
 
 @frappe.whitelist(allow_guest=True)

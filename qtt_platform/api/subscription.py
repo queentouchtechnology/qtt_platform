@@ -114,7 +114,19 @@ def get_my_subscription(tenant: str, product: str) -> dict | None:
 		# that doctype's Password fields) — useful for support/debugging,
 		# safe to expose to the tenant that owns it.
 		"razorpay_subscription_id": current.razorpay_subscription_id,
+		**_amounts(current),
+		**billing_service.gateway_facts(current),
 	}
+
+
+def _amounts(subscription) -> dict:
+	"""The plan's own price, the add-ons on this subscription and what a period costs together (BILL-06, 6.6).
+	`unit_price` is for one of `quantity`."""
+	price = float(frappe.db.get_value("QTT Plan", subscription.plan, "base_price") or 0)
+	items = [{"item_type": i.item_type, "feature_key": i.feature_key, "quantity": int(i.quantity or 0),
+			  "unit_price": float(i.unit_price or 0)} for i in subscription.get("items") or []]
+	return {"items": items, "plan_price": price, "currency": "INR",
+			"monthly_total": round(price + sum(i["quantity"] * i["unit_price"] for i in items), 2)}
 
 
 @frappe.whitelist()
@@ -221,15 +233,10 @@ def resume(product: str) -> dict:
 	inverse of an Owner-gated action stays Owner-gated, not widened to
 	Admin the way change_plan() was).
 
-	Known limitation, stated plainly: this only clears LOCAL cancellation
-	state (subscription/service.py::resume_subscription()). It does not
-	make any Razorpay API call — no confirmed Razorpay "un-cancel a
-	scheduled cancellation" endpoint was found this session, and this
-	project does not implement unconfirmed APIs. If the subscription was
-	ever cancelled via cancel_razorpay_subscription() (Phase D) with
-	cancel_at_cycle_end=True, Razorpay's own side may still believe a
-	cancellation is scheduled; reconcile_subscriptions() (Phase D) is the
-	stated safety net for this specific local/external divergence.
+	The gateway can't undo a scheduled cancellation. So when it really was asked to end this subscription
+	(BILL-07, 7.1), its id is let go and the answer says needs_checkout: true — the app opens checkout for a
+	new one, which starts charging when the paid period (or trial) ends. Without that checkout the plan has
+	no way to be paid at its end. A cancellation the gateway never got is simply taken back.
 	"""
 	try:
 		tenant = resolve_active_tenant()
@@ -241,8 +248,17 @@ def resume(product: str) -> dict:
 		except frappe.PermissionError as exc:
 			raise QttApiError("BILLING_ROLE_REQUIRED", str(exc)) from exc
 
+		before = service.get_current_subscription(tenant, product)
+		if not before:
+			raise QttApiError("SUBSCRIPTION_NOT_FOUND", "No subscription exists for this product.")
+		if before.status == "cancelled":
+			raise QttApiError("SUBSCRIPTION_CANCELLED", "This plan has already ended. Choose a plan to start again.")
+		needs_checkout = billing_service.gateway_cancel_scheduled(before)
 		current = service.resume_subscription(tenant, product)
-		return ok({"subscription": current.name, "status": current.status, "cancel_at_period_end": False})
+		if needs_checkout:
+			billing_service.release_gateway_subscription(current)
+		return ok({"subscription": current.name, "status": current.status, "cancel_at_period_end": False,
+				   "needs_checkout": needs_checkout})
 
 	except QttApiError as exc:
 		return fail(exc.code, str(exc))
@@ -256,34 +272,64 @@ def resume(product: str) -> dict:
 
 
 @frappe.whitelist()
-def cancel(tenant: str, product: str, at_period_end=True, reason: str | None = None) -> dict:
-	require_tenant_role(tenant, _SUBSCRIPTION_MANAGER_ROLES)
-
-	at_period_end = _as_bool(at_period_end, True)
-	current = service.cancel_subscription(tenant, product, at_period_end=at_period_end, reason=reason)
-
-	# SaaS lifecycle Phase D: also cancel the EXTERNAL Razorpay
-	# subscription if this one was ever linked to Razorpay (Phase C) — a
-	# safe no-op via cancel_razorpay_subscription()'s own guard if it
-	# wasn't (e.g. a Phase A-era trial that never converted). Local
-	# cancellation above already succeeded and is not rolled back if this
-	# external call fails; the failure is logged, not swallowed silently,
-	# and reconcile_subscriptions() (Phase I) is the safety net for a
-	# local/external mismatch this leaves behind.
+def cancel(tenant: str | None = None, product: str | None = None, at_period_end=True, reason: str | None = None) -> dict:
+	"""The owner ends the plan: at the end of the paid period (or the trial) by default. The business is the active one,
+	like resume(); `tenant` is only still accepted for older app versions, and checked the same way.
+	Answers ok({subscription, status, cancel_at_period_end, effective_end_date, gateway_cancelled}) or fail() with
+	BILLING_ROLE_REQUIRED, SUBSCRIPTION_NOT_FOUND, SUBSCRIPTION_CANCELLED or CANCELLATION_PENDING."""
 	try:
-		billing_service.cancel_razorpay_subscription(current.name, cancel_at_cycle_end=at_period_end)
-	except Exception:
-		frappe.log_error(
-			title=f"cancel(): Razorpay-side cancellation failed for {current.name}",
-			message=frappe.get_traceback(),
-		)
+		tenant = tenant or resolve_active_tenant()
+		if not tenant:
+			raise QttApiError("TENANT_ACCESS_DENIED", "Choose your business first.")
+		try:
+			require_tenant_role(tenant, _SUBSCRIPTION_MANAGER_ROLES)
+		except frappe.PermissionError as exc:
+			raise QttApiError("BILLING_ROLE_REQUIRED", str(exc)) from exc
 
-	return {
-		"subscription": current.name,
-		"status": current.status,
-		"cancel_at_period_end": bool(current.cancel_at_period_end),
-		"effective_end_date": str(current.effective_end_date) if current.effective_end_date else None,
-	}
+		before = service.get_current_subscription(tenant, product) if product else None
+		if not before:
+			raise QttApiError("SUBSCRIPTION_NOT_FOUND", "No subscription exists for this product.")
+		if before.status == "cancelled":
+			raise QttApiError("SUBSCRIPTION_CANCELLED", "This plan has already ended.")
+		at_period_end = _as_bool(at_period_end, True)
+		if at_period_end and before.cancel_at_period_end:
+			raise QttApiError("CANCELLATION_PENDING", f"This plan is already set to end on {before.effective_end_date}.")
+
+		reason = (reason or "").strip()[:500] or None
+		current = service.cancel_subscription(tenant, product, at_period_end=at_period_end, reason=reason)
+		write_audit_event("subscription_cancel_requested", tenant=tenant, product=product,
+						  target_doctype="QTT Product Subscription", target_name=current.name,
+						  metadata={"at_period_end": at_period_end, "effective_end_date": str(current.effective_end_date),
+									"reason": reason})
+
+		# Also end it at the payment gateway, when it's linked there. The local cancellation stands even if the gateway
+		# can't be reached: that's logged, and billing.service.retry_gateway_cancellations asks again every day, so the
+		# owner isn't charged for a plan they ended. In a trial nothing has been charged and the gateway has no cycle
+		# to wait for, so it ends there at once; here the trial runs on.
+		gateway_cancelled = None
+		if current.razorpay_subscription_id:
+			try:
+				billing_service.cancel_razorpay_subscription(
+					current.name, cancel_at_cycle_end=at_period_end and before.status != "trialing")
+				gateway_cancelled = True
+			except Exception:
+				gateway_cancelled = False
+				frappe.clear_messages()
+				frappe.log_error(title=f"cancel(): Razorpay-side cancellation failed for {current.name}",
+								 message=frappe.get_traceback())
+		return ok({"subscription": current.name, "status": current.status,
+				   "cancel_at_period_end": bool(current.cancel_at_period_end),
+				   "effective_end_date": str(current.effective_end_date) if current.effective_end_date else None,
+				   "gateway_cancelled": gateway_cancelled})
+	except QttApiError as exc:
+		return fail(exc.code, str(exc))
+	except frappe.PermissionError as exc:
+		return fail("TENANT_ACCESS_DENIED", str(exc))
+	except Exception:
+		frappe.db.rollback()
+		frappe.clear_messages()
+		frappe.log_error(title="qtt_platform.api.subscription.cancel failed", message=frappe.get_traceback())
+		return fail("INTERNAL_ERROR", "Could not cancel this plan. Please try again.")
 
 
 def _resolve_plan_by_code(product: str, plan_code: str):

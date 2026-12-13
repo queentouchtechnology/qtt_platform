@@ -47,7 +47,7 @@ def generate_and_track(
 	reference = str(uuid.uuid4())
 	# Everything included (QTT's own, and every business since PROJ-0024): no credits — the one plan's AI actions this
 	# month are the only gate (the WhatsApp receptionist's replies to customers never count).
-	paying = not included(tenant)
+	paying = not included(tenant, product)
 	if not paying and not feature.startswith("receptionist"):
 		from qtt_platform.api.free_use import check_plan
 

@@ -4754,6 +4754,22 @@
    "status": "Not described"
   },
   {
+   "endpoint": "qtt_platform.api.billing.confirm_checkout",
+   "product": "Platform",
+   "area": "api.billing",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "BILL-04: right after the checkout reports a payment, with the three values it hands back. Owner only, and only for the active business's own subscription. Returns {status, payment_method_saved, gateway_status}; the webhook that follows changes nothing more.",
+   "details": "BILL-04: right after the checkout reports a payment, with the three values it hands back. Owner only, and only for\nthe active business's own subscription. Returns {status, payment_method_saved, gateway_status}; the webhook that\nfollows changes nothing more.",
+   "arguments": "razorpay_payment_id, razorpay_subscription_id, razorpay_signature",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt_platform/qtt_platform/api/billing.py:141",
+   "status": "Not used by the app"
+  },
+  {
    "endpoint": "qtt_platform.api.billing.create_payment_order",
    "product": "Platform",
    "area": "api.billing",
@@ -4766,7 +4782,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:60",
+   "source": "qtt_platform/qtt_platform/api/billing.py:62",
    "status": "Not described"
   },
   {
@@ -4782,7 +4798,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:25",
+   "source": "qtt_platform/qtt_platform/api/billing.py:27",
    "status": "Not used by the app"
   },
   {
@@ -4798,7 +4814,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:40",
+   "source": "qtt_platform/qtt_platform/api/billing.py:42",
    "status": "Not used by the app"
   },
   {
@@ -4814,7 +4830,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:179",
+   "source": "qtt_platform/qtt_platform/api/billing.py:222",
    "status": "Not used by the app"
   },
   {
@@ -4830,7 +4846,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.myBills",
    "screens": "platform/workspace/billing_section.dart › _BillingSectionState\nplatform/workspace/billing_section.dart › _InvoicesPageState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:147",
+   "source": "qtt_platform/qtt_platform/api/billing.py:190",
    "status": "OK"
   },
   {
@@ -4846,7 +4862,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:132",
+   "source": "qtt_platform/qtt_platform/api/billing.py:175",
    "status": "Not used by the app"
   },
   {
@@ -4862,7 +4878,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:71",
+   "source": "qtt_platform/qtt_platform/api/billing.py:73",
    "status": "Not used by the app"
   },
   {
@@ -9943,15 +9959,15 @@
    "area": "api.subscription",
    "http_methods": "GET, POST",
    "guest": 0,
-   "purpose": "Cancel — subscription (named only: no description in the code yet)",
-   "details": "",
+   "purpose": "The owner ends the plan: at the end of the paid period (or the trial) by default. The business is the active one, like resume(); `tenant` is only still accepted for older app versions, and checked the same way. Answers ok({subscription, status, cancel_at_period_end, effective_end_date, gateway_cancelled}) or fail() with BILLING_ROLE_REQUIRED, SUBSCRIPTION_NOT_FOUND, SUBSCRIPTION_CANCELLED or CANCELLATION_PENDING.",
+   "details": "The owner ends the plan: at the end of the paid period (or the trial) by default. The business is the active one,\nlike resume(); `tenant` is only still accepted for older app versions, and checked the same way.\nAnswers ok({subscription, status, cancel_at_period_end, effective_end_date, gateway_cancelled}) or fail() with\nBILLING_ROLE_REQUIRED, SUBSCRIPTION_NOT_FOUND, SUBSCRIPTION_CANCELLED or CANCELLATION_PENDING.",
    "arguments": "tenant, product, at_period_end, reason",
    "used_by": "—",
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/subscription.py:259",
-   "status": "Not described"
+   "source": "qtt_platform/qtt_platform/api/subscription.py:275",
+   "status": "Not used by the app"
   },
   {
    "endpoint": "qtt_platform.api.subscription.change_plan",
@@ -9966,7 +9982,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/subscription.py:121",
+   "source": "qtt_platform/qtt_platform/api/subscription.py:133",
    "status": "Not used by the app"
   },
   {
@@ -9992,13 +10008,13 @@
    "http_methods": "GET, POST",
    "guest": 0,
    "purpose": "SaaS lifecycle Phase E section 12 — the explicit \"resume before changing plan\" path change_plan()'s CANCELLATION_PENDING error points at. Owner-only, matching cancel()'s own authorization (the inverse of an Owner-gated action stays Owner-gated, not widened to Admin the way change_plan() was).",
-   "details": "SaaS lifecycle Phase E section 12 — the explicit \"resume before\nchanging plan\" path change_plan()'s CANCELLATION_PENDING error\npoints at. Owner-only, matching cancel()'s own authorization (the\ninverse of an Owner-gated action stays Owner-gated, not widened to\nAdmin the way change_plan() was).\n\nKnown limitation, stated plainly: this only clears LOCAL cancellation\nstate (subscription/service.py::resume_subscription()). It does not\nmake any Razorpay API call — no confirmed Razorpay \"un-cancel a\nscheduled cancellation\" endpoint was found this session, and this\nproject does not implement unconfirmed APIs. If the subscription was\never cancelled via cancel_razorpay_subscription() (Phase D) with\ncancel_at_cycle_end=True, Razorpay's own side may still believe a\ncancellation is scheduled; reconcile_subscriptions() (Phase D) is the\nstated safety net for this specific local/external divergence.",
+   "details": "SaaS lifecycle Phase E section 12 — the explicit \"resume before\nchanging plan\" path change_plan()'s CANCELLATION_PENDING error\npoints at. Owner-only, matching cancel()'s own authorization (the\ninverse of an Owner-gated action stays Owner-gated, not widened to\nAdmin the way change_plan() was).\n\nThe gateway can't undo a scheduled cancellation. So when it really was asked to end this subscription\n(BILL-07, 7.1), its id is let go and the answer says needs_checkout: true — the app opens checkout for a\nnew one, which starts charging when the paid period (or trial) ends. Without that checkout the plan has\nno way to be paid at its end. A cancellation the gateway never got is simply taken back.",
    "arguments": "product",
    "used_by": "—",
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/subscription.py:217",
+   "source": "qtt_platform/qtt_platform/api/subscription.py:229",
    "status": "Not used by the app"
   },
   {
@@ -10814,7 +10830,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.myWhatsAppNumber",
    "screens": "platform/account/whatsapp_number.dart › _WhatsAppNumberTileState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/verify.py:177",
+   "source": "qtt_platform/qtt_platform/api/verify.py:198",
    "status": "OK"
   },
   {
@@ -10830,7 +10846,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.saveMyWhatsAppNumber",
    "screens": "platform/account/whatsapp_number.dart › _NumberSheetState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/verify.py:184",
+   "source": "qtt_platform/qtt_platform/api/verify.py:205",
    "status": "OK"
   },
   {
@@ -10846,7 +10862,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.sendCode",
    "screens": "platform/account/whatsapp_number.dart › _NumberSheetState\nplatform/onboarding/signup_screen.dart › _SignupScreenState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/verify.py:72",
+   "source": "qtt_platform/qtt_platform/api/verify.py:91",
    "status": "Not described"
   },
   {
@@ -10862,7 +10878,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.verifyCode",
    "screens": "platform/account/whatsapp_number.dart › _NumberSheetState\nplatform/onboarding/signup_screen.dart › _SignupScreenState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/verify.py:97",
+   "source": "qtt_platform/qtt_platform/api/verify.py:117",
    "status": "Not described"
   },
   {

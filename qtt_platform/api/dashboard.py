@@ -40,7 +40,7 @@ def get_dashboard(product: str) -> dict:
 	try:
 		membership = require_tenant_membership(tenant)
 	except frappe.PermissionError as exc:
-		return fail("TENANT_ACCESS_DENIED", str(exc))
+		return fail(getattr(exc, "code", None) or "TENANT_ACCESS_DENIED", str(exc))
 
 	tenant_doc = frappe.db.get_value(
 		"QTT Tenant", tenant, ["tenant_name", "status", "owner_user"], as_dict=True
@@ -73,7 +73,16 @@ def get_dashboard(product: str) -> dict:
 			"billing": {
 				"invoices": get_my_invoices(tenant) if governs else [],
 				"payments": get_my_payments(tenant) if governs else [],
+				# Masked ("UPI · gr•••@upi", "Card ending 4242"), owners and admins only; null until a payment method is known
+				"payment_method": _payment_method(tenant, product) if governs else None,
 			},
 			"team_members": get_team_members(tenant) if governs else [],
 		}
 	)
+
+
+def _payment_method(tenant: str, product: str) -> dict | None:
+	from qtt_platform.billing.service import saved_payment_method
+	from qtt_platform.subscription.service import get_current_subscription
+
+	return saved_payment_method(get_current_subscription(tenant, product))

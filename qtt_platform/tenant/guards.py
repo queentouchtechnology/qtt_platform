@@ -32,6 +32,13 @@ _ACTIVE_MEMBERSHIP_STATUS = "active"
 PLATFORM_OWNER_ROLE = "QTT Platform Owner"
 
 
+class TenantInactive(frappe.PermissionError):
+	"""The account itself is locked (suspended, cancelled, archived). `code` for callers that answer with fail();
+	the response also carries error_code, for the ones that let it through."""
+
+	code = "TENANT_INACTIVE"
+
+
 def require_platform_owner():
 	"""Raises frappe.PermissionError unless the current session holds the
 	platform-wide Frappe Role. Used for operations that are not scoped to
@@ -56,7 +63,9 @@ def require_tenant_membership(tenant: str, user: str | None = None):
 	if tenant_status is None:
 		frappe.throw(_("Business not found."), frappe.PermissionError)
 	if tenant_status not in _OPERABLE_TENANT_STATUSES:
-		frappe.throw(_("This business account isn't active right now. Please contact QTT."), frappe.PermissionError)
+		if getattr(frappe.local, "response", None) is not None:
+			frappe.local.response["error_code"] = TenantInactive.code
+		frappe.throw(_("This account isn't active right now."), TenantInactive)
 
 	membership_name = frappe.db.get_value(
 		"QTT Tenant Membership", {"user": user, "tenant": tenant}, "name"
@@ -93,4 +102,6 @@ def has_tenant_membership(tenant: str, user: str | None = None) -> bool:
 		require_tenant_membership(tenant, user=user)
 		return True
 	except frappe.PermissionError:
+		if getattr(frappe.local, "response", None):
+			frappe.local.response.pop("error_code", None)  # only asking: nothing was refused
 		return False

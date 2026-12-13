@@ -21,6 +21,7 @@
   "status",
   "version",
   "app_name",
+  "own_plans",
   "section_break_display",
   "icon",
   "description",
@@ -73,6 +74,13 @@
    "description": "The installed Frappe app that implements this product, e.g. 'lms'."
   },
   {
+   "fieldname": "own_plans",
+   "fieldtype": "Check",
+   "label": "Billed by its own plans",
+   "default": "0",
+   "description": "On: businesses pay for this product by its own plans (trial, limits, renewal), even while \"Every business gets all 8 apps\" is on. Switch it on with qtt_platform.house.start_own_plans, which also puts existing subscriptions on a real trial."
+  },
+  {
    "fieldname": "section_break_display",
    "fieldtype": "Section Break",
    "label": "Display"
@@ -118,5 +126,5 @@
   }
  ],
  "links": [],
- "modified": "2026-10-16 21:00:00.000000"
+ "modified": "2026-12-13 12:00:00.000000"
 }

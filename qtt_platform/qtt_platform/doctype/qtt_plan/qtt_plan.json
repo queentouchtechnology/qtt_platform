@@ -20,6 +20,7 @@
   "display_name",
   "column_break_pricing",
   "base_price",
+  "is_free",
   "billing_period",
   "trial_days",
   "is_public",
@@ -63,6 +64,13 @@
    "label": "Base Price",
    "default": "0",
    "reqd": 1
+  },
+  {
+   "fieldname": "is_free",
+   "fieldtype": "Check",
+   "label": "Free plan",
+   "default": "0",
+   "description": "A real free plan. Leave off when the price just isn't set yet (a price of 0 alone means \"not set\")."
   },
   {
    "fieldname": "billing_period",
@@ -120,5 +128,6 @@
    "export": 1
   }
  ],
- "links": []
+ "links": [],
+ "modified": "2026-12-13 12:00:00.000000"
 }

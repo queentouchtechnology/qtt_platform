@@ -230,6 +230,7 @@ def accept_invitation(token: str, full_name: str | None = None, password: str | 
 	user. Accepted only when it came from Google and is for the invitation's
 	own email; then no password is needed (the account gets one nobody knows),
 	the token is used up and the person is signed in (signed_in: true)."""
+	writing = False
 	try:
 		invitation_name = find_pending(token)  # `token`: the short code or an older long token
 		if not invitation_name:
@@ -251,6 +252,9 @@ def accept_invitation(token: str, full_name: str | None = None, password: str | 
 				raise QttApiError("EMAIL_NOT_VERIFIED",
 								  f"This invitation is for {invitation.email}. Continue with that Google account.")
 
+		# Everything below happens or nothing does: an account without its place (no room on the plan) would be left behind.
+		frappe.db.savepoint("accept_invitation")
+		writing = True
 		existing_user = frappe.db.exists("User", invitation.email)
 		if existing_user:
 			if frappe.session.user != invitation.email:
@@ -318,10 +322,16 @@ def accept_invitation(token: str, full_name: str | None = None, password: str | 
 		)
 
 	except QttApiError as exc:
+		if writing:
+			frappe.db.rollback(save_point="accept_invitation")
 		return fail(exc.code, str(exc))
 	except frappe.ValidationError as exc:
+		if writing:
+			frappe.db.rollback(save_point="accept_invitation")
 		return fail("VALIDATION_ERROR", str(exc))
 	except Exception:
+		if writing:
+			frappe.db.rollback(save_point="accept_invitation")
 		frappe.log_error(title="qtt_platform.api.invitation.accept_invitation failed", message=frappe.get_traceback())
 		return fail("INTERNAL_ERROR", "Could not accept this invitation. Please try again.")
 

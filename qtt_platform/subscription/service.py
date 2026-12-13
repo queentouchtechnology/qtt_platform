@@ -127,6 +127,9 @@ def change_plan(tenant: str, product: str, new_plan: str):
 			"razorpay_subscription_id": current.razorpay_subscription_id,
 			"trial_start": current.trial_start,
 			"trial_end": current.trial_end,
+			# Add-ons (extra student places…) belong to the business, not the plan: they move with it.
+			"items": [{k: i.get(k) for k in ("item_type", "feature_key", "quantity", "unit_price")}
+					  for i in current.get("items") or []],
 		}
 	)
 	new_subscription.insert(ignore_permissions=True)
@@ -281,7 +284,8 @@ def cancel_subscription(tenant: str, product: str, *, at_period_end: bool = True
 
 	if at_period_end:
 		current.cancel_at_period_end = 1
-		current.effective_end_date = current.current_period_end
+		current.effective_end_date = (current.trial_end if current.status == "trialing" and current.trial_end
+									  else current.current_period_end)
 	else:
 		current.status = "cancelled"
 		current.cancel_at_period_end = 0

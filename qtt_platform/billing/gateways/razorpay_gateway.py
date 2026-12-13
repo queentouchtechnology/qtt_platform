@@ -62,7 +62,21 @@ class RazorpayGateway(PaymentGateway, SubscriptionCapableGateway):
 
 	def is_configured(self) -> bool:
 		row = frappe.db.get_value("QTT Payment Gateway Config", GATEWAY_KEY, ["enabled", "key_id"], as_dict=True)
-		return bool(row and row.enabled and row.key_id)
+		if not (row and row.enabled and row.key_id):
+			return False
+		try:  # a secret that's missing, or saved under another site key, can't take a payment
+			return bool(get_decrypted_password("QTT Payment Gateway Config", GATEWAY_KEY, "key_secret", raise_exception=False))
+		except Exception:
+			return False
+
+	def verify_checkout_signature(self, *, payment_id: str, gateway_subscription_id: str, signature: str) -> bool:
+		"""The signature the checkout hands back after a subscription payment: HMAC-SHA256 of
+		"payment_id|subscription_id" with key_secret."""
+		secret = get_decrypted_password("QTT Payment Gateway Config", GATEWAY_KEY, "key_secret", raise_exception=False)
+		if not (secret and payment_id and gateway_subscription_id and signature):
+			return False
+		expected = hmac.new(secret.encode(), f"{payment_id}|{gateway_subscription_id}".encode(), hashlib.sha256).hexdigest()
+		return hmac.compare_digest(expected, str(signature))
 
 	def create_order(self, *, invoice_name: str, amount: float, currency: str) -> OrderResult:
 		key_id = frappe.db.get_value("QTT Payment Gateway Config", GATEWAY_KEY, "key_id")

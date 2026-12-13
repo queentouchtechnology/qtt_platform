@@ -34,6 +34,25 @@ PURPOSES = ("signup", "file_link", "my_number")  # file_link: a guest proving th
 # my_number: a signed-in person proving their own WhatsApp number
 SETTINGS = "QTT App Settings"
 
+IP_LIMIT = 600  # an hour, per address, signed in: a whole school on one Wi-Fi
+SEND_PER_PERSON = 10  # WhatsApp codes an hour one signed-in person may ask for, whatever the number
+GUEST_SEND, GUEST_VERIFY = 12, 40  # an hour, per address, for people signing up
+
+
+def _room(scope: str, guest_limit: int, person_limit: int | None = None) -> None:
+	"""The limits under IP_LIMIT: guests per address (as before), signed-in people per person. Counted apart, so a class
+	verifying its numbers never uses up the sign-up tries of the same network."""
+	from qtt_platform.api.quick_login import hit
+	from qtt_platform.quick_login_logic import QuickLoginError
+
+	try:
+		if frappe.session.user == "Guest":
+			hit(f"{scope}_guest", getattr(frappe.local, "request_ip", None), guest_limit)
+		elif person_limit:
+			hit(scope, frappe.session.user, person_limit)
+	except QuickLoginError:
+		raise logic.OtpError("TOO_MANY", "Too many codes asked for. Try again in an hour.") from None
+
 
 def _secret() -> str:
 	from frappe.utils.password import get_encryption_key
@@ -68,13 +87,14 @@ def signup_rules() -> dict:
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
-@rate_limit(limit=12, seconds=3600)
+@rate_limit(limit=IP_LIMIT, seconds=3600)
 def send_code(channel: str, target: str, purpose: str = "signup", name: str | None = None) -> dict:
 	try:
 		if purpose not in PURPOSES:
 			raise logic.OtpError("INVALID_PURPOSE", "Unknown purpose.")
 		if purpose == "my_number" and frappe.session.user == "Guest":
 			raise logic.OtpError("INVALID_PURPOSE", "Sign in first.")
+		_room("verify_send", GUEST_SEND, SEND_PER_PERSON)
 		target = logic.normalize_target(channel, target)
 		if purpose == "signup" and channel == "email" and frappe.db.exists("User", target):
 			raise logic.OtpError("DUPLICATE_EMAIL", "An account with this email already exists. Sign in instead.")
@@ -93,9 +113,10 @@ def send_code(channel: str, target: str, purpose: str = "signup", name: str | No
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
-@rate_limit(limit=40, seconds=3600)
+@rate_limit(limit=IP_LIMIT, seconds=3600)
 def verify_code(channel: str, target: str, code: str, purpose: str = "signup") -> dict:
 	try:
+		_room("verify_check", GUEST_VERIFY, GUEST_VERIFY)
 		target = logic.normalize_target(channel, target)
 		key = _key("code", purpose, channel, target)
 		state = _load(key)
@@ -180,7 +201,7 @@ def my_number() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=20, seconds=3600)
+@rate_limit(limit=IP_LIMIT, seconds=3600)
 def save_my_number(phone: str, token: str) -> dict:
 	"""Keep the signed-in person's WhatsApp number once proven (send_code / verify_code, purpose "my_number"). Reports and
 	alerts the business sends its owner on WhatsApp go here."""
@@ -189,6 +210,9 @@ def save_my_number(phone: str, token: str) -> dict:
 	if not check_token("my_number", "whatsapp", token, phone):
 		return fail("PHONE_NOT_VERIFIED", "Please verify your WhatsApp number with the code we sent.")
 	number = logic.normalize_target("whatsapp", phone)
+	if frappe.db.get_value("User", {"mobile_no": number, "name": ["!=", frappe.session.user]}, "name"):
+		# One number, one account (Frappe's own rule on User.mobile_no): brothers and sisters share a parent's phone
+		return fail("NUMBER_IN_USE", "This number is already on another account. Use a different WhatsApp number.")
 	frappe.db.set_value("User", frappe.session.user, "mobile_no", number, update_modified=False)
 	consume_token("my_number", "whatsapp", token)
 	return ok({"phone": number})

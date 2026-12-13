@@ -49,10 +49,33 @@ def all_included() -> bool:
 	return cache
 
 
-def included(tenant: str | None) -> bool:
+def own_plans(product: str | None) -> bool:
+	"""QTT Product › "Billed by its own plans" (off unless switched on): this product's businesses pay by its own plans,
+	whatever all_included() says. QuizMaster schools, 13 Dec 2026 (HOUSE-01)."""
+	if not product:
+		return False
+	cache = getattr(frappe.local, "qtt_own_plans", None)
+	if cache is None:
+		cache = frappe.local.qtt_own_plans = {}
+	if product not in cache:
+		try:
+			cache[product] = bool(frappe.db.get_value("QTT Product", product, "own_plans"))
+		except Exception:  # before the migrate that adds the field
+			cache[product] = False
+	return cache[product]
+
+
+def included(tenant: str | None, product: str | None = None) -> bool:
 	"""Everything included at no charge: QTT's own workspaces, and — with all_included() — every business (the free-use
-	limits and the one plan are the only gate; qtt_platform.api.free_use)."""
-	return bool(tenant) and (is_house(tenant) or all_included())
+	limits and the one plan are the only gate; qtt_platform.api.free_use). Pass `product` when the question is about one
+	product: one billed by its own plans isn't included, except for the house."""
+	return bool(tenant) and (is_house(tenant) or (all_included() and not own_plans(product)))
+
+
+def _open_products(tenant: str) -> list[str]:
+	"""The active products this business gets at no charge."""
+	names = frappe.get_all("QTT Product", filters={"status": "active", "name": ["!=", ONE_PLAN_PRODUCT]}, pluck="name")
+	return [p for p in names if is_house(tenant) or not own_plans(p)]
 
 
 def house_tenants() -> list[str]:
@@ -105,7 +128,7 @@ def ensure_house(tenant: str) -> list[str]:
 	if t and (t.status != "active" or t.trial_ends_on) and t.status in ("active", "trial"):
 		frappe.db.set_value("QTT Tenant", tenant, {"status": "active", "trial_ends_on": None})
 		changed.append("workspace active")
-	for product in frappe.get_all("QTT Product", filters={"status": "active", "name": ["!=", ONE_PLAN_PRODUCT]}, pluck="name"):
+	for product in _open_products(tenant):
 		sub = subscription_service.get_current_subscription(tenant, product)
 		if not sub or sub.status not in OPEN_SUBSCRIPTION_STATUSES:
 			plan = _house_plan(product)
@@ -147,7 +170,7 @@ def ensure_included(tenant: str) -> list[str]:
 		return []
 	from qtt_platform.subscription.service import OPEN_SUBSCRIPTION_STATUSES
 
-	products = set(frappe.get_all("QTT Product", filters={"status": "active", "name": ["!=", ONE_PLAN_PRODUCT]}, pluck="name"))
+	products = set(_open_products(tenant))
 	have = set(frappe.get_all(SUB, filters={"tenant": tenant, "status": ["in", list(OPEN_SUBSCRIPTION_STATUSES)]}, pluck="product"))
 	changed = ensure_house(tenant) if products - have else []
 	# …and each app's own workspace (ERP, HR): one that's missing is set up now (hook `qtt_ensure_workspace`: (tenant) -> bool)
@@ -173,7 +196,7 @@ def keep_open(doc, method=None) -> None:
 	"""doc_events: QTT Product Subscription validate — a house subscription is always on,
 	whichever path writes it (signup, QTT Admin, plan change, trial / Razorpay jobs).
 	Cancelling stays possible: that's a deliberate choice by QTT staff."""
-	if doc.status == "cancelled" or doc.product == ONE_PLAN_PRODUCT or not included(doc.tenant):
+	if doc.status == "cancelled" or doc.product == ONE_PLAN_PRODUCT or not included(doc.tenant, doc.product):
 		return
 	doc.status = "active"
 	doc.trial_start = doc.trial_end = None
@@ -186,3 +209,65 @@ def on_tenant_update(doc, method=None) -> None:
 	frappe.local.qtt_house = {}  # forget this request's cached answer
 	if doc.get("is_house") and (doc.has_value_changed("is_house") or doc.status != "active"):
 		ensure_house(doc.name)
+
+
+def start_own_plans(product: str, trial_days: int | None = None, dry_run: int = 1) -> dict:
+	"""Switches a product to its own plans and puts the businesses already on it right. Run by hand on a site, once:
+
+	    bench --site <site> execute qtt_platform.house.start_own_plans --kwargs "{'product': 'QMP_LMS'}"              (shows)
+	    bench --site <site> execute qtt_platform.house.start_own_plans --kwargs "{'product': 'QMP_LMS', 'dry_run': 0}" (does)
+
+	Every subscription keep_open() had made endless ("active" to 2099) starts a fresh trial of `trial_days` (else its
+	plan's own trial, else 7 days). A business that uses the product (someone has access) without a subscription gets one
+	on the cheapest public plan. House workspaces, cancelled subscriptions and ones with a real end date stay as they are.
+	Nobody is told: tell the businesses first."""
+	from qtt_platform.audit import write_audit_event
+	from qtt_platform.subscription import service as subscription_service
+
+	dry = bool(int(dry_run))
+	if not frappe.db.exists("QTT Product", product) or product == ONE_PLAN_PRODUCT:
+		frappe.throw("No such product with its own plans.")
+	plans = frappe.get_all("QTT Plan", filters={"product": product, "is_public": 1}, fields=["name", "trial_days"], order_by="base_price asc")
+	if not plans:
+		frappe.throw("This product has no public plan to bill by.")
+	if not dry:
+		frappe.db.set_value("QTT Product", product, "own_plans", 1)
+		frappe.local.qtt_own_plans = {}
+	out = []
+	users = set(frappe.get_all("QTT Product Access", filters={"product": product, "status": "active"}, pluck="tenant"))
+	pointers = dict(frappe.get_all("QTT Tenant Product Subscription Pointer", filters={"product": product},
+								   fields=["tenant", "current_subscription"], as_list=True))
+	for tenant in sorted(users | set(pointers)):
+		if is_house(tenant):
+			continue
+		name = frappe.db.get_value("QTT Tenant", tenant, "tenant_name")
+		if tenant not in pointers:
+			out.append({"tenant": tenant, "name": name, "change": "new subscription on the cheapest plan"})
+			if not dry:
+				subscription_service.create_subscription(tenant, product, plans[0].name)
+			continue
+		sub = frappe.get_doc(SUB, pointers[tenant])
+		if sub.status == "cancelled" or str(sub.current_period_end) != house_logic.HOUSE_PERIOD_END:
+			continue
+		if sub.razorpay_subscription_id:  # already paying through the gateway: its next charge sets the real period
+			end = frappe.utils.add_days(frappe.utils.today(), 30)
+			out.append({"tenant": tenant, "name": name, "subscription": sub.name, "change": f"paying online: kept on, period to {end}"})
+			if not dry:
+				sub.update({"current_period_start": frappe.utils.today(), "current_period_end": end})
+				sub.save(ignore_permissions=True)
+			continue
+		days = int(trial_days or frappe.db.get_value("QTT Plan", sub.plan, "trial_days") or 7)
+		start = frappe.utils.today()
+		end = frappe.utils.add_days(start, days)
+		out.append({"tenant": tenant, "name": name, "subscription": sub.name, "change": f"trial to {end}"})
+		if dry:
+			continue
+		sub.update({"status": "trialing", "trial_start": start, "trial_end": end, "current_period_start": start,
+					"current_period_end": end})
+		sub.save(ignore_permissions=True)
+		frappe.db.set_value("QTT Tenant", tenant, "trial_ends_on", end)
+		write_audit_event("subscription_own_plan_started", tenant=tenant, product=product, target_doctype=SUB, target_name=sub.name,
+						  metadata={"trial_end": str(end), "source": "house.start_own_plans"})
+	if not dry:
+		frappe.db.commit()
+	return {"product": product, "dry_run": dry, "businesses": out}

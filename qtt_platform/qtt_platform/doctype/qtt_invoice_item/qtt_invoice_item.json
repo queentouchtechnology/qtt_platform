@@ -18,8 +18,8 @@
    "fieldname": "subscription",
    "fieldtype": "Link",
    "label": "Subscription",
+   "description": "Empty for a one-off line (a top-up, extra student places): paying it never extends a plan.",
    "options": "QTT Product Subscription",
-   "reqd": 1,
    "in_list_view": 1
   },
   {

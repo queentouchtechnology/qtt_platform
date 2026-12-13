@@ -257,10 +257,12 @@ def get_plans(product_key: str = "QMP_LMS") -> dict:
 	rows = frappe.get_all(
 		"QTT Plan",
 		filters={"product": product_key, "is_public": 1},
-		fields=["name", "plan_code", "display_name", "base_price", "billing_period", "trial_days"],
+		fields=["name", "plan_code", "display_name", "base_price", "billing_period", "trial_days", "is_free"],
 		order_by="base_price asc",
 	)
 	for row in rows:
+		row["currency"] = "INR"
+		row["is_free"] = bool(row.get("is_free"))  # a price of 0 without it: not set yet
 		row["features"] = frappe.get_all(
 			"QTT Plan Feature", filters={"parent": row.name}, fields=["feature_key", "limit_value"]
 		)

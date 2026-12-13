@@ -265,6 +265,14 @@ def _audit_webhook_rejected(gateway_key: str) -> None:
 # ---------------------------------------------------------------------------
 
 
+def payments_ready(gateway_key: str = "razorpay") -> bool:
+	"""Switched on, with a key and a secret this site can read."""
+	try:
+		return bool(get_gateway(gateway_key).is_configured())
+	except Exception:
+		return False
+
+
 def _require_subscription_capable_gateway(gateway_key: str) -> SubscriptionCapableGateway:
 	gateway = get_gateway(gateway_key)
 	if not isinstance(gateway, SubscriptionCapableGateway):
@@ -330,7 +338,12 @@ def create_razorpay_subscription(subscription_name: str, *, gateway_key: str = "
 
 	start_at = None
 	if subscription.status == "trialing" and subscription.trial_end:
-		start_at = int(get_datetime(subscription.trial_end).timestamp())
+		if str(subscription.trial_end) > today():
+			start_at = int(get_datetime(subscription.trial_end).timestamp())
+	elif subscription.status == "active" and str(subscription.current_period_end) > today() and frappe.db.exists(
+			"QTT Audit Log", {"event_type": RELEASED_EVENT, "target_name": subscription.name}):
+		# Cancelled, then kept (release_gateway_subscription): this period is paid, so the next charge is at its end.
+		start_at = int(get_datetime(subscription.current_period_end).timestamp())
 
 	result = gateway.create_subscription(
 		gateway_plan_id=razorpay_plan_id,
@@ -383,6 +396,132 @@ def cancel_razorpay_subscription(
 		metadata={"cancel_at_cycle_end": cancel_at_cycle_end},
 	)
 	return True
+
+
+#: Audit events: the gateway was asked to end a subscription; its id was let go because the owner kept the plan.
+CANCEL_EVENT = "razorpay_subscription_cancel_requested"
+RELEASED_EVENT = "gateway_subscription_released"
+
+
+def gateway_cancel_scheduled(subscription) -> bool:
+	"""Was the gateway really asked to end this subscription for its current cancellation?"""
+	if not subscription.razorpay_subscription_id or not subscription.cancellation_requested_at:
+		return False
+	return bool(frappe.db.exists("QTT Audit Log", {"event_type": CANCEL_EVENT, "target_name": subscription.name,
+												   "creation": [">=", subscription.cancellation_requested_at]}))
+
+
+def release_gateway_subscription(subscription) -> None:
+	"""The owner kept a plan whose gateway subscription is already set to end (there is no way to undo that at the
+	gateway): let that id go, so checkout makes a new one starting when the paid period ends. The old one's last
+	"cancelled" event then finds no subscription here and changes nothing."""
+	old = subscription.razorpay_subscription_id
+	frappe.db.set_value("QTT Product Subscription", {"razorpay_subscription_id": old}, "razorpay_subscription_id", None)
+	subscription.razorpay_subscription_id = None
+	write_audit_event(RELEASED_EVENT, tenant=subscription.tenant, product=subscription.product,
+					  target_doctype="QTT Product Subscription", target_name=subscription.name,
+					  metadata={"razorpay_subscription_id": old})
+
+
+def retry_gateway_cancellations() -> list[str]:
+	"""Daily: a plan the owner cancelled while the gateway couldn't be reached would go on being charged. Ask again."""
+	done = []
+	for name in frappe.get_all("QTT Product Subscription", filters={"cancel_at_period_end": 1, "razorpay_subscription_id": ["is", "set"],
+																	"cancellation_requested_at": ["is", "set"]}, pluck="name"):
+		subscription = frappe.get_doc("QTT Product Subscription", name)
+		if gateway_cancel_scheduled(subscription):
+			continue
+		try:
+			cancel_razorpay_subscription(name, cancel_at_cycle_end=subscription.status not in ("cancelled", "trialing"))
+			done.append(name)
+		except Exception:
+			frappe.log_error(title=f"Gateway cancellation still failing for {name}", message=frappe.get_traceback())
+	return done
+
+
+#: Events after which the gateway holds a working payment method for the subscription.
+_METHOD_SAVED_EVENTS = ("subscription.authenticated", "subscription.activated", "subscription.charged", "subscription.resumed",
+						"checkout.confirmed")
+
+
+def gateway_facts(subscription) -> dict:
+	"""{payment_method_saved, gateway_status, last_gateway_event_at} from the events received for this subscription
+	(BILL-04: the app can tell "payment method saved" from "the page was closed")."""
+	out = {"payment_method_saved": False, "gateway_status": None, "last_gateway_event_at": None}
+	sid = subscription.razorpay_subscription_id
+	if not sid:
+		return out
+	rows = frappe.get_all("QTT Webhook Event", filters={"gateway_subscription_id": sid}, fields=["event_type", "received_at", "raw_payload"],
+						  order_by="received_at desc", limit=10)
+	if rows:
+		out["last_gateway_event_at"] = str(rows[0].received_at)
+	for r in rows:
+		status = _entity(r.raw_payload, "subscription").get("status")
+		if status:
+			out["gateway_status"] = status
+			break
+	out["payment_method_saved"] = bool(frappe.db.exists("QTT Webhook Event", {"gateway_subscription_id": sid,
+																			  "event_type": ["in", _METHOD_SAVED_EVENTS]}))
+	return out
+
+
+def _entity(raw_payload: str | None, kind: str) -> dict:
+	try:
+		return ((json.loads(raw_payload or "{}").get("payload") or {}).get(kind) or {}).get("entity") or {}
+	except (ValueError, AttributeError):
+		return {}
+
+
+def mask_method(payment: dict) -> dict | None:
+	"""A payment's method as people may see it: never the full number or UPI address (pure)."""
+	kind = payment.get("method")
+	if kind == "upi":
+		name, at, handle = str(payment.get("vpa") or "").partition("@")
+		return {"kind": "upi", "label": f"UPI · {name[:2]}•••@{handle}" if at else "UPI"}
+	if kind == "card":
+		last4 = str((payment.get("card") or {}).get("last4") or "")[-4:]
+		return {"kind": "card", "label": f"Card ending {last4}" if last4 else "Card"}
+	if kind in ("netbanking", "emandate"):
+		return {"kind": kind, "label": f"Net banking · {payment['bank']}" if payment.get("bank") else "Net banking"}
+	return {"kind": str(kind), "label": str(kind).replace("_", " ").title()} if kind else None
+
+
+def saved_payment_method(subscription) -> dict | None:
+	"""The masked method of the newest payment the gateway told us about; None when there isn't one."""
+	sid = subscription.razorpay_subscription_id if subscription else None
+	if not sid:
+		return None
+	for raw in frappe.get_all("QTT Webhook Event", filters={"gateway_subscription_id": sid,
+															"event_type": ["in", _METHOD_SAVED_EVENTS]},
+							  pluck="raw_payload", order_by="received_at desc", limit=10):
+		found = mask_method(_entity(raw, "payment"))
+		if found:
+			return found
+	return None
+
+
+def confirm_checkout(subscription, payment_id: str, signature: str, *, gateway_key: str = "razorpay") -> dict:
+	"""After the checkout says it's paid: check its signature, then ask the gateway for the subscription's own status and
+	apply it, the same way the webhook does. Safe to repeat, and the webhook that follows changes nothing more."""
+	gateway = _require_subscription_capable_gateway(gateway_key)
+	sid = subscription.razorpay_subscription_id
+	if not gateway.verify_checkout_signature(payment_id=payment_id, gateway_subscription_id=sid, signature=signature):
+		return {"confirmed": False}
+	try:
+		status = gateway.fetch_subscription_status(gateway_subscription_id=sid)
+	except Exception:
+		frappe.log_error(title=f"confirm_checkout: status not read for {sid}", message=frappe.get_traceback())
+		status = None
+	event_id = f"checkout:{payment_id}"
+	if not frappe.db.exists("QTT Webhook Event", {"gateway_event_id": event_id}):
+		frappe.get_doc({"doctype": "QTT Webhook Event", "gateway": gateway_key, "gateway_event_id": event_id,
+						"event_type": "checkout.confirmed", "gateway_subscription_id": sid, "received_at": now_datetime(),
+						"raw_payload": json.dumps({"payload": {"subscription": {"entity": {"id": sid, "status": status}}}})}
+					   ).insert(ignore_permissions=True, ignore_if_duplicate=True)
+	local = _RAZORPAY_STATUS_TO_LOCAL.get(status)
+	if local == "active":  # only ever turns a plan on here; anything else is the webhook's job
+		_apply_subscription_status_transition(subscription, local, source="checkout.confirmed", gateway_status=status)
+	return {"confirmed": True, "gateway_status": status}
 
 
 def get_gateway_public_key(gateway_key: str = "razorpay") -> str | None:
@@ -540,6 +679,9 @@ def _process_subscription_webhook(
 	if event.customer_id:
 		_backfill_tenant_razorpay_customer_id(subscription.tenant, event.customer_id)
 
+	if event.event_type in ("subscription.activated", "subscription.charged"):
+		_move_period(subscription, event.raw_payload)
+
 	new_status = _SUBSCRIPTION_EVENT_TO_LOCAL_STATUS.get(event.event_type)
 	if new_status:
 		_apply_subscription_status_transition(
@@ -560,6 +702,27 @@ def _process_subscription_webhook(
 		subscription_service.apply_scheduled_plan_change(subscription.name)
 
 	return {"ok": True}
+
+
+def _move_period(subscription, raw_payload: dict) -> None:
+	"""A new paid period: take its start and end from the gateway. Without this the plan kept showing its first period's
+	end, and cancelling "at the period end" a month later ended the plan at once."""
+	from datetime import datetime
+	from zoneinfo import ZoneInfo
+
+	entity = ((raw_payload.get("payload") or {}).get("subscription") or {}).get("entity") or {}
+	start, end = entity.get("current_start"), entity.get("current_end")
+	if not (start and end):
+		return
+	tz = ZoneInfo(frappe.utils.get_system_timezone())
+	first, last = (datetime.fromtimestamp(int(t), tz).date() for t in (start, end))
+	if last <= first or (subscription.current_period_end and str(last) <= str(subscription.current_period_end)
+						 and subscription.status == "active"):
+		return  # an old event arriving late never moves the period back
+	subscription.current_period_start, subscription.current_period_end = first, last
+	if subscription.cancel_at_period_end:
+		subscription.effective_end_date = last
+	subscription.save(ignore_permissions=True)
 
 
 def _record_webhook_event_once(gateway_key: str, gateway_event_id: str, event) -> bool:
@@ -596,6 +759,9 @@ def _apply_subscription_status_transition(subscription, new_status: str, *, sour
 	redundant confirmation of the state already recorded)."""
 	if new_status == subscription.status:
 		return
+	if (new_status == "cancelled" and subscription.cancel_at_period_end and subscription.effective_end_date
+			and str(subscription.effective_end_date) > today()):
+		return  # the owner cancelled "at the end": the plan runs until then (finalize_pending_cancellations ends it)
 
 	previous_status = subscription.status
 	subscription.status = new_status

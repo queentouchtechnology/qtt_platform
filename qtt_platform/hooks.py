@@ -381,6 +381,8 @@ scheduler_events = {
 		"qtt_platform.billing.service.reconcile_payments",
 		"qtt_platform.billing.service.expire_stale_trials",
 		"qtt_platform.subscription.service.finalize_pending_cancellations",
+		# A cancellation the payment gateway didn't get (it couldn't be reached): asked again, so nobody is charged for it.
+		"qtt_platform.billing.service.retry_gateway_cancellations",
 		"qtt_platform.subscription.service.apply_due_scheduled_downgrades",
 		"qtt_platform.api.invitation.expire_stale_invitations",
 		# Keeps yesterday's marketing report as it was (QTT Admin → Marketing).

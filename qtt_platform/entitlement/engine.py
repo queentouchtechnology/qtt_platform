@@ -30,7 +30,7 @@ def get_entitlements(tenant: str, product: str) -> dict:
 	"""
 	from qtt_platform import house
 
-	if house.included(tenant):
+	if house.included(tenant, product):
 		# QTT's own workspaces, and every business since PROJ-0024: everything — the free-use limits are the gate
 		return house.entitlements(product, tenant)
 
