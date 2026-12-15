@@ -8750,7 +8750,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/session.py:24",
+   "source": "qtt_platform/qtt_platform/api/session.py:25",
    "status": "Not used by the app"
   },
   {
@@ -8766,7 +8766,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/session.py:136",
+   "source": "qtt_platform/qtt_platform/api/session.py:143",
    "status": "Not used by the app"
   },
   {
@@ -8782,7 +8782,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/session.py:121",
+   "source": "qtt_platform/qtt_platform/api/session.py:122",
    "status": "Not used by the app"
   },
   {
@@ -8798,7 +8798,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/session.py:82",
+   "source": "qtt_platform/qtt_platform/api/session.py:83",
    "status": "Not used by the app"
   },
   {
@@ -8814,7 +8814,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.switchWorkspace",
    "screens": "platform/session/app_session.dart › AppSession\nplatform/workspace/workspace_picker_screen.dart › WorkspacePickerScreen\nshell/home_shell.dart › _HomeShellState\nshell/workspace_switcher.dart › WorkspaceSwitcher",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/session.py:74",
+   "source": "qtt_platform/qtt_platform/api/session.py:75",
    "status": "OK"
   },
   {

@@ -17,6 +17,7 @@ from frappe import _
 
 from qtt_platform.audit import write_audit_event
 from qtt_platform.tenant.context import switch_tenant as _switch_tenant
+from qtt_platform.tenant.context import clear_active_tenant as _clear_active_tenant
 from qtt_platform.tenant.context import resolve_active_tenant
 
 
@@ -124,6 +125,12 @@ def get_active_tenant() -> dict | None:
 	for any other operation; every other whitelisted method re-resolves
 	this itself server-side."""
 	tenant = resolve_active_tenant()
+	if tenant and not frappe.db.exists("QTT Tenant Membership", {"user": frappe.session.user, "tenant": tenant,
+																 "status": "active"}):
+		# The remembered business is no longer theirs (membership ended, or moved to another person — live
+		# 15 Dec 2026): forget it, so the app doesn't open a business whose every call is refused.
+		_clear_active_tenant()
+		tenant = resolve_active_tenant()
 	if not tenant:
 		return None
 	tenant_doc = frappe.db.get_value("QTT Tenant", tenant, ["tenant_name", "status"], as_dict=True)
