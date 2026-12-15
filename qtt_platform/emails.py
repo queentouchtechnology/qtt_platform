@@ -23,7 +23,8 @@ TEMPLATE = "Email Template"
 #: Who the emails speak for on a site with no product of its own (QTT OS sites).
 DEFAULT_BRAND = {"brand": "QTT OS", "product": "QTT OS", "maker": "QTT OS", "maker_line": "Queen Touch Technology · QTT OS",
 				 "home_url": "https://queentouchtech.in", "home_label": "queentouchtech.in", "logo_url": None,
-				 "app_link": "qttos://join?code={code}", "invite_code_length": 8, "custom": False}
+				 "app_link": "qttos://join?code={code}", "invite_code_length": 8,
+				 "accent": "#1A55F0", "header_bg": "#0D1524", "custom": False}
 
 
 def brand_context() -> dict:
