@@ -14,7 +14,11 @@ no_cache = 1
 def get_context(context):
 	raw = (frappe.form_dict.get("code") or "").strip()
 	context.no_cache = 1
-	context.title = "Join on QTT OS"
+	from qtt_platform.emails import brand_context
+
+	brand = brand_context()
+	context.product = brand["product"]
+	context.title = f"Join on {brand['product']}"
 	context.state = "invalid"
 	name = find_pending(raw) if invitation_code.looks_like_code(raw) else None
 	if not name:
@@ -27,7 +31,8 @@ def get_context(context):
 	context.state = "ok"
 	context.code = invitation_code.display(inv.code)
 	context.inviter = frappe.utils.get_fullname(inv.invited_by) if inv.invited_by else context.business
-	context.app_link = f"qttos://join?code={context.code}"
+	# an app that opens from a link gets the code filled in; one that doesn't shows the steps (QuizMaster Plus)
+	context.app_link = brand["app_link"].format(code=context.code) if brand.get("app_link") else None
 	context.android = frappe.db.get_single_value("QTT App Settings", "update_url_android")
 	context.ios = frappe.db.get_single_value("QTT App Settings", "update_url_ios")
 	return context

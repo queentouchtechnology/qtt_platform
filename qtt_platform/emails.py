@@ -19,13 +19,35 @@ import frappe
 from qtt_platform import email_rules as rules
 
 TEMPLATE = "Email Template"
+
+#: Who the emails speak for on a site with no product of its own (QTT OS sites).
+DEFAULT_BRAND = {"brand": "QTT OS", "product": "QTT OS", "maker": "QTT OS", "maker_line": "Queen Touch Technology · QTT OS",
+				 "home_url": "https://queentouchtech.in", "home_label": "queentouchtech.in", "logo_url": None,
+				 "app_link": "qttos://join?code={code}", "invite_code_length": 8, "custom": False}
+
+
+def brand_context() -> dict:
+	"""The product this site's emails and join page speak for: the first installed app's `qtt_email_brand` hook
+	(e.g. QuizMaster Plus on its own site), else QTT OS. A product site must never show another brand (15 Dec 2026:
+	a school's teacher invitation said "QTT OS")."""
+	b = dict(DEFAULT_BRAND)
+	for path in frappe.get_hooks("qtt_email_brand") or []:
+		try:
+			given = frappe.get_attr(path)() or {}
+		except Exception:
+			frappe.log_error(title=f"qtt_email_brand {path} failed")
+			continue
+		b.update({k: v for k, v in given.items() if k in DEFAULT_BRAND})
+		b["custom"] = True
+		break
+	return b
 WELCOME = "QTT · Welcome"
 PASSWORD = "QTT · Set your password"
 
 
 def render(name: str, context: dict | None = None, html: tuple = ()) -> tuple[str, str]:
 	t = frappe.get_cached_doc(TEMPLATE, name)
-	raw = {"site_url": frappe.utils.get_url(), **(context or {})}
+	raw = {"site_url": frappe.utils.get_url(), **brand_context(), **(context or {})}
 	subject = frappe.render_template(t.subject or "", raw)  # a subject is plain text: not escaped
 	body = frappe.render_template(t.response_html or t.response or "", {**rules.escape(raw, set(html)), "subject": rules.escape(subject)})
 	return " ".join(subject.split()), body

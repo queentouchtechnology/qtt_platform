@@ -164,7 +164,11 @@ def consume_token(purpose: str, channel: str, token: str | None) -> None:
 
 
 def _brand() -> str:
-	return "Queen Touch Technology"
+	"""The site's product (QuizMaster Plus on its site), else the company."""
+	from qtt_platform.emails import brand_context
+
+	b = brand_context()
+	return b["brand"] if b["custom"] else "Queen Touch Technology"
 
 
 def _deliver(channel: str, target: str, code: str, name: str | None) -> None:

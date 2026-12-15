@@ -23,6 +23,19 @@ class InvitationCodeTest(unittest.TestCase):
 		self.assertTrue(c.looks_like_code("k7m2-qx9p"))
 		self.assertEqual(c.display("K7M2QX9P"), "K7M2-QX9P")
 
+	def test_six_character_codes(self):
+		codes = {c.new_code(6) for _ in range(500)}
+		self.assertGreater(len(codes), 495)
+		for code in codes:
+			self.assertEqual(len(code), 6)
+			self.assertFalse(set(code) & set("0O1IL"))
+			self.assertTrue(c.looks_like_code(code))
+		self.assertEqual(c.display("K7M2QX"), "K7M2QX")
+		self.assertEqual(c.normalize("k7m-2qx"), "K7M2QX")
+		self.assertEqual(len(c.new_code(5)), 8)  # only 6 or 8
+		self.assertFalse(c.looks_like_code("K7M2Q"))
+		self.assertFalse(c.looks_like_code("K7M2QX9"))
+
 	def test_old_long_tokens_are_not_codes(self):
 		self.assertFalse(c.looks_like_code("a" * 48))
 		self.assertFalse(c.looks_like_code("K7M2-QX90"))  # 0 isn't in the alphabet

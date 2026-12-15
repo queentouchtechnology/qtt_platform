@@ -32,9 +32,12 @@ _GOVERNANCE_ROLES = ["Tenant Owner", "Tenant Admin"]
 
 
 def _unique_code() -> str:
-	"""A short code no other invitation uses (K7M2QX9P; shown as K7M2-QX9P)."""
+	"""A short code no other invitation uses: the site's length (emails.brand_context; 8 = K7M2-QX9P, 6 = K7M2QX)."""
+	from qtt_platform.emails import brand_context
+
+	length = brand_context().get("invite_code_length") or invitation_code.LENGTH
 	for _attempt in range(20):
-		code = invitation_code.new_code()
+		code = invitation_code.new_code(length)
 		if not frappe.db.exists("QTT Invitation", {"code": code}):
 			return code
 	raise frappe.ValidationError("Could not make an invitation code. Please try again.")
@@ -394,7 +397,7 @@ def _send_invitation_email(invitation) -> None:
 	emails.send(
 		"QTT · Invitation", [invitation.email],
 		{"inviter": inviter, "business": tenant_name, "link": link, "code": code, "sent_for": tenant_name,
-		 "expires": frappe.utils.format_datetime(invitation.expires_on, "d MMM yyyy"), "preheader": f"Join {tenant_name} on QTT OS"},
+		 "expires": frappe.utils.format_datetime(invitation.expires_on, "d MMM yyyy"), "preheader": f"Join {tenant_name} on {emails.brand_context()['product']}"},
 		reference_doctype="QTT Invitation",
 		reference_name=invitation.name,
 	)

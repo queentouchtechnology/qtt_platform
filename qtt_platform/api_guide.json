@@ -6798,7 +6798,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.acceptInvitation",
    "screens": "platform/onboarding/join_screen.dart › _JoinScreenState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/invitation.py:216",
+   "source": "qtt_platform/qtt_platform/api/invitation.py:219",
    "status": "OK"
   },
   {
@@ -6814,7 +6814,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.pendingInvitations",
    "screens": "platform/workspace/workspace_settings_screen.dart › _TeamTab",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/invitation.py:152",
+   "source": "qtt_platform/qtt_platform/api/invitation.py:155",
    "status": "Not described"
   },
   {
@@ -6830,7 +6830,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.invite",
    "screens": "platform/workspace/workspace_settings_screen.dart › _InviteDialogState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/invitation.py:50",
+   "source": "qtt_platform/qtt_platform/api/invitation.py:53",
    "status": "OK"
   },
   {
@@ -6846,7 +6846,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.revokeInvitation",
    "screens": "platform/workspace/workspace_settings_screen.dart › _TeamTab",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/invitation.py:138",
+   "source": "qtt_platform/qtt_platform/api/invitation.py:141",
    "status": "Not described"
   },
   {
@@ -10830,7 +10830,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.myWhatsAppNumber",
    "screens": "platform/account/whatsapp_number.dart › _WhatsAppNumberTileState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/verify.py:198",
+   "source": "qtt_platform/qtt_platform/api/verify.py:202",
    "status": "OK"
   },
   {
@@ -10846,7 +10846,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.saveMyWhatsAppNumber",
    "screens": "platform/account/whatsapp_number.dart › _NumberSheetState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/verify.py:205",
+   "source": "qtt_platform/qtt_platform/api/verify.py:209",
    "status": "OK"
   },
   {

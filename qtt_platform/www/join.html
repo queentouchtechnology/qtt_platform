@@ -1,6 +1,6 @@
 {% extends "templates/web.html" %}
 
-{% block title %}Join on QTT OS{% endblock %}
+{% block title %}{{ title }}{% endblock %}
 
 {% block page_content %}
 <style>
@@ -22,24 +22,33 @@
     <p class="muted">Ask {{ business }} to send you a new invitation.</p>
   {% else %}
     <h2>Join {{ business }}</h2>
-    <p class="muted">{{ inviter }} invited you to QTT OS.</p>
+    <p class="muted">{{ inviter }} invited you to {{ product }}.</p>
     <div class="code" id="code">{{ code }}</div>
     <div class="muted">Your invitation code — works once</div>
-    <a class="btn primary" href="{{ app_link }}">Open QTT OS and join</a>
+    {% if app_link %}
+    <a class="btn primary" href="{{ app_link }}">Open {{ product }} and join</a>
     <button class="secondary" id="copy">Copy code</button>
     <ol style="margin-top:20px">
-      <li>Tap <b>Open QTT OS and join</b> — the code is filled in for you.</li>
-      <li>New to QTT? Enter your name and choose a password. Already use QTT with this email? Sign in first.</li>
+      <li>Tap <b>Open {{ product }} and join</b> — the code is filled in for you.</li>
+      <li>New here? Enter your name and choose a password. Already use {{ product }} with this email? Sign in first.</li>
       <li>Tap <b>Join</b>.</li>
     </ol>
+    {% else %}
+    <button class="primary" id="copy">Copy code</button>
+    <ol style="margin-top:20px">
+      <li>Open the <b>{{ product }}</b> app.</li>
+      <li>New here? Tap <b>Join with a code</b>, enter the code, your name and a password.</li>
+      <li>Already use {{ product }} with this email? Sign in (Google works too), then type the code where it asks — you join straight after signing in.</li>
+    </ol>
+    {% endif %}
     {% if android or ios %}
       <p class="muted">Don't have the app yet?
         {% if android %}<a href="{{ android }}">Get it for Android</a>{% endif %}
         {% if android and ios %} · {% endif %}
         {% if ios %}<a href="{{ ios }}">Get it for iPhone</a>{% endif %}
-        — then come back and tap the button again.</p>
+        {% if app_link %}— then come back and tap the button again.{% endif %}</p>
     {% else %}
-      <p class="muted">Don't have the app yet? Ask {{ business }} how to get QTT OS, then come back and tap the button again.</p>
+      <p class="muted">Don't have the app yet? Ask {{ business }} how to get {{ product }}.</p>
     {% endif %}
     <script>
       document.getElementById("copy").onclick = function () {
