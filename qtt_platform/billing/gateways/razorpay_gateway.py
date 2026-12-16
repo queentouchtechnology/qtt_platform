@@ -78,6 +78,23 @@ class RazorpayGateway(PaymentGateway, SubscriptionCapableGateway):
 		expected = hmac.new(secret.encode(), f"{payment_id}|{gateway_subscription_id}".encode(), hashlib.sha256).hexdigest()
 		return hmac.compare_digest(expected, str(signature))
 
+	def verify_order_signature(self, *, order_id: str, payment_id: str, signature: str) -> bool:
+		"""The signature the checkout hands back after paying an order: HMAC-SHA256 of "order_id|payment_id" with
+		key_secret (the other way round from a subscription's)."""
+		secret = get_decrypted_password("QTT Payment Gateway Config", GATEWAY_KEY, "key_secret", raise_exception=False)
+		if not (secret and order_id and payment_id and signature):
+			return False
+		expected = hmac.new(secret.encode(), f"{order_id}|{payment_id}".encode(), hashlib.sha256).hexdigest()
+		return hmac.compare_digest(expected, str(signature))
+
+	def fetch_payment(self, payment_id: str) -> dict:
+		"""The gateway's own record of one payment: {id, order_id, status, amount (paise), currency, method, ...}."""
+		key_id = frappe.db.get_value("QTT Payment Gateway Config", GATEWAY_KEY, "key_id")
+		key_secret = get_decrypted_password("QTT Payment Gateway Config", GATEWAY_KEY, "key_secret")
+		response = requests.get(f"{API_BASE}/payments/{payment_id}", auth=(key_id, key_secret), timeout=30)
+		response.raise_for_status()
+		return response.json()
+
 	def create_order(self, *, invoice_name: str, amount: float, currency: str) -> OrderResult:
 		key_id = frappe.db.get_value("QTT Payment Gateway Config", GATEWAY_KEY, "key_id")
 		key_secret = get_decrypted_password("QTT Payment Gateway Config", GATEWAY_KEY, "key_secret")

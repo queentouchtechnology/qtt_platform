@@ -182,10 +182,17 @@ class ResolvePlanTest(unittest.TestCase):
 
 	def test_known_plan_key_resolves(self):
 		fake_frappe.db.get_value = mock.Mock(return_value="plan-hash-1")
-		fake_plan = types.SimpleNamespace(name="plan-hash-1", plan_code="STARTER")
+		fake_plan = types.SimpleNamespace(name="plan-hash-1", plan_code="STARTER", is_public=1)
 		fake_frappe.get_doc = mock.Mock(return_value=fake_plan)
 		plan = saas._resolve_plan("QMP_LMS", "STARTER")
 		self.assertEqual(plan.plan_code, "STARTER")
+
+	def test_closed_plan_refused(self):
+		fake_frappe.db.get_value = mock.Mock(return_value="plan-hash-2")
+		fake_frappe.get_doc = mock.Mock(return_value=types.SimpleNamespace(name="plan-hash-2", plan_code="PROFESSIONAL", is_public=0))
+		with self.assertRaises(QttApiError) as ctx:
+			saas._resolve_plan("QMP_LMS", "PROFESSIONAL")
+		self.assertEqual(ctx.exception.code, "INVALID_PLAN")
 
 
 class InitialProductRoleTest(unittest.TestCase):

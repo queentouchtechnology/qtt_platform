@@ -7,10 +7,11 @@ these doctypes.
 """
 
 import json
+import re
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, get_datetime, now_datetime, today
+from frappe.utils import add_days, flt, get_datetime, now_datetime, today
 
 from qtt_platform.ai.services.credit_service import AI_CREDITS_GRANT_FEATURE_KEY, grant_plan_credits
 from qtt_platform.audit import write_audit_event
@@ -65,6 +66,18 @@ def create_payment_order(invoice_name: str, *, gateway_key: str = "razorpay") ->
 	if not gateway.is_configured():
 		frappe.throw(_("Payment gateway '{0}' is not configured.").format(gateway_key))
 
+	# Each tap on Pay used to make a new order, and two orders for one bill can both be paid (billing doc 7): the
+	# bill's order that hasn't been paid yet is handed out again.
+	frappe.db.get_value("QTT Invoice", invoice_name, "name", for_update=True)
+	unpaid = frappe.get_all(
+		"QTT Payment Transaction",
+		filters={"invoice": invoice_name, "gateway": gateway_key, "status": ["in", ["created", "pending", "failed"]]},
+		pluck="gateway_reference", order_by="creation desc", limit=1,
+	)
+	if unpaid:
+		return {"order_id": unpaid[0], "amount": int(round(flt(invoice.amount) * 100)), "currency": invoice.currency or "INR",
+				"key_id": get_gateway_public_key(gateway_key), "reused": True}
+
 	order = gateway.create_order(invoice_name=invoice_name, amount=invoice.amount, currency=invoice.currency)
 
 	frappe.get_doc(
@@ -116,53 +129,119 @@ def process_webhook(
 	return _process_order_webhook(gateway, payload_body)
 
 
+PAID_EVENT = "payment.captured"
+TXN = "QTT Payment Transaction"
+
+
+def _payment_entity(raw_payload: dict) -> dict:
+	return ((raw_payload or {}).get("payload") or {}).get("payment", {}).get("entity") or {}
+
+
 def _process_order_webhook(gateway, payload_body: bytes) -> dict:
-	"""The pre-Phase-D webhook body, unchanged — one-time Orders/payment
-	events only. Extracted into its own function so process_webhook()
-	could gain the subscription-event branch above without touching a
-	single line of this existing, already-reviewed logic."""
+	"""One-time orders. Only `payment.captured` means paid (billing doc 2): `payment.failed` is noted and the order
+	stays payable, every other event is answered OK and changes nothing. An order this module didn't make is offered to
+	the products (hook `qtt_order_claimers`: f(gateway_key, event) -> True when it was theirs and is dealt with)."""
 	event = gateway.parse_webhook_event(payload_body)
+	if event.event_type != PAID_EVENT:
+		if event.event_type == "payment.failed" and event.gateway_reference:
+			row = frappe.db.get_value(TXN, {"gateway_reference": event.gateway_reference}, ["name", "status"], as_dict=True)
+			if row and row.status in ("created", "pending"):
+				frappe.db.set_value(TXN, row.name, {"status": "failed", "raw_payload": json.dumps(event.raw_payload)})
+		return {"ok": True, "ignored": event.event_type}
 
-	# Idempotency: a redelivered webhook for a transaction we've already
-	# recorded as succeeded is a safe no-op — checked before any write.
-	existing_transaction = frappe.db.get_value(
-		"QTT Payment Transaction", {"gateway_reference": event.gateway_reference}, ["name", "status"], as_dict=True
-	)
-
-	if existing_transaction and existing_transaction.status == "succeeded":
-		return {"ok": True, "already_processed": True}
-
-	if not existing_transaction:
-		# A webhook arriving for a reference we never created an order for
-		# is unusual (not necessarily malicious — could be a manual test
-		# payment) but must still resolve to a real invoice via the
-		# gateway's own reference, never trust a tenant/invoice id if the
-		# payload happened to include one.
+	if not frappe.db.exists(TXN, {"gateway_reference": event.gateway_reference}):
+		for path in frappe.get_hooks("qtt_order_claimers") or []:
+			if frappe.get_attr(path)(getattr(gateway, "gateway_key", "razorpay"), event):
+				return {"ok": True, "claimed": True}
+		# Never trust a tenant/invoice id the payload may carry: an order we didn't make has nothing to pay.
 		frappe.throw(_("No matching payment transaction for this webhook."), frappe.ValidationError)
 
-	transaction = frappe.get_doc("QTT Payment Transaction", existing_transaction.name)
+	return settle_order(event.gateway_reference, amount=event.amount, currency=event.currency,
+						raw_payload=event.raw_payload, source="webhook")
+
+
+def settle_order(order_id: str, *, amount: float, currency: str | None, raw_payload: dict | None = None,
+				 source: str = "webhook") -> dict:
+	"""A captured payment for one of our orders → its bill is paid. Safe to repeat, and the webhook and the app's confirm
+	can arrive together (the order's row is locked). The amount and currency must be the bill's: otherwise nothing is
+	marked paid and it is logged. A bill already cancelled (void) is paid and the products are told
+	(hook `qtt_invoice_paid`: f(invoice, late)); a bill already paid on another order is recorded for a refund."""
+	row = frappe.db.get_value(TXN, {"gateway_reference": order_id}, ["name", "status", "invoice"], as_dict=True, for_update=True)
+	if not row:
+		frappe.throw(_("No matching payment transaction for this order."), frappe.ValidationError)
+	invoice = frappe.db.get_value("QTT Invoice", row.invoice, ["name", "tenant", "amount", "currency", "status"], as_dict=True,
+								  for_update=True)
+	if row.status == "succeeded":
+		return {"ok": True, "already_processed": True, "invoice": invoice.name, "invoice_status": invoice.status}
+
+	want, got = (invoice.currency or "INR").upper(), (currency or "INR").upper()
+	if round(flt(amount), 2) != round(flt(invoice.amount), 2) or want != got:
+		frappe.log_error(title="Payment doesn't match its bill",
+						 message=f"Order {order_id} ({source}): paid {amount} {got}, bill {invoice.name} is {invoice.amount} {want}. "
+						 "Nothing was marked paid.")
+		write_audit_event("payment_mismatch", tenant=invoice.tenant, target_doctype="QTT Invoice", target_name=invoice.name,
+						  metadata={"order": order_id, "paid": flt(amount), "currency": got, "billed": flt(invoice.amount), "source": source})
+		return {"ok": True, "mismatch": True, "invoice": invoice.name, "invoice_status": invoice.status}
+
+	transaction = frappe.get_doc(TXN, row.name)
 	transaction.status = "succeeded"
-	transaction.raw_payload = json.dumps(event.raw_payload)
-	transaction.save(ignore_permissions=True)
-
-	payment = frappe.get_doc(
-		{
-			"doctype": "QTT Payment",
-			"invoice": transaction.invoice,
-			"amount": event.amount,
-			"currency": event.currency,
-			"status": "succeeded",
-			"paid_at": now_datetime(),
-		}
-	)
-	payment.insert(ignore_permissions=True)
-
+	if raw_payload:
+		transaction.raw_payload = json.dumps(raw_payload)
+	payment = frappe.get_doc({"doctype": "QTT Payment", "invoice": invoice.name, "amount": flt(amount), "currency": got,
+							  "status": "succeeded", "paid_at": now_datetime()}).insert(ignore_permissions=True)
 	transaction.payment = payment.name
 	transaction.save(ignore_permissions=True)
 
-	_mark_invoice_paid_and_activate_subscriptions(transaction.invoice)
+	before = invoice.status
+	if before == "open":
+		_mark_invoice_paid_and_activate_subscriptions(invoice.name)
+	elif before == "void":
+		frappe.db.set_value("QTT Invoice", invoice.name, "status", "paid")
+		write_audit_event("payment_received_late", tenant=invoice.tenant, target_doctype="QTT Invoice", target_name=invoice.name,
+						  metadata={"order": order_id, "source": source})
+	elif before == "paid":
+		frappe.log_error(title="A bill was paid twice", message=f"Bill {invoice.name} was already paid; order {order_id} paid "
+						 f"{amount} {got} again (payment {payment.name}). Refund it.")
+		write_audit_event("payment_duplicate", tenant=invoice.tenant, target_doctype="QTT Payment", target_name=payment.name,
+						  metadata={"invoice": invoice.name, "order": order_id})
+	if before in ("open", "void"):
+		for path in frappe.get_hooks("qtt_invoice_paid") or []:
+			try:
+				frappe.get_attr(path)(invoice.name, before == "void")
+			except Exception:
+				frappe.log_error(title=f"After bill {invoice.name} was paid: {path} failed", message=frappe.get_traceback())
+	return {"ok": True, "invoice": invoice.name, "invoice_status": "paid"}
 
-	return {"ok": True}
+
+PAYMENT_ID = re.compile(r"^pay_[A-Za-z0-9]{6,40}$")
+ORDER_ID = re.compile(r"^order_[A-Za-z0-9]{6,40}$")
+
+
+def captured_payment(order_id: str, payment_id: str, signature: str, *, gateway_key: str = "razorpay") -> dict | None:
+	"""What the checkout handed back, checked: the signature (HMAC of "order_id|payment_id"), then the gateway's own
+	record. The payment dict when it is captured for this order; None when not (yet). Raises PermissionError when the
+	signature is wrong."""
+	if not (ORDER_ID.match(str(order_id or "")) and PAYMENT_ID.match(str(payment_id or ""))):
+		frappe.throw(_("This payment can't be checked."), frappe.PermissionError)
+	gateway = get_gateway(gateway_key)
+	if not gateway.verify_order_signature(order_id=order_id, payment_id=payment_id, signature=signature):
+		frappe.throw(_("This payment can't be checked."), frappe.PermissionError)
+	pay = gateway.fetch_payment(payment_id)
+	if pay.get("order_id") != order_id or pay.get("status") != "captured":
+		return None
+	return pay
+
+
+def confirm_order_payment(order_id: str, payment_id: str, signature: str, *, gateway_key: str = "razorpay") -> dict:
+	"""The app's check right after paying a bill, for when the webhook is late (billing doc 7). Safe to repeat.
+	{invoice, invoice_status, confirmed}."""
+	pay = captured_payment(order_id, payment_id, signature, gateway_key=gateway_key)
+	if not pay:
+		invoice = frappe.db.get_value(TXN, {"gateway_reference": order_id}, "invoice")
+		return {"invoice": invoice, "invoice_status": frappe.db.get_value("QTT Invoice", invoice, "status"), "confirmed": False}
+	out = settle_order(order_id, amount=flt(pay.get("amount")) / 100, currency=pay.get("currency"),
+					   raw_payload={"payload": {"payment": {"entity": pay}}}, source="confirm")
+	return {"invoice": out["invoice"], "invoice_status": out["invoice_status"], "confirmed": not out.get("mismatch")}
 
 
 def _mark_invoice_paid_and_activate_subscriptions(invoice_name: str) -> None:
@@ -932,6 +1011,13 @@ def reconcile_subscriptions(*, gateway_key: str = "razorpay") -> list[dict]:
 _UNLINKED_TRIAL_GRACE_DAYS = 1
 
 
+def _write_free_event(subscription_name: str) -> None:
+	tenant, product = frappe.db.get_value("QTT Product Subscription", subscription_name, ["tenant", "product"])
+	frappe.db.set_value("QTT Tenant", tenant, "trial_ends_on", None)
+	write_audit_event("subscription_free_kept_on", tenant=tenant, product=product, target_doctype="QTT Product Subscription",
+					  target_name=subscription_name, metadata={"source": "scheduler.expire_stale_trials"})
+
+
 def expire_stale_trials() -> list[dict]:
 	"""SaaS lifecycle Phase I — trial expiration, for the ONE case
 	reconcile_subscriptions() above cannot cover: a "trialing"
@@ -949,9 +1035,15 @@ def expire_stale_trials() -> list[dict]:
 	stale = frappe.get_all(
 		"QTT Product Subscription",
 		filters={"status": "trialing", "trial_end": ["<", cutoff], "razorpay_subscription_id": ["is", "not set"]},
-		fields=["name"],
+		fields=["name", "plan"],
 	)
+	free = set(frappe.get_all("QTT Plan", filters={"is_free": 1}, pluck="name"))
 	for row in stale:
+		if row.plan in free:
+			# A free plan is never paused and never asked to pay (billing doc 6): its trial just ends, it stays on.
+			frappe.db.set_value("QTT Product Subscription", row.name, {"status": "active", "trial_start": None, "trial_end": None})
+			_write_free_event(row.name)
+			continue
 		try:
 			subscription = frappe.get_doc("QTT Product Subscription", row.name)
 			_apply_subscription_status_transition(

@@ -343,7 +343,10 @@ def _resolve_plan(product_key: str, plan_key: str | None):
 	plan_name = frappe.db.get_value("QTT Plan", {"product": product_key, "plan_code": plan_key}, "name")
 	if not plan_name:
 		raise QttApiError("INVALID_PLAN", f"'{plan_key}' is not a plan for product '{product_key}'.")
-	return frappe.get_doc("QTT Plan", plan_name)
+	plan = frappe.get_doc("QTT Plan", plan_name)
+	if not plan.is_public:  # a closed plan can't be signed up for (billing doc 5.2)
+		raise QttApiError("INVALID_PLAN", f"'{plan_key}' is not currently available.")
+	return plan
 
 
 def _validate_locale_refs(country: str | None, language: str | None) -> None:

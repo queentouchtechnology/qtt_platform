@@ -227,7 +227,8 @@ def start_own_plans(product: str, trial_days: int | None = None, dry_run: int = 
 	dry = bool(int(dry_run))
 	if not frappe.db.exists("QTT Product", product) or product == ONE_PLAN_PRODUCT:
 		frappe.throw("No such product with its own plans.")
-	plans = frappe.get_all("QTT Plan", filters={"product": product, "is_public": 1}, fields=["name", "trial_days"], order_by="base_price asc")
+	plans = frappe.get_all("QTT Plan", filters={"product": product, "is_public": 1}, fields=["name", "plan_code", "trial_days", "is_free"],
+						   order_by="base_price asc")
 	if not plans:
 		frappe.throw("This product has no public plan to bill by.")
 	if not dry:
@@ -259,18 +260,31 @@ def start_own_plans(product: str, trial_days: int | None = None, dry_run: int = 
 				sub.update({"current_period_start": frappe.utils.today(), "current_period_end": end})
 				sub.save(ignore_permissions=True)
 			continue
-		days = int(trial_days or frappe.db.get_value("QTT Plan", sub.plan, "trial_days") or 7)
+		plan = frappe.db.get_value("QTT Plan", sub.plan, ["plan_code", "trial_days", "is_free", "is_public"], as_dict=True)
+		moved = None
+		if not plan.is_public:  # on a plan that's closed now: the cheapest open plan (billing doc 5.4)
+			moved, plan = plans[0], plans[0]
 		start = frappe.utils.today()
-		end = frappe.utils.add_days(start, days)
-		out.append({"tenant": tenant, "name": name, "subscription": sub.name, "change": f"trial to {end}"})
+		if plan.is_free:  # free for life: on now, no trial, nothing to pay (billing doc 6)
+			end = frappe.utils.add_days(start, 30)
+			values = {"status": "active", "trial_start": None, "trial_end": None}
+			change = "free plan, on"
+		else:
+			end = frappe.utils.add_days(start, int(trial_days or plan.trial_days or 7))
+			values = {"status": "trialing", "trial_start": start, "trial_end": end}
+			change = f"trial to {end}"
+		if moved:
+			change = f"moved from the closed plan {sub.plan} to {moved.plan_code}: {change}"
+		out.append({"tenant": tenant, "name": name, "subscription": sub.name, "change": change})
 		if dry:
 			continue
-		sub.update({"status": "trialing", "trial_start": start, "trial_end": end, "current_period_start": start,
-					"current_period_end": end})
+		if moved:
+			sub = subscription_service.change_plan(tenant, product, moved.name)
+		sub.update({**values, "current_period_start": start, "current_period_end": end})
 		sub.save(ignore_permissions=True)
-		frappe.db.set_value("QTT Tenant", tenant, "trial_ends_on", end)
+		frappe.db.set_value("QTT Tenant", tenant, "trial_ends_on", values["trial_end"])
 		write_audit_event("subscription_own_plan_started", tenant=tenant, product=product, target_doctype=SUB, target_name=sub.name,
-						  metadata={"trial_end": str(end), "source": "house.start_own_plans"})
+						  metadata={"trial_end": str(values["trial_end"] or ""), "plan": sub.plan, "source": "house.start_own_plans"})
 	if not dry:
 		frappe.db.commit()
 	return {"product": product, "dry_run": dry, "businesses": out}

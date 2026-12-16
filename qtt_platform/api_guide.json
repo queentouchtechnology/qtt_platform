@@ -4766,7 +4766,23 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:141",
+   "source": "qtt_platform/qtt_platform/api/billing.py:186",
+   "status": "Not used by the app"
+  },
+  {
+   "endpoint": "qtt_platform.api.billing.confirm_invoice_payment",
+   "product": "Platform",
+   "area": "api.billing",
+   "http_methods": "POST",
+   "guest": 0,
+   "purpose": "Right after paying a bill (Pay bill), with what the checkout handed back: the bill is marked paid without waiting for the webhook. Owner of the active business only. Safe to repeat; the app asks every few seconds. {invoice, status, confirmed} — status is the bill's (\"paid\" once it is).",
+   "details": "Right after paying a bill (Pay bill), with what the checkout handed back: the bill is marked paid without waiting\nfor the webhook. Owner of the active business only. Safe to repeat; the app asks every few seconds.\n{invoice, status, confirmed} — status is the bill's (\"paid\" once it is).",
+   "arguments": "invoice, razorpay_order_id, razorpay_payment_id, razorpay_signature",
+   "used_by": "—",
+   "app_calls": "",
+   "screens": "",
+   "other_callers": "",
+   "source": "qtt_platform/qtt_platform/api/billing.py:79",
    "status": "Not used by the app"
   },
   {
@@ -4830,7 +4846,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:222",
+   "source": "qtt_platform/qtt_platform/api/billing.py:267",
    "status": "Not used by the app"
   },
   {
@@ -4846,7 +4862,7 @@
    "app_calls": "qtt-os/qtt_app/lib/platform/data/platform_repository.dart › PlatformRepository.myBills",
    "screens": "platform/workspace/billing_section.dart › _BillingSectionState\nplatform/workspace/billing_section.dart › _InvoicesPageState",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:190",
+   "source": "qtt_platform/qtt_platform/api/billing.py:235",
    "status": "OK"
   },
   {
@@ -4862,7 +4878,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:175",
+   "source": "qtt_platform/qtt_platform/api/billing.py:220",
    "status": "Not used by the app"
   },
   {
@@ -4878,7 +4894,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/billing.py:73",
+   "source": "qtt_platform/qtt_platform/api/billing.py:113",
    "status": "Not used by the app"
   },
   {
@@ -9966,7 +9982,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/subscription.py:275",
+   "source": "qtt_platform/qtt_platform/api/subscription.py:277",
    "status": "Not used by the app"
   },
   {
@@ -9982,7 +9998,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/subscription.py:133",
+   "source": "qtt_platform/qtt_platform/api/subscription.py:135",
    "status": "Not used by the app"
   },
   {
@@ -9998,7 +10014,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/subscription.py:74",
+   "source": "qtt_platform/qtt_platform/api/subscription.py:76",
    "status": "Not used by the app"
   },
   {
@@ -10014,7 +10030,7 @@
    "app_calls": "",
    "screens": "",
    "other_callers": "",
-   "source": "qtt_platform/qtt_platform/api/subscription.py:229",
+   "source": "qtt_platform/qtt_platform/api/subscription.py:231",
    "status": "Not used by the app"
   },
   {

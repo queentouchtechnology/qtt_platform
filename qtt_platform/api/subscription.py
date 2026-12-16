@@ -58,6 +58,8 @@ def subscribe(tenant: str, product: str, plan_code: str) -> dict:
 	plan_name = frappe.db.get_value("QTT Plan", {"product": product, "plan_code": plan_code}, "name")
 	if not plan_name:
 		frappe.throw(_("No plan '{0}' found for this product.").format(plan_code))
+	if not frappe.db.get_value("QTT Plan", plan_name, "is_public"):  # closed plans can't be taken (billing doc 5.3)
+		frappe.throw(_("'{0}' is not currently available.").format(plan_code))
 
 	existing = service.get_current_subscription(tenant, product)
 	if existing and existing.status in OPEN_SUBSCRIPTION_STATUSES:

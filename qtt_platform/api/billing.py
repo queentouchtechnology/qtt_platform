@@ -66,7 +66,47 @@ def create_payment_order(tenant: str, invoice: str, *, gateway_key: str = "razor
 	if invoice_tenant != tenant:
 		frappe.throw(_("This invoice belongs to another business."), frappe.PermissionError)
 
+	if not billing_service.payments_ready(gateway_key):  # never the raw "not configured" text (billing doc 7)
+		frappe.log_error(title="Payment gateway not ready",
+						 message=f"QTT Payment Gateway Config › {gateway_key} is off, or its key or secret is missing or can't be read.")
+		frappe.local.response["error_code"] = "PAYMENT_NOT_AVAILABLE"
+		frappe.throw(_(PAYMENTS_OFF))
 	return billing_service.create_payment_order(invoice, gateway_key=gateway_key)
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=200, seconds=3600)
+def confirm_invoice_payment(invoice: str, razorpay_order_id: str, razorpay_payment_id: str, razorpay_signature: str) -> dict:
+	"""Right after paying a bill (Pay bill), with what the checkout handed back: the bill is marked paid without waiting
+	for the webhook. Owner of the active business only. Safe to repeat; the app asks every few seconds.
+	{invoice, status, confirmed} — status is the bill's ("paid" once it is)."""
+	try:
+		tenant = resolve_active_tenant()
+		if not tenant:
+			raise QttApiError("TENANT_ACCESS_DENIED", "Choose your business first.")
+		try:
+			require_tenant_role(tenant, _BILLING_MANAGER_ROLES)
+		except frappe.PermissionError as exc:
+			raise QttApiError("BILLING_ROLE_REQUIRED", str(exc)) from exc
+		row = frappe.db.get_value("QTT Payment Transaction", {"gateway_reference": razorpay_order_id}, ["invoice"], as_dict=True)
+		if not row or row.invoice != invoice or frappe.db.get_value("QTT Invoice", invoice, "tenant") != tenant:
+			raise QttApiError("NOT_FOUND", "This payment isn't for one of your bills.")
+		if not billing_service.payments_ready():
+			raise QttApiError("PAYMENT_NOT_AVAILABLE", PAYMENTS_OFF)
+		out = billing_service.confirm_order_payment(razorpay_order_id, razorpay_payment_id, razorpay_signature)
+		if not out["confirmed"]:
+			return fail("PAYMENT_NOT_CONFIRMED", "The payment isn't confirmed yet.")
+		return ok({"invoice": out["invoice"], "status": out["invoice_status"], "confirmed": True})
+	except QttApiError as exc:
+		return fail(exc.code, str(exc))
+	except frappe.PermissionError:
+		frappe.clear_messages()
+		return fail("INVALID_SIGNATURE", "This payment can't be checked.")
+	except Exception:
+		frappe.db.rollback()
+		frappe.clear_messages()
+		frappe.log_error(title="qtt_platform.api.billing.confirm_invoice_payment failed", message=frappe.get_traceback())
+		return fail("PAYMENT_NOT_CONFIRMED", "The payment isn't confirmed yet.")
 
 
 @frappe.whitelist()
@@ -104,6 +144,11 @@ def start_subscription_checkout(product: str) -> dict:
 			raise QttApiError("SUBSCRIPTION_NOT_FOUND", "No subscription exists for this product.")
 		if subscription.status == "cancelled":
 			raise QttApiError("SUBSCRIPTION_CANCELLED", "This subscription has already been cancelled.")
+		from frappe.utils import flt
+
+		plan = frappe.db.get_value("QTT Plan", subscription.plan, ["is_free", "base_price"], as_dict=True) or {}
+		if plan.get("is_free") or not flt(plan.get("base_price")):  # a ₹0 plan can't be made at the gateway (billing doc 6)
+			raise QttApiError("PLAN_IS_FREE", "Your plan is free. There's nothing to pay.")
 
 		if not billing_service.payments_ready():
 			frappe.log_error(title="Payment gateway not ready",
